@@ -45,6 +45,8 @@ const go = (p, x, z, d) => p.evaluate((a) => window.__go(...a), [x, z, d]);
 const act = (p, text) => p.getByRole("button", { name: `Press E to ${text}` }).click();
 const button = (p, name) => p.getByRole("button", { name, exact: true }).click();
 const saved = (p, id) => p.evaluate((k) => JSON.parse(localStorage.getItem(`seehaladeepa:3d:${k}`)), id);
+/** Waits for drawn frames, not for time, because a slow computer may draw only one in a second. */
+const frames = (p, n = 20) => p.evaluate((left) => new Promise((done) => { const next = () => (left-- ? requestAnimationFrame(next) : done()); next(); }), n);
 /** Lets the person finish, line by line, with the keyboard. */
 const listen = async (p, after) => {
   for (let i = 0; i < 6 && (await p.locator("#game").getAttribute("data-step")) !== after; i++) { await p.locator("canvas").press("e"); await p.waitForTimeout(700); }
@@ -228,7 +230,7 @@ const tests = {
     const held = (on) => p.waitForFunction((x) => (document.pointerLockElement === document.querySelector("canvas")) === x, on);
     const near = (a, b) => assert.ok(Math.abs(a - b) < 0.02, `${a} is not ${b}`);
     // The same event a real mouse gives, with an exact distance.
-    const mouse = async (dx, dy) => { await p.evaluate(([x, y]) => document.querySelector("canvas").dispatchEvent(new PointerEvent("pointermove", { movementX: x, movementY: y, bubbles: true })), [dx, dy]); await p.waitForTimeout(700); };
+    const mouse = async (dx, dy) => { await p.evaluate(([x, y]) => document.querySelector("canvas").dispatchEvent(new PointerEvent("pointermove", { movementX: x, movementY: y, bubbles: true })), [dx, dy]); await frames(p); };
     await p.getByText("Click the scene to look").waitFor();
     await p.mouse.click(400, 250);
     await held(true);
@@ -246,12 +248,11 @@ const tests = {
     // A step sideways keeps the character facing the same way.
     const [x, z] = await p.evaluate(() => window.__at());
     await p.keyboard.down("d");
-    await p.waitForTimeout(1200);
+    await p.waitForFunction(([x, z]) => Math.hypot(window.__at()[0] - x, window.__at()[1] - z) > 0.4, [x, z]);
     await p.keyboard.up("d");
     near((await view()).body, b.yaw);
     const [x2, z2] = await p.evaluate(() => window.__at());
     const moved = [x2 - x, z2 - z];
-    assert.ok(Math.hypot(...moved) > 0.2, "did not move");
     near((moved[0] * Math.sin(b.yaw) + moved[1] * Math.cos(b.yaw)) / Math.hypot(...moved), 0);
     // An open notebook frees the mouse and holds the view.
     await p.keyboard.press("n");
@@ -271,6 +272,7 @@ const tests = {
     await button(p, "Continue");
     await p.mouse.click(400, 250);
     await held(true);
+    await p.getByText("Click the scene to look").waitFor({ state: "hidden" });
     await p.waitForTimeout(400);
     const d = await view();
     await mouse(100, 100);
@@ -278,9 +280,8 @@ const tests = {
     near(e.yaw - d.yaw, -0.44);
     near(e.pitch - d.pitch, -0.44);
     await p.keyboard.down("q");
-    await p.waitForTimeout(500);
+    await p.waitForFunction((yaw) => window.__view().yaw > yaw + 0.2, e.yaw);
     await p.keyboard.up("q");
-    assert.ok((await view()).yaw > e.yaw + 0.2, "Q did not turn");
     await p.reload();
     await p.getByText("Mouse settings").click();
     assert.equal(await p.locator("#mouse").getByLabel("Mouse sensitivity", { exact: true }).inputValue(), "2");
@@ -294,16 +295,16 @@ const tests = {
     await p.addInitScript(() => { Element.prototype.requestPointerLock = () => Promise.reject(new Error("refused")); });
     await enter(p, "archive-tutorial");
     const yaw = () => p.evaluate(() => window.__view().yaw);
-    await p.waitForTimeout(500);
+    await frames(p);
     const a = await yaw();
     await p.mouse.move(300, 250);
     await p.mouse.move(500, 250, { steps: 5 });
-    await p.waitForTimeout(500);
+    await frames(p);
     assert.equal(await yaw(), a);
     await p.mouse.down();
     await p.mouse.move(300, 250, { steps: 5 });
     await p.mouse.up();
-    await p.waitForTimeout(700);
+    await frames(p);
     assert.ok(Math.abs(await yaw() - a - 0.44) < 0.03, `turned ${await yaw() - a}`);
     await p.end();
   },
