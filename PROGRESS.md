@@ -1,7 +1,7 @@
 # Progress
 
 ## 29 December 2026: the work joined to `dev`, and tested on Windows
-**Branch:** `feature/3d-game`, started from `dev`. Not pushed yet.
+**Branch:** `feature/3d-game`, started from `dev`.
 
 **Completed**
 - `dev` held only `README.md` and `.gitignore`. Its history has no link to the imported work, so the files were copied in as new commits. For those two files the owner chose to combine both versions. All other files are the same as in the import.
@@ -22,11 +22,20 @@
 
 **Known problem:** the slow-phone tap check is unsteady on this computer. Its limit is 200 ms. It measured 192 ms in the run that passed, 200 ms in the full run under the path, and 216 to 456 ms in six runs alone, while other programs were using about half of the processor. Without the slowdown that imitates a phone, the slowest tap took 24 ms.
 
-**Not checked:** `tools/` and the asset packer (no Blender run), real frame rate, Firefox, Safari, Edge, long sessions, screen readers in the 3D scene, and the GitHub checks.
+**Speed on a real computer:** the game's own speed test, 20 seconds for each quality, in Microsoft Edge 159 at 1280 by 720. The computer is a laptop with an Intel Core i5-13450HX, 16 GB of memory, Intel UHD Graphics and an NVIDIA GeForce RTX 3050 6GB. Edge used the **Intel UHD Graphics**. The test was started by script, in a normal window. The owner has not run it by hand.
+| Quality | Average | Median frame | Slowest 5% | Slowest 1% | Worst frame | Triangles | Draw calls |
+|---|---|---|---|---|---|---|---|
+| Low | 58 fps | 16.7 ms | 21.3 ms | 29.6 ms | 51.4 ms | 212,000 | 42 |
+| Medium | 52 fps | 19.2 ms | 22.6 ms | 25.3 ms | 34.9 ms | 490,000 | 82 |
+| High | 27 fps | 37.2 ms | 43.1 ms | 45.9 ms | 79.3 ms | 860,000 | 96 |
+
+Low meets the goal of a steady 30 fps at 720p on this chip. High does not reach 30 fps on it. The NVIDIA card is **not measured**: its window was closed before the test ended.
+
+**Not checked:** `tools/` and the asset packer (no Blender run), the NVIDIA card, weaker computers, Firefox, Safari, playing a whole mission in Edge, long sessions, screen readers in the 3D scene, and the GitHub checks.
 
 **Historical review:** none. Models are stand-ins. Sinhala and Tamil are unreviewed drafts.
 
-**Next:** the owner's speed test on this computer (Windows lists an NVIDIA GeForce RTX 3050 6GB Laptop GPU and Intel UHD Graphics; the result will show which one the browser used), then the pull request to `dev`.
+**Next:** the pull request to `dev`, then a plan for M3 (Vijaya and Kuveni in 3D).
 
 ## 28 December 2026: M2, the game itself
 **Branch:** local `main`. `Pamu-Tech/Seehaladeepa` (`dev`) still could not be opened, so what is on it has not been compared.

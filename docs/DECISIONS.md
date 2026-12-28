@@ -10,7 +10,7 @@ Accepted, 28 December 2026. The owner's priority is a light site and a smooth ga
 
 | Question (weight) | Three.js, measured here | Unity, from public pages only |
 |---|---|---|
-| Speed and loading (30) | Whole scene about 2.2 MB compressed: 0.19 MB of code, 1.7 MB of region, 0.28 MB of sound. 45, 85 and 99 draw calls at Low, Medium and High; 0.21, 0.48 and 0.84 million triangles. Frame rate on a real graphics card: **not measured** | One developer reported 7.9 MB and about 219 MB of memory for a small URP build in Unity 6.0 (2025) before any content. Not checked by us |
+| Speed and loading (30) | Whole scene about 2.2 MB compressed: 0.19 MB of code, 1.7 MB of region, 0.28 MB of sound. 45, 85 and 99 draw calls at Low, Medium and High; 0.21, 0.48 and 0.84 million triangles. Frame rate, measured on 29 December 2026 on Intel UHD Graphics at 1280 by 720: 58, 52 and 27 fps on average | One developer reported 7.9 MB and about 219 MB of memory for a small URP build in Unity 6.0 (2025) before any content. Not checked by us |
 | Gameplay and film tools (25) | We write our own. Walking, camera, dialogue, captions and mission took small files | Stronger: Timeline, Cinemachine, animation tools, editor |
 | Asset workflow (15) | Blender to GLB by script works | FBX exported, import not tested |
 | Upkeep (15) | Same language, tests and review as the website. Runs in ordinary automatic checks | Second language and project; automatic builds need a licensed machine |
