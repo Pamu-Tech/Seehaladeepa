@@ -42,6 +42,7 @@ Only needed when a model changes. It uses Blender 5.3.1 as a Python module (`pip
 ```
 python tools/terrain/build_terrain.py N06E080.hgt OUT_DIR
 python tools/audio/build_audio.py OUT_DIR
+python tools/audio/build_voice.py
 python tools/blender/build_assets.py OUT_DIR
 node game/scripts/pack-assets.mjs OUT_DIR
 ```

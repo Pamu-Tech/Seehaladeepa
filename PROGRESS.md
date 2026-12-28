@@ -1,5 +1,22 @@
 # Progress
 
+## 29 December 2026: draft Sinhala voices
+**Branch:** `feature/sinhala-voice`, started from `feature/3d-game`. Not pushed yet.
+
+**Completed:** the four talks (10 lines) have computer-made Sinhala speech, made with ElevenLabs. The owner chose the guide's voice from two samples. Captions follow the speech. The files are 386 KB together, and each one is downloaded only when that person speaks. The wordless stand-in is gone. The game says that the voices are computer-made drafts.
+
+**Checks**
+| Command | Result |
+|---|---|
+| `game`: `npm test`, `npm run build` | Passed, 18 tests. One is new: every talk has a recording and captions |
+| `game`: `npm run test:play`, run in parts | 10 of 10 passed |
+| Both welcome talks in Microsoft Edge on Windows | They played to the end, and each caption changed with its line |
+| `web`: build and `npm run test:e2e`, no base path | 55 of 56 passed. The slow-phone tap check **failed** again (584 ms, limit 200). See the known problem below |
+
+**Not checked:** the last talk in each mission by ear, Firefox, Safari, and the ElevenLabs terms for public use.
+
+**Needs a person:** a Sinhala speaker must review the words and the pronunciation.
+
 ## 29 December 2026: the work joined to `dev`, and tested on Windows
 **Branch:** `feature/3d-game`, started from `dev`.
 

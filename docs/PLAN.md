@@ -17,7 +17,7 @@ What stops: the old M2 (database first). The database work is now M4.
 |---|---|---|
 | M0 | Audit, documents, fixed tool versions, setup, reference game | Done, except that the GitHub repository could not be read yet |
 | M1 | Same small scene in Unity and Three.js, measured, one chosen | Done with the Three.js half only. The owner chose Three.js on 28 December 2026 |
-| M2 | Runtime, archive tutorial, Fa-Hien Lena | Built and tested with stand-in models and no voices. Speed on real computers and people's reviews are open |
+| M2 | Runtime, archive tutorial, Fa-Hien Lena | Built and tested with stand-in models and computer-made draft voices. Speed on real computers and people's reviews are open |
 | M3 | Vijaya and Kuveni in 3D | The text, evidence and questions exist in `web/` |
 | M4 to M7 | Database and editors, pilot, release, later seasons | As in `10_ROADMAP_AND_TESTING.md` |
 
