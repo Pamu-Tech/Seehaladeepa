@@ -1,18 +1,19 @@
 import { regionBytes } from "./files";
-import { isDone } from "./save";
+import { mouseSettings } from "./mouse-settings";
+import { isDone, loadSettings, saveSettings } from "./save";
 import type { BenchResult } from "./bench";
 import type { Exit } from "./game";
 import { qualities, type MissionFile, type Quality } from "./types";
 
 /** The light front page. Nothing in this file or its imports pulls in the 3D engine. */
-type Listed = Pick<MissionFile, "id" | "title" | "synopsis" | "place" | "minutes" | "region" | "next">;
+type Listed = Pick<MissionFile, "id" | "title" | "synopsis" | "place" | "minutes" | "region" | "next" | "optional">;
 declare const __MISSIONS__: Listed[];
 const missions = __MISSIONS__;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const base = import.meta.env.BASE_URL;
 const megabytes = (n: number) => `${(n / 1e6).toFixed(1)} MB`;
 let abort: AbortController | null = null;
-let chosenMission = missions.find((m) => m.id === new URLSearchParams(location.search).get("mission")) ?? missions.find((m) => !isDone(m.id)) ?? missions[0];
+let chosenMission = missions.find((m) => m.id === new URLSearchParams(location.search).get("mission")) ?? missions.find((m) => !m.optional && !isDone(m.id)) ?? missions.find((m) => !isDone(m.id)) ?? missions[0];
 
 /** The briefing for one mission. */
 function brief(m: Listed) {
@@ -22,10 +23,14 @@ function brief(m: Listed) {
   $("facts").textContent = `${m.place}. About ${m.minutes[0]} to ${m.minutes[1]} minutes. The 3D scene is a ${megabytes(regionBytes(m.region))} download and starts only when you enter.`;
   $("others").replaceChildren(...missions.filter((x) => x.id !== m.id).map((x) => {
     const b = document.createElement("button");
-    b.textContent = `${x.title}${isDone(x.id) ? " (done)" : ""}`;
+    b.textContent = `${x.title}${x.optional ? ", optional" : ""}${isDone(x.id) ? " (done)" : ""}`;
     b.onclick = () => { brief(x); $("title").focus(); };
     return b;
   }));
+  // Read again each time, because the pause menu may have changed them.
+  const settings = loadSettings();
+  $("mouse").replaceChildren();
+  mouseSettings($("mouse"), settings, () => saveSettings(settings));
 }
 brief(chosenMission);
 if (matchMedia("(hover: none) and (pointer: coarse)").matches) $("touch").hidden = false;

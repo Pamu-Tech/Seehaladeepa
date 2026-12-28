@@ -3,6 +3,7 @@
  "id": "archive-tutorial",
  "revision": 1,
  "status": "draft",
+ "optional": true,
  "region": "archive",
  "next": "fa-hien-lena",
  "chapterId": null,
@@ -79,7 +80,7 @@
   {
    "id": "turn",
    "kind": "look",
-   "goal": "Drag, or press Q and R, to look around the room."
+   "goal": "Click the scene and move the mouse to look around. Or press Q and R."
   },
   {
    "id": "welcome",

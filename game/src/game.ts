@@ -3,6 +3,8 @@ import { Archive } from "./archive";
 import { Sound } from "./audio";
 import { Forest } from "./forest";
 import * as rules from "./mission";
+import { Mouse } from "./mouse";
+import { mouseSettings } from "./mouse-settings";
 import { Panel, el } from "./panel";
 import { Person, Player } from "./player";
 import type { Assets, Region } from "./region";
@@ -22,6 +24,8 @@ export class Game {
   private readonly people = new Map<string, { data: PersonData; person: Person }>();
   private readonly sound: Sound;
   private readonly panel: Panel;
+  private readonly mouse: Mouse;
+  private releasedAt = 0;
   private readonly timer = new THREE.Timer();
   private readonly off = new AbortController();
   private readonly settings = loadSettings();
@@ -72,8 +76,14 @@ export class Game {
       next: () => { this.sound.next(); this.canvas.focus(); },
       menu: () => this.menu(),
       notebook: () => this.notebook(),
-      pause: (on) => { this.player.keys.clear(); this.sound.pause(on); },
+      pause: (on) => { this.player.keys.clear(); this.player.view.stop(); this.mouse.pause(on); this.sound.pause(on); },
     });
+    this.mouse = new Mouse(this.canvas, {
+      move: (dx, dy) => this.player.look(dx, dy, this.settings.sensitivity, this.settings.invert),
+      // Browsers use the Escape key themselves while the mouse is captured, so losing the mouse is the sign to pause.
+      lost: () => { this.releasedAt = performance.now(); if (!this.panel.open) this.menu(); },
+      changed: (on) => this.panel.captured(on),
+    }, this.off.signal);
     this.panel.size(this.settings.captionSize);
     this.applyQuality();
     this.player.camera(this.view.camera, 0, true);
@@ -91,7 +101,8 @@ export class Game {
     if (new URLSearchParams(location.search).has("tour")) {
       const w = window as unknown as Record<string, unknown>;
       w.__at = () => [this.player.at.x, this.player.at.z];
-      w.__go = (x: number, z: number, degrees: number) => { this.player.place(x, z); this.player.yaw = this.player.body.rotation.y = THREE.MathUtils.degToRad(degrees); };
+      w.__go = (x: number, z: number, degrees: number) => { this.player.place(x, z); this.player.face(THREE.MathUtils.degToRad(degrees)); };
+      w.__view = () => ({ yaw: this.player.yaw, pitch: this.player.view.pitch, body: this.player.body.rotation.y });
     }
     if (!rules.current(this.m, this.state)) this.debrief();
   }
@@ -145,6 +156,8 @@ export class Game {
   private listen() {
     const on = (t: EventTarget, n: string, f: (e: never) => void) => t.addEventListener(n, f as EventListener, { signal: this.off.signal });
     on(window, "keydown", (e: KeyboardEvent) => {
+      // The key press that let go of the mouse must not also close the menu it opened.
+      if (this.panel.open && e.code === "Escape" && performance.now() - this.releasedAt < 200) e.preventDefault();
       if (this.panel.open || e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.code === "Escape") {
         e.preventDefault(); // Or the same key press would close the panel it opens.
@@ -160,8 +173,6 @@ export class Game {
     on(window, "blur", () => this.player.keys.clear());
     on(window, "resize", () => this.view.resize(innerWidth, innerHeight));
     on(document, "visibilitychange", () => { if (document.hidden && !this.panel.open) this.menu(); });
-    on(this.canvas, "pointerdown", (e: PointerEvent) => { this.canvas.setPointerCapture(e.pointerId); this.canvas.focus({ preventScroll: true }); });
-    on(this.canvas, "pointermove", (e: PointerEvent) => { if (this.canvas.hasPointerCapture(e.pointerId)) this.player.look(e.movementX, e.movementY); });
     on(this.canvas, "webglcontextlost", (e: Event) => {
       e.preventDefault();
       this.leave({ to: "front", problem: "The graphics card stopped the 3D view. Your progress is saved. Choose Low quality and enter again, or read the mission instead." });
@@ -374,7 +385,8 @@ export class Game {
       this.panel.choice(d, "Picture quality", this.quality, [["low", "Low"], ["medium", "Medium"], ["high", "High"]], (v) => { this.auto = false; this.quality = v; this.applyQuality(); });
       this.panel.choice(d, "Sound", this.settings.muted ? "off" : "on", [["on", "On"], ["off", "Off"]], (v) => { this.settings.muted = v === "off"; this.sound.mute(this.settings.muted); keep(); });
       this.panel.choice(d, "Goal markers", this.settings.markers ? "on" : "off", [["on", "On"], ["off", "Off"]], (v) => { this.settings.markers = v === "on"; keep(); this.show(); });
-      el(d, "p", "Move: W A S D or arrows. Run: Shift. Look: drag, or Q and R. Act: E. Notebook: N.", "small");
+      mouseSettings(d, this.settings, keep);
+      el(d, "p", "Look: click the scene, then move the mouse. Escape lets go of it. Without a mouse: Q and R. Walk: W A S D or arrows. Run: Shift. Act: E. Notebook: N.", "small");
       this.panel.button(d, "Continue", close);
       if (!this.step) this.panel.button(d, "What you know now", () => this.debrief(), "");
       this.panel.button(d, "Start again", () => {
@@ -382,7 +394,7 @@ export class Game {
         this.sound.stop();
         this.speaker = null;
         this.player.place(x, z);
-        this.player.yaw = THREE.MathUtils.degToRad(heading);
+        this.player.face(THREE.MathUtils.degToRad(heading));
         this.set(rules.start(this.m));
         close();
       }, "");
@@ -398,6 +410,7 @@ export class Game {
   }
   close() {
     if (this.off.signal.aborted) return;
+    this.mouse.close();
     this.off.abort();
     this.view.renderer.setAnimationLoop(null);
     this.timer.dispose();

@@ -27,6 +27,8 @@ export type MissionFile = {
   place: string;
   minutes: [number, number];
   reconstruction: string;
+  /** An extra. It never opens or blocks another mission. */
+  optional: boolean;
   next: string | null;
   chapter: { id: string; version: number; entry: string } | null;
   spawn: { x: number; z: number; heading: number };
