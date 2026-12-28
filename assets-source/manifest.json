@@ -237,6 +237,117 @@
    "author": "Made by script for this project",
    "reviewer": null,
    "approval": "placeholder, not for public release"
+  },
+  {
+   "id": "shore-kit",
+   "version": 1,
+   "type": "environment",
+   "region": "shore",
+   "files": [
+    {
+     "path": "game/public/assets/shore.glb",
+     "bytes": 462868,
+     "sha256": "be6ebccdaebc0bd9a82b47e6f256ee59e9c2e1b977c223ded3e20ee5a63e1ba3"
+    }
+   ],
+   "source": "tools/blender/build_assets.py",
+   "rights": "Made for this project. No outside material.",
+   "claimIds": [
+    "tambapanni-landing"
+   ],
+   "reconstruction": "Invented. The chronicles do not describe the ship, the buildings or the objects closely enough to copy them, and the landing place is unknown. The palms are not an identified species.",
+   "author": "Made by script for this project",
+   "reviewer": null,
+   "approval": "placeholder, not for public release"
+  },
+  {
+   "id": "vijaya-followers",
+   "version": 1,
+   "type": "character",
+   "region": "shore",
+   "files": [
+    {
+     "path": "game/public/assets/follower.glb",
+     "bytes": 94352,
+     "sha256": "179c890e28836e438cf88af4dbb103b0ea5b424996e8038e7f68318c647079ed"
+    }
+   ],
+   "source": "tools/blender/build_assets.py",
+   "rights": "Made for this project. No outside material.",
+   "claimIds": [
+    "exile-both",
+    "dipavamsa-first-town",
+    "mahavamsa-red-hands"
+   ],
+   "reconstruction": "Figures from a story. The face is a stand-in shared by everyone, and the wrapped cloth is a guess. The reddened hands are from both chronicles.",
+   "author": "Made by script for this project",
+   "reviewer": null,
+   "approval": "placeholder, not for public release"
+  },
+  {
+   "id": "vijaya",
+   "version": 1,
+   "type": "character",
+   "region": "shore",
+   "files": [
+    {
+     "path": "game/public/assets/vijaya.glb",
+     "bytes": 86484,
+     "sha256": "d67a84cd3504c45e088b8f220a99f6e35cfd9ceeac42e2e7d5741bb1aa7f6fe2"
+    }
+   ],
+   "source": "tools/blender/build_assets.py",
+   "rights": "Made for this project. No outside material.",
+   "claimIds": [
+    "lineage-mahavamsa",
+    "lineage-dipavamsa"
+   ],
+   "reconstruction": "Figure from a story, not a portrait. No likeness of Vijaya is known to us. The face is the shared stand-in, and the clothes are a guess.",
+   "author": "Made by script for this project",
+   "reviewer": null,
+   "approval": "placeholder, not for public release"
+  },
+  {
+   "id": "kuvanna",
+   "version": 1,
+   "type": "character",
+   "region": "shore",
+   "files": [
+    {
+     "path": "game/public/assets/kuvanna.glb",
+     "bytes": 84920,
+     "sha256": "38d9deb79acbfbbadc615f8fcafdbee1c56bf0dce67cb75363301df561b43e1c"
+    }
+   ],
+   "source": "tools/blender/build_assets.py",
+   "rights": "Made for this project. No outside material.",
+   "claimIds": [
+    "kuvanna-meeting"
+   ],
+   "reconstruction": "Figure from a story, not a portrait. The face is the shared stand-in, and the clothes are a guess. Not matched with any modern community.",
+   "author": "Made by script for this project",
+   "reviewer": null,
+   "approval": "placeholder, not for public release"
+  },
+  {
+   "id": "sea-sound",
+   "version": 1,
+   "type": "audio",
+   "region": "shore",
+   "files": [
+    {
+     "path": "game/public/assets/sea.m4a",
+     "bytes": 191601,
+     "sha256": "f440d946718ac3132102b637d6a24f42acf9e04cbb7461a1af63264343a178ac"
+    }
+   ],
+   "source": "tools/audio/build_audio.py",
+   "rights": "Made for this project. No outside material.",
+   "claimIds": [],
+   "reconstruction": "Made from filtered noise. It is not a recording of any place.",
+   "author": "Made by script for this project",
+   "reviewer": null,
+   "approval": "placeholder, not for public release"
   }
  ]
 }

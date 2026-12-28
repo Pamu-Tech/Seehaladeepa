@@ -6,7 +6,11 @@
     "dig.glb": "cfca886253c85ac3ca8f4483050196ef5dadd2b7db1455aa3516516e92dd65c0",
     "explorer.glb": "5d8fcb30f88926d6293a3bb4cce7e23065e8475b35571a37e397950a8fced9d7",
     "guide.glb": "dcd361904e828185e99aa912b1cb42fcd7b5222f3565cc26126f2647e0ed09a7",
-    "archive.glb": "d3067abee6cf1f2230aee4ab06324942dc9865b3ace641b6684918d053eba261"
+    "archive.glb": "d3067abee6cf1f2230aee4ab06324942dc9865b3ace641b6684918d053eba261",
+    "shore.glb": "5f87ed7aebdff23bb9619b069ff01f31931bfbea84be88678fd77bd06aaaff1d",
+    "follower.glb": "1bea47e9a64793d12c1b668c442e0364ca03cf34b04c2ecef6575ac90b558b19",
+    "vijaya.glb": "d0f698d698b8f0194c0529ffd6761dddb180bfe3d1a72dd5f6d7645bcb38894b",
+    "kuvanna.glb": "e3cbac2f19521d41880a40f9e14eaa3e0b084f38535767b40c9e4140af11960c"
   },
   "assets": [
     {
@@ -15,8 +19,8 @@
       "triangles": 27118,
       "sizeMetres": [
         50.68,
-        92.0,
-        46.0
+        92,
+        46
       ],
       "status": "placeholder",
       "rights": "Original work, made by script for this project",
@@ -118,7 +122,7 @@
       "file": "forest.glb",
       "triangles": 820,
       "sizeMetres": [
-        7.0,
+        7,
         8.42,
         12.71
       ],
@@ -277,6 +281,214 @@
         12.8,
         9.8,
         4.2
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "shore_ship",
+      "file": "shore.glb",
+      "triangles": 2816,
+      "sizeMetres": [
+        9.2,
+        4.6,
+        5.5
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "shore_hall",
+      "file": "shore.glb",
+      "triangles": 1780,
+      "sizeMetres": [
+        6.83,
+        5.63,
+        4.2
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "shore_post",
+      "file": "shore.glb",
+      "triangles": 96,
+      "sizeMetres": [
+        0.81,
+        0.11,
+        2.6
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "shore_post_2",
+      "file": "shore.glb",
+      "triangles": 96,
+      "sizeMetres": [
+        0.81,
+        0.11,
+        2.6
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "shore_sign",
+      "file": "shore.glb",
+      "triangles": 136,
+      "sizeMetres": [
+        0.14,
+        0.85,
+        1.76
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "shore_lamp",
+      "file": "shore.glb",
+      "triangles": 632,
+      "sizeMetres": [
+        0.48,
+        0.47,
+        0.85
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "shore_seat",
+      "file": "shore.glb",
+      "triangles": 320,
+      "sizeMetres": [
+        1.09,
+        0.76,
+        0.54
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "shore_spindle",
+      "file": "shore.glb",
+      "triangles": 636,
+      "sizeMetres": [
+        0.4,
+        0.39,
+        0.56
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "shore_drum",
+      "file": "shore.glb",
+      "triangles": 576,
+      "sizeMetres": [
+        0.87,
+        0.56,
+        0.54
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "shore_stone",
+      "file": "shore.glb",
+      "triangles": 320,
+      "sizeMetres": [
+        0.69,
+        0.74,
+        1.46
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "shore_frame",
+      "file": "shore.glb",
+      "triangles": 504,
+      "sizeMetres": [
+        0.75,
+        1.04,
+        1.76
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "shore_palm_LOD0",
+      "file": "shore.glb",
+      "triangles": 1360,
+      "sizeMetres": [
+        5.34,
+        5.2,
+        6.81
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "shore_palm_LOD1",
+      "file": "shore.glb",
+      "triangles": 510,
+      "sizeMetres": [
+        5.34,
+        5.17,
+        6.78
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "follower_body",
+      "file": "follower.glb",
+      "triangles": 6088,
+      "sizeMetres": [
+        0.61,
+        0.31,
+        1.84
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "vijaya_body",
+      "file": "vijaya.glb",
+      "triangles": 6200,
+      "sizeMetres": [
+        0.61,
+        0.31,
+        1.89
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "kuvanna_body",
+      "file": "kuvanna.glb",
+      "triangles": 6168,
+      "sizeMetres": [
+        0.61,
+        0.32,
+        1.83
       ],
       "status": "placeholder",
       "rights": "Original work, made by script for this project",
