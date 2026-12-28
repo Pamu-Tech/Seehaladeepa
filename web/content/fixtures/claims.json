@@ -1,0 +1,756 @@
+[
+  {
+    "id": "early-occupation",
+    "revision": 1,
+    "statement": "People were using Fa-Hien Lena cave between about 48,000 and 34,000 years ago.",
+    "assessment": "well-supported",
+    "eventDate": {
+      "kind": "cal-bp",
+      "oldest": 48000,
+      "youngest": 34000,
+      "approximate": true
+    },
+    "limitations": "This is one cave. The dates are calibrated radiocarbon ranges, not exact years, and the phase probably covers several separate visits.",
+    "evidence": [
+      {
+        "passageId": "fhl-phases",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "cave-location",
+    "revision": 1,
+    "statement": "Fa-Hien Lena is near Bulathsinhala in the wet zone, about 75 km south-east of Colombo.",
+    "assessment": "well-supported",
+    "eventDate": null,
+    "limitations": "Modern location of the site.",
+    "evidence": [
+      {
+        "passageId": "fhl-site",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "rainforest-hunting",
+    "revision": 1,
+    "statement": "People at Fa-Hien Lena mainly hunted monkeys and tree squirrels in the rainforest.",
+    "assessment": "well-supported",
+    "eventDate": {
+      "kind": "cal-bp",
+      "oldest": 48000,
+      "youngest": 34000,
+      "approximate": true
+    },
+    "limitations": "The bones show what was brought to this cave. Plants and activity elsewhere are harder to see.",
+    "evidence": [
+      {
+        "passageId": "fhl-fauna",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "fauna-and-fire",
+    "revision": 1,
+    "statement": "Butchered and burnt animal bones were found in the cave's layers.",
+    "assessment": "well-supported",
+    "eventDate": null,
+    "limitations": "Not every bone was left by people. The study separates human marks from other damage.",
+    "evidence": [
+      {
+        "passageId": "fhl-fauna",
+        "relation": "supports"
+      },
+      {
+        "passageId": "fhl-phases",
+        "relation": "contextualises"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "bone-tools",
+    "revision": 1,
+    "statement": "The oldest layers contain worked bone, including ten finished tools.",
+    "assessment": "well-supported",
+    "eventDate": {
+      "kind": "cal-bp",
+      "oldest": 48000,
+      "youngest": 34000,
+      "approximate": true
+    },
+    "limitations": "That some points were fired or thrown is the authors' reading of the damage on them.",
+    "evidence": [
+      {
+        "passageId": "fhl-tools",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "later-cave-phases",
+    "revision": 1,
+    "statement": "People returned to the cave at about 13,000–12,000, 8,700–8,000 and 6,000–4,000 years ago.",
+    "assessment": "well-supported",
+    "eventDate": {
+      "kind": "cal-bp",
+      "oldest": 13000,
+      "youngest": 4000,
+      "approximate": true
+    },
+    "limitations": "The gaps mean no phase of use was identified at this cave. They do not mean the island was empty.",
+    "evidence": [
+      {
+        "passageId": "fhl-phases",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "study-names-no-people",
+    "revision": 1,
+    "statement": "The cave study does not name the people it describes or connect them with any figure in the chronicles.",
+    "assessment": "interpretation",
+    "eventDate": null,
+    "limitations": "This is our description of what the study covers, based on the sections we read.",
+    "evidence": [
+      {
+        "passageId": "fhl-phases",
+        "relation": "contextualises"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "lineage-mahavamsa",
+    "revision": 1,
+    "statement": "The Mahāvaṃsa says Vijaya's grandfather was a lion and his father was Sīhabāhu, founder of Sīhapura.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "This shows what the text says. It is not evidence of biological ancestry.",
+    "evidence": [
+      {
+        "passageId": "mhv-6-lineage",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "lineage-dipavamsa",
+    "revision": 1,
+    "statement": "The Dīpavaṃsa gives Vijaya the same descent from a lion through Sīhabāhu.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "The two chronicles share older material, so this agreement is not independent confirmation.",
+    "evidence": [
+      {
+        "passageId": "dpv-9-lineage",
+        "relation": "supports"
+      },
+      {
+        "passageId": "geiger-sources",
+        "relation": "contextualises"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "lion-name-hypothesis",
+    "revision": 1,
+    "statement": "The lion ancestor may be a legend that explains the name Sīhala, which contains the Pāli word for lion.",
+    "assessment": "hypothesis",
+    "eventDate": null,
+    "limitations": "This is Geiger's explanation from 1930. It cannot be tested directly.",
+    "evidence": [
+      {
+        "passageId": "geiger-lion",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "founder-pattern",
+    "revision": 1,
+    "statement": "The story resembles founding legends from other places, in which the first king is a rule-breaking outsider.",
+    "assessment": "interpretation",
+    "eventDate": null,
+    "limitations": "A shared pattern helps explain how the story was told. It does not decide whether a real person stands behind it. We have read only the abstract of this article.",
+    "evidence": [
+      {
+        "passageId": "strathern-abstract",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "exile-both",
+    "revision": 1,
+    "statement": "Both chronicles say Vijaya was sent away by ship because of his and his followers' conduct.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "Shared older material could explain the agreement.",
+    "evidence": [
+      {
+        "passageId": "mhv-6-exile",
+        "relation": "supports"
+      },
+      {
+        "passageId": "dpv-9-exile",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "route-mahavamsa",
+    "revision": 1,
+    "statement": "In the Mahāvaṃsa, Vijaya stops at Suppāraka and then reaches the island.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "The text names places, not a course. Any line on a map is our drawing.",
+    "evidence": [
+      {
+        "passageId": "mhv-6-exile",
+        "relation": "supports"
+      },
+      {
+        "passageId": "mhv-6-landing",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "route-dipavamsa",
+    "revision": 1,
+    "statement": "In the Dīpavaṃsa, Vijaya stops at Suppāra, spends three months at Bharukaccha, and is then blown to the island.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "The text names places, not a course. Any line on a map is our drawing.",
+    "evidence": [
+      {
+        "passageId": "dpv-9-exile",
+        "relation": "supports"
+      },
+      {
+        "passageId": "dpv-9-landing",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "supparaka-sopara",
+    "revision": 1,
+    "statement": "Suppāraka is usually matched with Sopara, north of Mumbai.",
+    "assessment": "well-supported",
+    "eventDate": null,
+    "limitations": "This identifies the port, not the voyage.",
+    "evidence": [
+      {
+        "passageId": "dppn-sopara",
+        "relation": "supports"
+      },
+      {
+        "passageId": "law-ports",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "bharukaccha-bharuch",
+    "revision": 1,
+    "statement": "Bharukaccha is usually matched with Bharuch in Gujarat.",
+    "assessment": "well-supported",
+    "eventDate": null,
+    "limitations": "This identifies the port, not the voyage.",
+    "evidence": [
+      {
+        "passageId": "law-ports",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "lala-gujarat",
+    "revision": 1,
+    "statement": "Lāḷa, the land the ships left, may be the old Lāṭa country in Gujarat.",
+    "assessment": "uncertain",
+    "eventDate": null,
+    "limitations": "One scholar's identification. Geiger thought the settlers' place of origin could not be decided.",
+    "evidence": [
+      {
+        "passageId": "law-lala",
+        "relation": "supports"
+      },
+      {
+        "passageId": "geiger-core",
+        "relation": "contradicts"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "tambapanni-landing",
+    "revision": 1,
+    "statement": "Both chronicles call the landing place Tambapaṇṇi. Its exact position is unknown.",
+    "assessment": "uncertain",
+    "eventDate": null,
+    "limitations": "The map marks a broad stretch of coast because no landing site has been established in the sources we read.",
+    "evidence": [
+      {
+        "passageId": "mhv-6-landing",
+        "relation": "supports"
+      },
+      {
+        "passageId": "dpv-9-landing",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "modern-coastline",
+    "revision": 1,
+    "statement": "The map shows today's coastline.",
+    "assessment": "well-supported",
+    "eventDate": null,
+    "limitations": "Ancient coasts and harbours may have looked different.",
+    "evidence": [
+      {
+        "passageId": "coastline",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "landing-day",
+    "revision": 1,
+    "statement": "Both chronicles place the landing at the time of the Buddha's passing.",
+    "assessment": "attested-in-text",
+    "eventDate": {
+      "kind": "calendar",
+      "earliest": -543,
+      "latest": -543,
+      "precision": "year",
+      "approximate": true
+    },
+    "limitations": "The match carries religious meaning, which is a reason to be careful with it as a date.",
+    "evidence": [
+      {
+        "passageId": "mhv-6-landing",
+        "relation": "supports"
+      },
+      {
+        "passageId": "dpv-9-landing",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "date-arranged",
+    "revision": 1,
+    "statement": "Geiger argued that the chronology was arranged to make the landing coincide with the Buddha's death.",
+    "assessment": "interpretation",
+    "eventDate": null,
+    "limitations": "One scholar's judgement, from 1930.",
+    "evidence": [
+      {
+        "passageId": "geiger-date",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "traditional-date",
+    "revision": 1,
+    "statement": "About 543 BCE is the traditional date for Vijaya's arrival. It is reckoned from the chronicles, not from an excavation.",
+    "assessment": "attested-in-text",
+    "eventDate": {
+      "kind": "calendar",
+      "earliest": -543,
+      "latest": -543,
+      "precision": "year",
+      "approximate": true
+    },
+    "limitations": "Geiger counts from 544 BCE. The year depends on the date used for the Buddha's passing, which is itself debated.",
+    "evidence": [
+      {
+        "passageId": "geiger-544",
+        "relation": "supports"
+      },
+      {
+        "passageId": "mhv-6-landing",
+        "relation": "contextualises"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "kuvanna-meeting",
+    "revision": 1,
+    "statement": "The Mahāvaṃsa tells how Vijaya met Kuvaṇṇā, a yakkhinī who sat spinning by a pond.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "The story contains supernatural events. What the chronicle meant by yakkhinī should not be matched with any modern community.",
+    "evidence": [
+      {
+        "passageId": "mhv-7-meeting",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "kuvanna-alliance",
+    "revision": 1,
+    "statement": "In the Mahāvaṃsa, Kuvaṇṇā becomes Vijaya's partner and helps him defeat the yakkhas.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "No independent record of these events is known to us.",
+    "evidence": [
+      {
+        "passageId": "mhv-7-alliance",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "kuvanna-parting",
+    "revision": 1,
+    "statement": "In the Mahāvaṃsa, Vijaya sends Kuvaṇṇā away when he marries a princess from Madhurā. She is killed, and her two children escape to the hills.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "This is the chronicle's telling, from the point of view of the court it celebrates.",
+    "evidence": [
+      {
+        "passageId": "mhv-7-parting",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "dipavamsa-silence",
+    "revision": 1,
+    "statement": "The Dīpavaṃsa's chapter on Vijaya does not mention Kuvaṇṇā at all.",
+    "assessment": "well-supported",
+    "eventDate": null,
+    "limitations": "This describes the text of chapter IX as we read it online. Later chronicles tell the story in other ways.",
+    "evidence": [
+      {
+        "passageId": "dpv-9-whole",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "dipavamsa-first-town",
+    "revision": 1,
+    "statement": "In the Dīpavaṃsa, Vijaya's men crawl ashore, their hands turn copper-coloured, and Tambapaṇṇi becomes the first town.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "A story that explains a place name may have been made to fit the name.",
+    "evidence": [
+      {
+        "passageId": "dpv-9-landing",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "shared-source",
+    "revision": 1,
+    "statement": "The two chronicles draw on shared older material, so they are not two independent witnesses.",
+    "assessment": "well-supported",
+    "eventDate": null,
+    "limitations": "The older commentaries they used are lost. Scholars describe them from what survives.",
+    "evidence": [
+      {
+        "passageId": "geiger-sources",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "mahavamsa-date",
+    "revision": 1,
+    "statement": "The Mahāvaṃsa was compiled around the 5th–6th century CE.",
+    "assessment": "well-supported",
+    "eventDate": {
+      "kind": "calendar",
+      "earliest": 401,
+      "latest": 600,
+      "precision": "century",
+      "approximate": true
+    },
+    "limitations": "An estimate from the author's links with datable kings.",
+    "evidence": [
+      {
+        "passageId": "law-mhv-date",
+        "relation": "supports"
+      },
+      {
+        "passageId": "strathern-abstract",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "dipavamsa-date",
+    "revision": 1,
+    "statement": "The Dīpavaṃsa reached its present form around the 4th to early 5th century CE.",
+    "assessment": "well-supported",
+    "eventDate": {
+      "kind": "calendar",
+      "earliest": 301,
+      "latest": 433,
+      "precision": "century",
+      "approximate": true
+    },
+    "limitations": "An estimate. The text probably grew in layers.",
+    "evidence": [
+      {
+        "passageId": "law-dpv-date",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "writing-gap",
+    "revision": 1,
+    "statement": "The surviving chronicles were written roughly eight to eleven hundred years after the traditional arrival date.",
+    "assessment": "well-supported",
+    "eventDate": null,
+    "limitations": "Calculated from approximate dates, so the gap is approximate too.",
+    "evidence": [
+      {
+        "passageId": "law-dpv-date",
+        "relation": "supports"
+      },
+      {
+        "passageId": "law-mhv-date",
+        "relation": "supports"
+      },
+      {
+        "passageId": "geiger-544",
+        "relation": "contextualises"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "seal-marriage-reading",
+    "revision": 1,
+    "statement": "A 2006 book is reported to read a seal from Chandraketugarh as the marriage of Vijaya and Kuveni.",
+    "assessment": "contested",
+    "eventDate": null,
+    "limitations": "Library records confirm that the book exists. We have not seen the page, the plate or the seal.",
+    "evidence": [
+      {
+        "passageId": "mondal-record",
+        "relation": "contextualises"
+      },
+      {
+        "passageId": "mondal-reading",
+        "relation": "mentions"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "seal-rival-reading",
+    "revision": 1,
+    "statement": "A 2004 thesis is reported to give a different reading and a 2nd-century CE date for the figure.",
+    "assessment": "contested",
+    "eventDate": null,
+    "limitations": "We have not been able to open the thesis, and we cannot yet say that both writers mean the same object.",
+    "evidence": [
+      {
+        "passageId": "sarkar-note",
+        "relation": "mentions"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "seal-original-missing",
+    "revision": 1,
+    "statement": "The original photographs are reported to be in an Indian Museum bulletin of 1990 that we have not obtained.",
+    "assessment": "uncertain",
+    "eventDate": null,
+    "limitations": "Until the plate, the object's record and its find-spot are checked, no conclusion can rest on this seal.",
+    "evidence": [
+      {
+        "passageId": "mukherjee-plate",
+        "relation": "mentions"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "later-royal-memory",
+    "revision": 1,
+    "statement": "A royal inscription at Polonnaruwa from 1186–1187 names Vijaya, son of Siṃha-Bāhu, as an ancestor.",
+    "assessment": "well-supported",
+    "eventDate": {
+      "kind": "calendar",
+      "earliest": 1186,
+      "latest": 1187,
+      "precision": "range",
+      "approximate": false
+    },
+    "limitations": "It proves that the tradition mattered to a king in the 1180s. It is not a record of the arrival.",
+    "evidence": [
+      {
+        "passageId": "slab-ancestry",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "migration-core",
+    "revision": 1,
+    "statement": "Geiger accepted that settlers came from India and thought their leader may have been called Vijaya.",
+    "assessment": "interpretation",
+    "eventDate": null,
+    "limitations": "One scholar's judgement from 1930. More recent work should be added before publication.",
+    "evidence": [
+      {
+        "passageId": "geiger-core",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  }
+]

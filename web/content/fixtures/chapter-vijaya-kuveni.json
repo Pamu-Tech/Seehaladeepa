@@ -1,0 +1,801 @@
+{
+  "schemaVersion": 1,
+  "id": "vijaya-kuveni",
+  "version": 1,
+  "contentLocale": "en",
+  "title": "Vijaya, Kuveni and the evidence",
+  "synopsis": "A prince, a voyage and a woman spinning by a pond. Read two ancient chronicles, look at what archaeologists found in a rainforest cave, and decide what each source can really tell you.",
+  "minutes": [
+    8,
+    10
+  ],
+  "entry": "archive",
+  "nodes": [
+    {
+      "id": "archive",
+      "title": "A question before the story",
+      "scene": "archive",
+      "sceneAlt": "An archive room at night. Palm-leaf manuscripts lie on a table below a large outline of Sri Lanka.",
+      "blocks": [
+        {
+          "kind": "guide",
+          "text": "You are a historian working in a digital museum. Tonight's file is one of the best-known stories in Sri Lanka: Prince Vijaya, his ships, and Kuveni by the pond."
+        },
+        {
+          "kind": "fact",
+          "text": "Tradition puts Vijaya's arrival at about 543 BCE.",
+          "claimIds": [
+            "traditional-date"
+          ]
+        },
+        {
+          "kind": "guide",
+          "text": "Before you open the file, make a guess. You can change your mind later. Were people already living on the island when that story begins?"
+        }
+      ],
+      "choices": [
+        {
+          "id": "yes",
+          "label": "Yes, people were here",
+          "target": "cave",
+          "remember": "first-guess"
+        },
+        {
+          "id": "no",
+          "label": "No, the island was empty",
+          "target": "cave",
+          "remember": "first-guess"
+        },
+        {
+          "id": "unsure",
+          "label": "I am not sure",
+          "target": "cave",
+          "remember": "first-guess"
+        }
+      ]
+    },
+    {
+      "id": "cave",
+      "title": "What the cave remembers",
+      "scene": "cave",
+      "sceneAlt": "A wide rock shelter in rainforest, with a small fire and layers of soil cut open in the floor.",
+      "blocks": [
+        {
+          "kind": "guide",
+          "text": "Start with the ground. Slide down through time and see where the traditional date falls."
+        },
+        {
+          "kind": "fact",
+          "text": "Archaeologists working at Fa-Hien Lena, a cave near Bulathsinhala, found that people were using it between about 48,000 and 34,000 years ago.",
+          "claimIds": [
+            "early-occupation",
+            "cave-location"
+          ]
+        }
+      ],
+      "panel": {
+        "kind": "depth"
+      },
+      "after": [
+        {
+          "kind": "fact",
+          "text": "The people here hunted monkeys and squirrels in the rainforest and shaped tools from bone.",
+          "claimIds": [
+            "rainforest-hunting",
+            "bone-tools"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "So people lived on the island tens of thousands of years before the traditional date of Vijaya's arrival. The study does not tell us what they called themselves.",
+          "claimIds": [
+            "early-occupation",
+            "traditional-date",
+            "study-names-no-people"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "open-chronicle",
+          "label": "Open the chronicles",
+          "target": "lion"
+        }
+      ]
+    },
+    {
+      "id": "lion",
+      "title": "The lion's grandson",
+      "scene": "manuscript",
+      "sceneAlt": "An open palm-leaf manuscript bound with cord. A stylised lion is drawn on one leaf.",
+      "blocks": [
+        {
+          "kind": "fact",
+          "text": "The Mahāvaṃsa begins Vijaya's story two generations early. A princess has two children with a lion. Her son Sīhabāhu grows up, kills the lion and founds a city, Sīhapura. Vijaya is his eldest son.",
+          "claimIds": [
+            "lineage-mahavamsa"
+          ]
+        },
+        {
+          "kind": "guide",
+          "text": "Nobody has to believe in a lion grandfather to learn from this page. Choose a detail and ask what it can tell you."
+        }
+      ],
+      "panel": {
+        "kind": "hotspots",
+        "prompt": "Look closer at the page",
+        "spots": [
+          {
+            "id": "the-lion",
+            "label": "The lion",
+            "x": 30,
+            "y": 48,
+            "blocks": [
+              {
+                "kind": "fact",
+                "text": "One explanation is that the lion accounts for a name. Sīha is the Pāli word for lion, and the people are called Sīhala.",
+                "claimIds": [
+                  "lion-name-hypothesis"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "the-second-text",
+            "label": "The second copy",
+            "x": 58,
+            "y": 66,
+            "blocks": [
+              {
+                "kind": "fact",
+                "text": "The older Dīpavaṃsa tells the same descent. That sounds like a second witness, but both chronicles used shared older material.",
+                "claimIds": [
+                  "lineage-dipavamsa",
+                  "shared-source"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "the-pattern",
+            "label": "The pattern",
+            "x": 80,
+            "y": 40,
+            "blocks": [
+              {
+                "kind": "fact",
+                "text": "Other places also tell of a first king who was an outsider and broke the rules. Rome has Romulus.",
+                "claimIds": [
+                  "founder-pattern"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "after": [
+        {
+          "kind": "fact",
+          "text": "A text like this is good evidence that people told this origin story. It is not evidence of who anyone's ancestors were.",
+          "claimIds": [
+            "lineage-mahavamsa",
+            "lion-name-hypothesis"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "follow-ships",
+          "label": "Follow the ships",
+          "target": "voyage"
+        }
+      ]
+    },
+    {
+      "id": "voyage",
+      "title": "Two routes to one island",
+      "scene": "voyage",
+      "sceneAlt": "Three small sailing ships on a dark sea, drifting apart under a wide sky.",
+      "blocks": [
+        {
+          "kind": "fact",
+          "text": "In both chronicles Vijaya is sent away by ship because of the trouble he and his followers cause.",
+          "claimIds": [
+            "exile-both"
+          ]
+        },
+        {
+          "kind": "guide",
+          "text": "The two texts do not describe quite the same journey. Switch between them on the map."
+        }
+      ],
+      "panel": {
+        "kind": "map"
+      },
+      "after": [
+        {
+          "kind": "fact",
+          "text": "Both give the same moment for the landing: the time of the Buddha's passing. The translator Wilhelm Geiger thought the dates had been arranged to make the two events meet.",
+          "claimIds": [
+            "landing-day",
+            "date-arranged"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "Two of the ports can be matched with modern towns. The place where the ships set out is uncertain, and so is the landing place.",
+          "claimIds": [
+            "supparaka-sopara",
+            "bharukaccha-bharuch",
+            "lala-gujarat",
+            "tambapanni-landing"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "go-ashore",
+          "label": "Go ashore",
+          "target": "kuveni"
+        }
+      ]
+    },
+    {
+      "id": "kuveni",
+      "title": "Who tells us about Kuveni?",
+      "scene": "pond",
+      "sceneAlt": "A still pond at dusk beneath a large tree. A spindle and thread rest on a stone. No one is in view.",
+      "blocks": [
+        {
+          "kind": "guide",
+          "text": "Most people in Sri Lanka know what happens next. Vijaya's men come ashore, and a woman called Kuveni is waiting. But which source says so?"
+        },
+        {
+          "kind": "guide",
+          "text": "Two chronicles are on your desk. You will read both. Choose which one to open first."
+        }
+      ],
+      "choices": [
+        {
+          "id": "mahavamsa-first",
+          "label": "Open the Mahāvaṃsa",
+          "target": "kuveni-mahavamsa",
+          "hideWhenTargetVisited": true
+        },
+        {
+          "id": "dipavamsa-first",
+          "label": "Open the Dīpavaṃsa",
+          "target": "kuveni-dipavamsa",
+          "hideWhenTargetVisited": true
+        }
+      ]
+    },
+    {
+      "id": "kuveni-mahavamsa",
+      "title": "Kuvaṇṇā in the Mahāvaṃsa",
+      "scene": "pond",
+      "sceneAlt": "A still pond at dusk beneath a large tree. A spindle and thread rest on a stone. No one is in view.",
+      "blocks": [
+        {
+          "kind": "fact",
+          "text": "Here she is called Kuvaṇṇā, and the text calls her a yakkhinī. A follower of Vijaya finds her spinning by a pond. She captures the men, but a blessed thread protects them. Vijaya draws his sword, she swears an oath, and the men go free.",
+          "claimIds": [
+            "kuvanna-meeting"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "She becomes his partner and helps him defeat the yakkhas.",
+          "claimIds": [
+            "kuvanna-alliance"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "Later he wants a queen of noble family and sends for a princess from Madhurā. Kuvaṇṇā is sent away and killed. Her son and daughter escape to the hills.",
+          "claimIds": [
+            "kuvanna-parting"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "then-dipavamsa",
+          "label": "Now read the Dīpavaṃsa",
+          "target": "kuveni-dipavamsa",
+          "hideWhenTargetVisited": true
+        },
+        {
+          "id": "compare",
+          "label": "Compare the two accounts",
+          "target": "silence",
+          "requiresVisited": [
+            "kuveni-mahavamsa",
+            "kuveni-dipavamsa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kuveni-dipavamsa",
+      "title": "A gap in the Dīpavaṃsa",
+      "scene": "manuscript",
+      "sceneAlt": "An open palm-leaf manuscript bound with cord. A stylised lion is drawn on one leaf.",
+      "blocks": [
+        {
+          "kind": "fact",
+          "text": "This is the older of the two chronicles. The men come ashore exhausted and crawl on their hands and knees. The soil turns their hands copper-coloured, and the place is named Tambapaṇṇi. It becomes the first town.",
+          "claimIds": [
+            "dipavamsa-date",
+            "dipavamsa-first-town"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "Then the chapter moves on. There is no pond, no spinning woman and no marriage. Kuvaṇṇā is not mentioned at all.",
+          "claimIds": [
+            "dipavamsa-silence"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "then-mahavamsa",
+          "label": "Now read the Mahāvaṃsa",
+          "target": "kuveni-mahavamsa",
+          "hideWhenTargetVisited": true
+        },
+        {
+          "id": "compare",
+          "label": "Compare the two accounts",
+          "target": "silence",
+          "requiresVisited": [
+            "kuveni-mahavamsa",
+            "kuveni-dipavamsa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "silence",
+      "title": "What does a silence mean?",
+      "scene": "archive",
+      "sceneAlt": "An archive room at night. Palm-leaf manuscripts lie on a table below a large outline of Sri Lanka.",
+      "blocks": [
+        {
+          "kind": "guide",
+          "text": "Put the two accounts side by side."
+        }
+      ],
+      "panel": {
+        "kind": "comparison",
+        "left": "Mahāvaṃsa",
+        "right": "Dīpavaṃsa",
+        "rows": [
+          {
+            "topic": "Written down",
+            "left": "Around the 5th–6th century CE",
+            "right": "Around the 4th to early 5th century CE",
+            "claimIds": [
+              "mahavamsa-date",
+              "dipavamsa-date"
+            ]
+          },
+          {
+            "topic": "Why he leaves",
+            "left": "Sent away for his and his followers' conduct",
+            "right": "Sent away after the people complain",
+            "claimIds": [
+              "exile-both"
+            ]
+          },
+          {
+            "topic": "Stops on the way",
+            "left": "Suppāraka",
+            "right": "Suppāra, then three months at Bharukaccha",
+            "claimIds": [
+              "route-mahavamsa",
+              "route-dipavamsa"
+            ]
+          },
+          {
+            "topic": "Landing",
+            "left": "Tambapaṇṇi, on the day of the Buddha's passing",
+            "right": "Tambapaṇṇi, at the time of the Buddha's passing",
+            "claimIds": [
+              "landing-day"
+            ]
+          },
+          {
+            "topic": "Kuvaṇṇā",
+            "left": "Met, joined, then sent away",
+            "right": "Not mentioned",
+            "claimIds": [
+              "kuvanna-meeting",
+              "dipavamsa-silence"
+            ]
+          }
+        ]
+      },
+      "challenge": {
+        "kind": "single",
+        "id": "reading-silence",
+        "question": "The older chronicle does not mention Kuveni. What can you conclude from that alone?",
+        "options": [
+          {
+            "id": "invented",
+            "text": "The later writer must have invented her.",
+            "correct": false,
+            "feedback": "That goes further than the evidence. A writer can leave out a story they knew, and the Mahāvaṃsa also used older material that is now lost.",
+            "claimIds": [
+              "dipavamsa-silence",
+              "shared-source"
+            ]
+          },
+          {
+            "id": "no-decision",
+            "text": "It does not settle the matter. The silence is worth noting, but it neither proves nor disproves the story.",
+            "correct": true,
+            "feedback": "Yes. Record the silence and what each text says, then look for other kinds of evidence. An absence is a clue, not a verdict.",
+            "claimIds": [
+              "dipavamsa-silence",
+              "shared-source"
+            ]
+          },
+          {
+            "id": "confirmed",
+            "text": "Both chronicles describe the voyage, so the Kuveni story is confirmed too.",
+            "correct": false,
+            "feedback": "Agreement on one part does not carry over to another. The two chronicles also share older material, so even their agreement is not independent.",
+            "claimIds": [
+              "exile-both",
+              "shared-source"
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "to-desk",
+          "label": "Take the next file",
+          "target": "case-file"
+        }
+      ]
+    },
+    {
+      "id": "case-file",
+      "title": "The seal nobody can show you",
+      "scene": "desk",
+      "sceneAlt": "A desk lamp over an open case file. The frame where a photograph should be is empty.",
+      "blocks": [
+        {
+          "kind": "guide",
+          "text": "A new file arrives. Someone says there is physical proof: a seal from Chandraketugarh, in West Bengal, that shows the marriage of Vijaya and Kuveni. If that is right, it would be remarkable. Check the file."
+        },
+        {
+          "kind": "guide",
+          "text": "There is no picture in this file, and we will not draw one. The original photographs have not been obtained, and an imitation could be mistaken for the real object."
+        }
+      ],
+      "panel": {
+        "kind": "case-file",
+        "items": [
+          {
+            "title": "The claim",
+            "known": "A book on the Chandraketugarh inscriptions was published in 2006. Library records confirm it.",
+            "missing": "The page itself. We only have a report that it reads the seal as a marriage of Vijaya and Kuveni.",
+            "claimIds": [
+              "seal-marriage-reading"
+            ]
+          },
+          {
+            "title": "The disagreement",
+            "known": "A thesis from 2004 is reported to read the figure differently and to date it to the 2nd century CE.",
+            "missing": "The text of the note, and proof that both writers are describing the same object.",
+            "claimIds": [
+              "seal-rival-reading"
+            ]
+          },
+          {
+            "title": "The original",
+            "known": "A museum bulletin from 1990 is named as the first publication.",
+            "missing": "The plate, the museum number, the place where the seal was found, and its date.",
+            "claimIds": [
+              "seal-original-missing"
+            ]
+          }
+        ]
+      },
+      "challenge": {
+        "kind": "single",
+        "id": "disputed-seal",
+        "question": "One writer links the seal to Vijaya and Kuveni. Another reads it differently. What should a historian do next?",
+        "options": [
+          {
+            "id": "pick-exciting",
+            "text": "Accept the reading that fits the chronicle.",
+            "correct": false,
+            "feedback": "Fitting a story we already know is not a test. If we choose readings because they match, the seal can never tell us anything new.",
+            "claimIds": [
+              "seal-marriage-reading",
+              "seal-rival-reading"
+            ]
+          },
+          {
+            "id": "check-original",
+            "text": "Find the original publication and photograph, then check where the object was found, its date and each reading of its letters.",
+            "correct": true,
+            "feedback": "Yes. Until that is done, the honest label is “contested”. The file stays open, and that is a perfectly good result.",
+            "claimIds": [
+              "seal-original-missing",
+              "seal-rival-reading"
+            ]
+          },
+          {
+            "id": "throw-out",
+            "text": "Throw the file away, because experts disagree.",
+            "correct": false,
+            "feedback": "Disagreement is a reason to look harder. The seal may still teach us something about Bengal, whichever reading holds up.",
+            "claimIds": [
+              "seal-rival-reading",
+              "seal-original-missing"
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "to-verdict",
+          "label": "Weigh the evidence",
+          "target": "verdict"
+        }
+      ]
+    },
+    {
+      "id": "verdict",
+      "title": "Weighing a chronicle",
+      "scene": "desk",
+      "sceneAlt": "A desk lamp over an open case file. The frame where a photograph should be is empty.",
+      "blocks": [
+        {
+          "kind": "fact",
+          "text": "One more piece of evidence. In 1186–1187 a king at Polonnaruwa had an inscription cut that names Vijaya, son of Siṃha-Bāhu, as an ancestor.",
+          "claimIds": [
+            "later-royal-memory"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "Scholars have weighed this story for a long time. In 1930 Geiger set aside the lion but accepted that settlers came from India, perhaps led by someone called Vijaya.",
+          "claimIds": [
+            "migration-core"
+          ]
+        },
+        {
+          "kind": "guide",
+          "text": "Now it is your turn."
+        }
+      ],
+      "challenge": {
+        "kind": "single",
+        "id": "later-text",
+        "question": "What does a later text describing Vijaya's arrival establish?",
+        "options": [
+          {
+            "id": "everything",
+            "text": "It proves the exact date and the complete story.",
+            "correct": false,
+            "feedback": "The chronicles were written many centuries after the traditional date, and the date itself seems to have been fitted to the Buddha's passing.",
+            "claimIds": [
+              "writing-gap",
+              "date-arranged"
+            ]
+          },
+          {
+            "id": "tradition",
+            "text": "It shows that the writer preserved this tradition. Dating the event itself needs other evidence.",
+            "correct": true,
+            "feedback": "Yes. The text is strong evidence for the tradition and weak evidence for the day it describes. Both halves of that sentence matter.",
+            "claimIds": [
+              "writing-gap",
+              "later-royal-memory"
+            ]
+          },
+          {
+            "id": "empty-island",
+            "text": "It proves that nobody lived on the island before.",
+            "correct": false,
+            "feedback": "Fa-Hien Lena shows people on the island tens of thousands of years earlier. Even in the chronicle, the island is already inhabited when Vijaya lands.",
+            "claimIds": [
+              "early-occupation",
+              "kuvanna-meeting"
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "to-timelines",
+          "label": "Build the timelines",
+          "target": "timelines"
+        }
+      ]
+    },
+    {
+      "id": "timelines",
+      "title": "Two clocks",
+      "scene": "archive",
+      "sceneAlt": "An archive room at night. Palm-leaf manuscripts lie on a table below a large outline of Sri Lanka.",
+      "blocks": [
+        {
+          "kind": "guide",
+          "text": "Every old story runs on two clocks. One is when the events happened, or are said to have happened. The other is when somebody wrote them down. Mixing them up is the easiest mistake in history."
+        }
+      ],
+      "challenge": {
+        "kind": "timeline",
+        "id": "two-clocks",
+        "question": "Put the four cards in order, oldest first, and choose the right clock for each.",
+        "success": "That is it. The cave and the voyage belong to the clock of events. The chronicles belong to the clock of writing, many centuries later. The two chronicles' date ranges overlap, so either order is accepted for them.",
+        "items": [
+          {
+            "id": "mahavamsa",
+            "label": "The Mahāvaṃsa is compiled",
+            "date": {
+              "kind": "calendar",
+              "earliest": 401,
+              "latest": 600,
+              "precision": "century",
+              "approximate": true
+            },
+            "lane": "text",
+            "claimIds": [
+              "mahavamsa-date"
+            ]
+          },
+          {
+            "id": "arrival",
+            "label": "Vijaya arrives, according to tradition",
+            "date": {
+              "kind": "calendar",
+              "earliest": -543,
+              "latest": -543,
+              "precision": "year",
+              "approximate": true
+            },
+            "lane": "event",
+            "claimIds": [
+              "traditional-date"
+            ]
+          },
+          {
+            "id": "dipavamsa",
+            "label": "The Dīpavaṃsa takes its present form",
+            "date": {
+              "kind": "calendar",
+              "earliest": 301,
+              "latest": 433,
+              "precision": "century",
+              "approximate": true
+            },
+            "lane": "text",
+            "claimIds": [
+              "dipavamsa-date"
+            ]
+          },
+          {
+            "id": "cave",
+            "label": "People use Fa-Hien Lena cave",
+            "date": {
+              "kind": "cal-bp",
+              "oldest": 48000,
+              "youngest": 34000,
+              "approximate": true
+            },
+            "lane": "event",
+            "claimIds": [
+              "early-occupation"
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Close the file",
+          "target": "close"
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "title": "The file stays open",
+      "scene": "coast",
+      "sceneAlt": "First light over a quiet coast. Low hills, a lagoon and an empty beach.",
+      "blocks": [
+        {
+          "kind": "guide",
+          "text": "You did not find out whether Vijaya was real. You found out what each source can carry, and that is what historians do."
+        },
+        {
+          "kind": "fact",
+          "text": "People lived on this island long before the date of the story. The story itself is old and was important to kings. The marriage seal is still a question.",
+          "claimIds": [
+            "early-occupation",
+            "later-royal-memory",
+            "seal-marriage-reading"
+          ]
+        }
+      ],
+      "terminal": true
+    }
+  ],
+  "takeaways": {
+    "told": [
+      {
+        "kind": "fact",
+        "text": "The chronicles preserve a founding story: the lion, the exile, the ships and, in the Mahāvaṃsa, Kuvaṇṇā.",
+        "claimIds": [
+          "lineage-mahavamsa",
+          "exile-both",
+          "kuvanna-meeting"
+        ]
+      },
+      {
+        "kind": "fact",
+        "text": "They set the arrival at about 543 BCE, matched to the Buddha's passing.",
+        "claimIds": [
+          "traditional-date",
+          "landing-day"
+        ]
+      }
+    ],
+    "known": [
+      {
+        "kind": "fact",
+        "text": "People used Fa-Hien Lena between about 48,000 and 34,000 years ago.",
+        "claimIds": [
+          "early-occupation"
+        ]
+      },
+      {
+        "kind": "fact",
+        "text": "The chronicles were written roughly eight to eleven hundred years after the traditional date.",
+        "claimIds": [
+          "writing-gap"
+        ]
+      }
+    ],
+    "open": [
+      {
+        "kind": "fact",
+        "text": "Where the ships left from, and where they landed.",
+        "claimIds": [
+          "lala-gujarat",
+          "tambapanni-landing"
+        ]
+      },
+      {
+        "kind": "fact",
+        "text": "What the Chandraketugarh seal really shows.",
+        "claimIds": [
+          "seal-marriage-reading",
+          "seal-rival-reading",
+          "seal-original-missing"
+        ]
+      }
+    ]
+  },
+  "relatedArticle": "vijaya-and-kuveni",
+  "review": {
+    "status": "draft",
+    "reviewer": null
+  },
+  "objectives": [
+    "Compare two chronicles that tell the same story differently",
+    "Decide what a disputed seal can and cannot prove",
+    "Tell when something happened apart from when it was written down"
+  ],
+  "place": "Western India to Sri Lanka, as the chronicles describe it",
+  "dateLabel": "About 543 BCE in tradition. The real date is uncertain"
+}

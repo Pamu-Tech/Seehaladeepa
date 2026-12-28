@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Seehaladeepa in 3D</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<main id="front">
+  <h1 id="title" tabindex="-1">Seehaladeepa</h1>
+  <p id="synopsis" class="lead"></p>
+  <p id="touch" hidden>The 3D version needs a keyboard. On a phone, use the reading version.</p>
+  <p class="row"><button id="enter" class="main">Enter in 3D</button> <button id="read">Read it instead</button> <a id="site" class="button" href="../en/journey" hidden>Back to the website</a></p>
+  <p id="facts" class="small"></p>
+  <div id="loading" hidden>
+    <label for="bar" id="loadtext">Loading</label>
+    <progress id="bar" max="1" value="0"></progress>
+    <button id="cancel">Cancel</button>
+  </div>
+  <div id="problem" role="alert" hidden></div>
+  <h2>Other missions</h2>
+  <p id="others" class="row"></p>
+  <details>
+    <summary>Picture quality and speed test</summary>
+    <p><label>Quality <select id="quality"><option value="auto">Automatic</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label></p>
+    <p>The speed test flies the camera along a fixed path for 22 seconds at each quality. Keep this tab in front and plug in your laptop. Results stay on your computer until you copy them.</p>
+    <p><button id="bench">Run the speed test</button></p>
+  </details>
+  <p class="small">Work in progress, not published. All 3D models are stand-ins, the voice is wordless, and no historian or Sinhala speaker has reviewed the text yet.</p>
+  <p class="small">Elevation: Terrain Tiles (Mapzen, AWS Open Data); SRTM courtesy of the U.S. Geological Survey.</p>
+</main>
+<article id="text" hidden></article>
+<div id="game" hidden></div>
+<section id="results" hidden></section>
+<noscript>This page needs JavaScript.</noscript>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "name": "seehaladeepa-game",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "content": "node scripts/build-content.mjs",
+    "dev": "node scripts/build-content.mjs && vite",
+    "build": "node scripts/build-content.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "test": "node scripts/build-content.mjs && vitest run",
+    "test:play": "node tests/play.mjs",
+    "assets": "node scripts/pack-assets.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "4.5.1",
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "@types/node": "22.20.8",
+    "@types/three": "0.188.0",
+    "meshoptimizer": "1.2.0",
+    "playwright": "1.63.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  },
+  "version": "0.1.0"
+}

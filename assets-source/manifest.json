@@ -1,0 +1,207 @@
+{
+ "schemaVersion": 1,
+ "note": "Triangle counts per level are in game/public/assets/assets.json. An asset without rights or a reviewer must not be published.",
+ "assets": [
+  {
+   "id": "shelter",
+   "version": 1,
+   "type": "environment",
+   "region": "fa-hien-lena",
+   "files": [
+    {
+     "path": "game/public/assets/shelter.glb",
+     "bytes": 665524,
+     "sha256": "6b4c7ae16a64dc1cc2490959e7966a28a94d2cbb9a84bb543207033c179ae236"
+    }
+   ],
+   "source": "tools/blender/build_assets.py",
+   "rights": "Made for this project. No outside material.",
+   "claimIds": [
+    "cave-location"
+   ],
+   "reconstruction": "Illustrative. About 30 by 20 m, facing east, from the 2019 paper. The shape is invented.",
+   "author": "Made by script for this project",
+   "reviewer": null,
+   "approval": "placeholder, not for public release"
+  },
+  {
+   "id": "forest-kit",
+   "version": 1,
+   "type": "vegetation",
+   "region": "fa-hien-lena",
+   "files": [
+    {
+     "path": "game/public/assets/forest.glb",
+     "bytes": 470488,
+     "sha256": "c057f78975e121f97ac98ec646ba36ac9d63e0752ec7ed8dbcb43f78775f5b99"
+    }
+   ],
+   "source": "tools/blender/build_assets.py",
+   "rights": "Made for this project. No outside material.",
+   "claimIds": [],
+   "reconstruction": "Generic lowland rainforest shapes, not identified species.",
+   "author": "Made by script for this project",
+   "reviewer": null,
+   "approval": "placeholder, not for public release"
+  },
+  {
+   "id": "dig-kit",
+   "version": 1,
+   "type": "props",
+   "region": "fa-hien-lena",
+   "files": [
+    {
+     "path": "game/public/assets/dig.glb",
+     "bytes": 45208,
+     "sha256": "46bd7f6788c9bea3ef84595235c4e550f844b829b103ce39b229b2360b8ca54e"
+    }
+   ],
+   "source": "tools/blender/build_assets.py",
+   "rights": "Made for this project. No outside material.",
+   "claimIds": [],
+   "reconstruction": "Invented dig. It shows no real trench or find.",
+   "author": "Made by script for this project",
+   "reviewer": null,
+   "approval": "placeholder, not for public release"
+  },
+  {
+   "id": "explorer",
+   "version": 1,
+   "type": "character",
+   "region": "fa-hien-lena",
+   "files": [
+    {
+     "path": "game/public/assets/explorer.glb",
+     "bytes": 112992,
+     "sha256": "6f7947757fcbf550e80cd041f8a1935b0a2bded6c692740687f021bb6fc73582"
+    }
+   ],
+   "source": "tools/blender/build_assets.py",
+   "rights": "Made for this project. No outside material.",
+   "claimIds": [],
+   "reconstruction": "Fictional modern explorer. Skin and face are stand-ins.",
+   "author": "Made by script for this project",
+   "reviewer": null,
+   "approval": "placeholder, not for public release"
+  },
+  {
+   "id": "guide",
+   "version": 1,
+   "type": "character",
+   "region": "fa-hien-lena",
+   "files": [
+    {
+     "path": "game/public/assets/guide.glb",
+     "bytes": 107632,
+     "sha256": "4e31df687d98b98cf97c2cc029c79ae00e410337da01a6ad96059648f4bdb663"
+    }
+   ],
+   "source": "tools/blender/build_assets.py",
+   "rights": "Made for this project. No outside material.",
+   "claimIds": [],
+   "reconstruction": "Fictional modern guide. Skin and face are stand-ins.",
+   "author": "Made by script for this project",
+   "reviewer": null,
+   "approval": "placeholder, not for public release"
+  },
+  {
+   "id": "ground",
+   "version": 1,
+   "type": "texture",
+   "region": "fa-hien-lena",
+   "files": [
+    {
+     "path": "game/public/assets/ground_color.webp",
+     "bytes": 126394,
+     "sha256": "0827c78991f57d719d6b7711673a52a4d85a43e90fb9b9495484de00bd8f79e1"
+    },
+    {
+     "path": "game/public/assets/ground_normal.webp",
+     "bytes": 186254,
+     "sha256": "bfb7bd4762ceb2a050c815b1b9932d77e2194ea256f5a188bc91d7b60296671c"
+    }
+   ],
+   "source": "tools/blender/textures.py",
+   "rights": "Made for this project. No outside material.",
+   "claimIds": [],
+   "reconstruction": "Generic leaf litter.",
+   "author": "Made by script for this project",
+   "reviewer": null,
+   "approval": "placeholder, not for public release"
+  },
+  {
+   "id": "terrain",
+   "version": 1,
+   "type": "terrain",
+   "region": "fa-hien-lena",
+   "files": [
+    {
+     "path": "game/public/assets/terrain.bin",
+     "bytes": 33282,
+     "sha256": "33ca2e86ee50ad331865461d91979f3dc8bb679efba3b8a2ff6ec1e22983e34e"
+    },
+    {
+     "path": "game/public/assets/terrain.json",
+     "bytes": 983,
+     "sha256": "1740fd2cf0174ec5d17efe63db40a8bce966cb268225bda1dab0b04cb1b33a58"
+    }
+   ],
+   "source": "tools/terrain/build_terrain.py",
+   "rights": "Terrain Tiles (Mapzen, AWS Open Data); SRTM courtesy of the U.S. Geological Survey. Credit is shown on the page. Confirm the wording before release.",
+   "claimIds": [
+    "cave-location"
+   ],
+   "reconstruction": "Modern ground surface at about 30 m, not the ancient one. The level floor and the ridge behind the cliff are added by hand.",
+   "author": "Made by script for this project",
+   "reviewer": null,
+   "approval": "placeholder, not for public release"
+  },
+  {
+   "id": "sound",
+   "version": 1,
+   "type": "audio",
+   "region": "fa-hien-lena",
+   "files": [
+    {
+     "path": "game/public/assets/forest.m4a",
+     "bytes": 196821,
+     "sha256": "61bec75f5e9bf69adccfe3e02293c1949b7fb6cc5d71fad4a7c540a2925db229"
+    },
+    {
+     "path": "game/public/assets/guide-placeholder.m4a",
+     "bytes": 82968,
+     "sha256": "0bbae19423641f22737d0cd55f6646c4bc9189c7a83637a3607587481c04efcd"
+    }
+   ],
+   "source": "tools/audio/build_audio.py",
+   "rights": "Made for this project. No outside material.",
+   "claimIds": [],
+   "reconstruction": "Synthetic forest sound and a wordless voice stand-in. No person was recorded or copied.",
+   "author": "Made by script for this project",
+   "reviewer": null,
+   "approval": "placeholder, not for public release"
+  },
+  {
+   "id": "archive-room",
+   "version": 1,
+   "type": "environment",
+   "region": "archive",
+   "files": [
+    {
+     "path": "game/public/assets/archive.glb",
+     "bytes": 192112,
+     "sha256": "0a17ba522631489bd5ac0a42e75640a09515c0689b5db22f9381f2f3c4c928e6"
+    }
+   ],
+   "source": "tools/blender/build_assets.py",
+   "rights": "Made for this project. The outline on the wall is Natural Earth 1:50m land, public domain.",
+   "claimIds": [
+    "modern-coastline"
+   ],
+   "reconstruction": "Invented present-day room. The palm leaves, drawing and record boxes are stand-ins and copy no real document.",
+   "author": "Made by script for this project",
+   "reviewer": null,
+   "approval": "placeholder, not for public release"
+  }
+ ]
+}

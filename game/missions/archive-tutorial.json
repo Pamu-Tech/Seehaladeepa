@@ -1,0 +1,203 @@
+{
+ "schemaVersion": 2,
+ "id": "archive-tutorial",
+ "revision": 1,
+ "status": "draft",
+ "region": "archive",
+ "next": "fa-hien-lena",
+ "chapterId": null,
+ "title": "The archive",
+ "synopsis": "An unfinished record of Sri Lanka's past is waiting in a quiet reading room. Learn how to look at evidence before you go looking for more.",
+ "place": "An invented archive, today",
+ "minutes": [
+  3,
+  5
+ ],
+ "reconstruction": "The archive, its archivist and every object in it are invented stand-ins. The outline on the wall is the modern coastline.",
+ "spawn": {
+  "x": 0,
+  "z": 2.3,
+  "heading": 180
+ },
+ "people": [
+  {
+   "id": "archivist",
+   "model": "guide",
+   "name": "Archivist",
+   "x": 1.15,
+   "z": -1.7,
+   "heading": -20
+  }
+ ],
+ "props": [],
+ "evidence": [
+  {
+   "id": "leaf",
+   "label": "The palm-leaf bundle",
+   "verb": "read",
+   "x": -2.9,
+   "y": 1.05,
+   "z": -0.6,
+   "look": "Palm leaves tied between two boards. This one is blank. It stands in for the copies that kept the island's chronicles alive.",
+   "claimIds": [
+    "lineage-mahavamsa",
+    "mahavamsa-date"
+   ]
+  },
+  {
+   "id": "drawing",
+   "label": "The drawing of layers",
+   "verb": "study",
+   "x": 2.9,
+   "y": 1.05,
+   "z": -0.6,
+   "look": "A drawing of soil, layer over layer. Whatever lies deeper was usually left earlier. The pattern here is invented.",
+   "claimIds": [
+    "early-occupation"
+   ]
+  },
+  {
+   "id": "map",
+   "label": "The wall map",
+   "verb": "study",
+   "x": 0,
+   "y": 1.9,
+   "z": -4.2,
+   "look": "The coast as it is today, with no mark for the place where Vijaya is said to have landed.",
+   "claimIds": [
+    "tambapanni-landing",
+    "modern-coastline"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "walk",
+   "kind": "move",
+   "goal": "Walk with W A S D or the arrow keys."
+  },
+  {
+   "id": "turn",
+   "kind": "look",
+   "goal": "Drag, or press Q and R, to look around the room."
+  },
+  {
+   "id": "welcome",
+   "kind": "talk",
+   "person": "archivist",
+   "goal": "Walk to the archivist and press E.",
+   "lines": [
+    {
+     "en": "Welcome. The record on this island's past is unfinished.",
+     "si": "සාදරයෙන් පිළිගන්නවා. මේ දිවයිනේ අතීත වාර්තාව තවම අසම්පූර්ණයි.",
+     "claimIds": []
+    },
+    {
+     "en": "Some of it was told and written down. Some of it was left in the ground.",
+     "si": "සමහර දේ කියැවුණා, ලියැවුණා. සමහර දේ පොළොවේ ඉතිරි වුණා.",
+     "claimIds": []
+    },
+    {
+     "en": "Look at three things in this room. Each one knows something different.",
+     "si": "මේ කාමරයේ දේවල් තුනක් බලන්න. එක එක දේ කියන්නේ වෙනස් දෙයක්.",
+     "claimIds": []
+    }
+   ]
+  },
+  {
+   "id": "look",
+   "kind": "inspect",
+   "goal": "Look at the marked objects.",
+   "items": [
+    "leaf",
+    "drawing",
+    "map"
+   ]
+  },
+  {
+   "id": "sort",
+   "kind": "sort",
+   "person": "archivist",
+   "goal": "Tell the archivist what each object can show.",
+   "prompt": "What kind of record is each one?",
+   "labels": [
+    {
+     "id": "text",
+     "text": "Told in a text"
+    },
+    {
+     "id": "ground",
+     "text": "Found in the ground"
+    },
+    {
+     "id": "open",
+     "text": "Not settled"
+    }
+   ],
+   "items": [
+    {
+     "evidence": "leaf",
+     "label": "text",
+     "text": "Vijaya's grandfather was a lion.",
+     "hint": "A chronicle says this. That makes it a story we can read, not a fact we can dig up."
+    },
+    {
+     "evidence": "drawing",
+     "label": "ground",
+     "text": "People were using Fa-Hien Lena about 48,000 years ago.",
+     "hint": "This rests on dated layers in a cave floor. Nobody wrote it down."
+    },
+    {
+     "evidence": "map",
+     "label": "open",
+     "text": "The exact place where Vijaya landed.",
+     "hint": "The chronicles name the place, but its position is unknown. Saying so is part of the record."
+    }
+   ]
+  },
+  {
+   "id": "send",
+   "kind": "talk",
+   "person": "archivist",
+   "goal": "Ask the archivist where to begin.",
+   "lines": [
+    {
+     "en": "Good. Keep those three apart, and the record will stay honest.",
+     "si": "හොඳයි. ඒ තුන වෙන් කරලා තියාගන්න. එතකොට වාර්තාව අවංකව තියෙයි.",
+     "claimIds": []
+    },
+    {
+     "en": "The first pages are missing. You will have to look for them in the floor of a cave.",
+     "si": "මුල් පිටු නැහැ. ඒවා හොයන්න වෙන්නේ ලෙනක පොළොවෙන්.",
+     "claimIds": []
+    }
+   ]
+  }
+ ],
+ "debrief": {
+  "told": [
+   {
+    "text": "The Mahāvaṃsa gives Vijaya a lion as grandfather.",
+    "claimIds": [
+     "lineage-mahavamsa"
+    ]
+   }
+  ],
+  "known": [
+   {
+    "text": "People used Fa-Hien Lena from about 48,000 years ago.",
+    "claimIds": [
+     "early-occupation"
+    ]
+   }
+  ],
+  "open": [
+   {
+    "text": "Where exactly Vijaya is said to have landed.",
+    "claimIds": [
+     "tambapanni-landing"
+    ]
+   }
+  ]
+ }
+}

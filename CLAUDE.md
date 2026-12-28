@@ -1,0 +1,9 @@
+# Claude Code instructions — Seehaladeepa
+Read README and all ten docs before changing code. The new 3D pack supersedes old 2D runtime instructions. Inspect repo, git status, existing work and installed tools. Do not overwrite unrelated work. The engine is Three.js (the owner chose it on 28 December 2026, see G2 in `docs/DECISIONS.md`); do not start Unity work. Blender mandatory asset workflow. No duplicate production engines. Use official version-matched docs, record decisions and test results. Build local vertical slice before expanding. Sinhala voice, English subtitles, real map-based geography, individually researched characters, evidence-based missions. No invented historical citations, exact coordinates, portraits or verified claims. No public deployment, paid services, credentials exposure, destructive git/database actions or publication without explicit owner approval. Keep PROGRESS.md updated. If blocked, document and continue safe independent tasks. Never claim generated placeholders or unrun tests are complete.
+
+## Where things are
+- `docs/00`–`10`: the owner's 3D pack, kept word for word. Change them only when the owner asks. Our own notes go in `docs/PLAN.md` and `docs/DECISIONS.md`.
+- `web/`: the light site (library, evidence, timeline, no-3D version of each mission). Read `web/CLAUDE.md` before changing it. It must never load 3D code on a page someone is only reading.
+- `game/`: the 3D game. One JSON file per mission in `game/missions/`; `npm run content` joins it with the claims in `web/` and fails on anything that does not match. `game/public/data/` and `web/public/play/` are generated.
+- `assets-source/`, `tools/`: Blender scripts and terrain tools. Generated files can always be rebuilt from them.
+- The library, sources and claims in `web/content/fixtures/` are the single source of truth for historical statements, also in 3D.

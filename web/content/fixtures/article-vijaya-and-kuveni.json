@@ -1,0 +1,233 @@
+{
+  "id": "vijaya-and-kuveni",
+  "contentLocale": "en",
+  "title": "Vijaya and Kuveni in the chronicles",
+  "summary": "What the Mahāvaṃsa and the Dīpavaṃsa say about Vijaya's arrival, where they differ, and what other evidence can and cannot add.",
+  "aliases": [
+    "Kuveni",
+    "Kuweni",
+    "Kuvanna",
+    "Kuvaṇṇā",
+    "Vijaya",
+    "Sinhabahu",
+    "Sīhabāhu",
+    "Tambapanni",
+    "Tambapaṇṇi",
+    "කුවේණි",
+    "විජය",
+    "සිංහබාහු",
+    "குவேனி",
+    "விஜயன்"
+  ],
+  "names": [
+    {
+      "label": "Vijaya",
+      "pali": "Vijaya",
+      "si": "විජය",
+      "ta": "விஜயன்"
+    },
+    {
+      "label": "Kuveni",
+      "pali": "Kuvaṇṇā",
+      "si": "කුවේණි",
+      "ta": "குவேனி"
+    },
+    {
+      "label": "Sinhabahu",
+      "pali": "Sīhabāhu",
+      "si": "සිංහබාහු",
+      "ta": "சிங்கபாகு"
+    }
+  ],
+  "sections": [
+    {
+      "id": "in-brief",
+      "heading": "In brief",
+      "blocks": [
+        {
+          "kind": "fact",
+          "text": "Vijaya is the founding king of the island in the Pāli chronicles. The Mahāvaṃsa says he met Kuvaṇṇā, now usually called Kuveni, soon after landing.",
+          "claimIds": [
+            "kuvanna-meeting",
+            "tambapanni-landing"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "Tradition dates the landing to about 543 BCE. The date comes from the chronicles and has not been established by archaeology.",
+          "claimIds": [
+            "traditional-date"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "People were living on the island tens of thousands of years earlier.",
+          "claimIds": [
+            "early-occupation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-story",
+      "heading": "The story in the Mahāvaṃsa",
+      "blocks": [
+        {
+          "kind": "fact",
+          "text": "Vijaya is the eldest son of Sīhabāhu, whose father was a lion.",
+          "claimIds": [
+            "lineage-mahavamsa"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "He and seven hundred followers are sent away by ship. They stop at Suppāraka and then reach the island.",
+          "claimIds": [
+            "exile-both",
+            "route-mahavamsa"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "One of his men finds Kuvaṇṇā spinning by a pond. She captures the men, but Vijaya forces her to free them.",
+          "claimIds": [
+            "kuvanna-meeting"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "She becomes his partner and helps him defeat the yakkhas.",
+          "claimIds": [
+            "kuvanna-alliance"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "He later marries a princess from Madhurā and sends Kuvaṇṇā away. She is killed, and her children escape to the hills.",
+          "claimIds": [
+            "kuvanna-parting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-older-chronicle",
+      "heading": "What the Dīpavaṃsa says instead",
+      "blocks": [
+        {
+          "kind": "fact",
+          "text": "The Dīpavaṃsa is the older chronicle. It gives the same descent and exile, and adds a three-month stay at Bharukaccha.",
+          "claimIds": [
+            "dipavamsa-date",
+            "lineage-dipavamsa",
+            "route-dipavamsa"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "Its chapter on Vijaya does not mention Kuvaṇṇā.",
+          "claimIds": [
+            "dipavamsa-silence"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "The two chronicles share older material, so where they agree they do not count as two independent witnesses.",
+          "claimIds": [
+            "shared-source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-date",
+      "heading": "Where 543 BCE comes from",
+      "blocks": [
+        {
+          "kind": "fact",
+          "text": "Both chronicles place the landing at the time of the Buddha's passing.",
+          "claimIds": [
+            "landing-day"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "Geiger, who translated the Mahāvaṃsa, argued that the chronology was arranged to produce this match.",
+          "claimIds": [
+            "date-arranged"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "The chronicles were written roughly eight to eleven hundred years after the traditional date.",
+          "claimIds": [
+            "writing-gap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-the-story",
+      "heading": "How scholars have read it",
+      "blocks": [
+        {
+          "kind": "fact",
+          "text": "Geiger accepted a migration from India and thought the leader may have been called Vijaya.",
+          "claimIds": [
+            "migration-core"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "He explained the lion as a legend about the name Sīhala.",
+          "claimIds": [
+            "lion-name-hypothesis"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "Alan Strathern compares Vijaya with Romulus as a founder who comes from outside and breaks the rules.",
+          "claimIds": [
+            "founder-pattern"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "other-evidence",
+      "heading": "Evidence outside the chronicles",
+      "blocks": [
+        {
+          "kind": "fact",
+          "text": "The study of Fa-Hien Lena cave dates its oldest phase of use to about 48,000–34,000 years ago. It does not name any people from the chronicles.",
+          "claimIds": [
+            "early-occupation",
+            "study-names-no-people"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "A royal inscription at Polonnaruwa from 1186–1187 names Vijaya as an ancestor. It shows how long the tradition mattered.",
+          "claimIds": [
+            "later-royal-memory"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "A seal from Chandraketugarh is reported to show the marriage of Vijaya and Kuveni. Another reading is also reported, and the original publication has not been obtained.",
+          "claimIds": [
+            "seal-marriage-reading",
+            "seal-rival-reading",
+            "seal-original-missing"
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedChapter": "vijaya-kuveni",
+  "updated": "2026-12-28",
+  "review": {
+    "status": "draft",
+    "reviewer": null
+  }
+}

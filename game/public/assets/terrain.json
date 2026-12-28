@@ -1,0 +1,23 @@
+{
+  "id": "fa-hien-lena-surroundings",
+  "status": "illustrative; modern ground surface, not the ancient one",
+  "anchor": {
+    "lon": 80.21527777777779,
+    "lat": 6.64861111111111,
+    "source": "claim cave-location, passage fhl-site",
+    "uncertaintyMetres": 30
+  },
+  "sourceCrs": "EPSG:4326",
+  "projectedCrs": "EPSG:32644",
+  "verticalDatum": "EGM96 (orthometric metres)",
+  "axes": "x = east, y = up, z = south, metres from the anchor",
+  "sizeMetres": 1536,
+  "points": 129,
+  "minHeight": 12.95,
+  "maxHeight": 290.61,
+  "encoding": "uint16 little endian, row 0 north, 0 = minHeight, 65535 = maxHeight",
+  "source": "Terrain Tiles on AWS, N06E080, mainly NASA SRTM 1 arc-second, about 30 m",
+  "credit": "Elevation: Terrain Tiles (Mapzen, AWS Open Data); SRTM courtesy of the U.S. Geological Survey",
+  "sourceSha256": "6a3b4f838e3fcf61b164fd61b95204a4f37bf0e4e313eeffad51e872e49590fd",
+  "gridSha256": "33ca2e86ee50ad331865461d91979f3dc8bb679efba3b8a2ff6ec1e22983e34e"
+}

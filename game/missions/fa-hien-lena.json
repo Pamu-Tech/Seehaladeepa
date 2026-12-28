@@ -1,0 +1,198 @@
+{
+ "schemaVersion": 2,
+ "id": "fa-hien-lena",
+ "revision": 1,
+ "status": "draft",
+ "region": "fa-hien-lena",
+ "next": null,
+ "chapterId": "forgotten-island",
+ "title": "The forgotten island",
+ "synopsis": "The first page of the record is not a page at all. It is the floor of a cave in the rainforest.",
+ "place": "Fa-Hien Lena, near Bulathsinhala, today",
+ "minutes": [
+  5,
+  8
+ ],
+ "reconstruction": "Illustrative. The hill comes from modern elevation data at about 30 m. The cliff follows the proportions in the 2019 paper. Trees, people and the dig are invented. The guide is a fictional modern person.",
+ "spawn": {
+  "x": 44,
+  "z": 6,
+  "heading": -90
+ },
+ "people": [
+  {
+   "id": "guide",
+   "model": "guide",
+   "name": "Guide",
+   "x": 3.2,
+   "z": -4.6,
+   "heading": 80
+  }
+ ],
+ "props": [
+  {
+   "asset": "dig_trench",
+   "x": -3.6,
+   "z": 3.4,
+   "heading": 0,
+   "radius": 1.7
+  },
+  {
+   "asset": "dig_table",
+   "x": 1.2,
+   "z": -7.2,
+   "heading": 12,
+   "radius": 1.0
+  },
+  {
+   "asset": "dig_lamp",
+   "x": -2.2,
+   "z": -1.4,
+   "heading": 0,
+   "radius": 0.4,
+   "light": true
+  }
+ ],
+ "evidence": [
+  {
+   "id": "charcoal",
+   "label": "The charcoal",
+   "verb": "study",
+   "x": -3.3,
+   "y": 0.75,
+   "z": 4.2,
+   "look": "A dark band low in the trench wall. Burnt wood can be dated, because radiocarbon measures how long ago something stopped living.",
+   "claimIds": [
+    "early-occupation"
+   ]
+  },
+  {
+   "id": "bones",
+   "label": "The bones",
+   "verb": "study",
+   "x": 1.2,
+   "y": 1.2,
+   "z": -6.6,
+   "look": "A tray for sorting bone. The tray is a stand-in, but the study counted real ones.",
+   "claimIds": [
+    "rainforest-hunting",
+    "fauna-and-fire"
+   ]
+  },
+  {
+   "id": "tools",
+   "label": "The worked bone",
+   "verb": "study",
+   "x": 1.35,
+   "y": 1.3,
+   "z": -7.75,
+   "look": "Small tubes for small finds. Some bones from this cave were shaped by hand.",
+   "claimIds": [
+    "bone-tools"
+   ]
+  },
+  {
+   "id": "upper",
+   "label": "The upper layers",
+   "verb": "study",
+   "x": -3.3,
+   "y": 1.55,
+   "z": 2.6,
+   "look": "Higher layers are usually younger, because they formed on top.",
+   "claimIds": [
+    "later-cave-phases"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "path",
+   "kind": "reach",
+   "goal": "Follow the path to the rock shelter.",
+   "x": 17,
+   "z": 5,
+   "radius": 7
+  },
+  {
+   "id": "welcome",
+   "kind": "talk",
+   "person": "guide",
+   "goal": "Find the guide by the table.",
+   "audio": "guide-placeholder.m4a",
+   "lines": [
+    {
+     "en": "Welcome. This is Fa-Hien Lena.",
+     "si": "ආයුබෝවන්. මේ ෆා-හියන් ලෙන.",
+     "claimIds": [
+      "cave-location"
+     ],
+     "startMs": 200,
+     "endMs": 3800
+    },
+    {
+     "en": "People were already using this cave about 48,000 years ago.",
+     "si": "මීට අවුරුදු හතළිස් අටදාහකට විතර කලිනුත් මිනිස්සු මේ ලෙන පාවිච්චි කළා.",
+     "claimIds": [
+      "early-occupation"
+     ],
+     "startMs": 4200,
+     "endMs": 9400
+    },
+    {
+     "en": "Look at the three markers. Then come back to me.",
+     "si": "සලකුණු තුන බලන්න. ඊට පස්සේ මා ළඟට එන්න.",
+     "claimIds": [],
+     "startMs": 9800,
+     "endMs": 13800
+    }
+   ]
+  },
+  {
+   "id": "finds",
+   "kind": "inspect",
+   "goal": "Look closer at the finds.",
+   "items": [
+    "charcoal",
+    "bones",
+    "tools"
+   ]
+  },
+  {
+   "id": "doubt",
+   "kind": "talk",
+   "person": "guide",
+   "goal": "Tell the guide what you found.",
+   "lines": [
+    {
+     "en": "So people hunted here, and shaped bone, very long ago.",
+     "si": "ඉතින් ගොඩක් ඉස්සර මිනිස්සු මෙහේ දඩයම් කළා, ඇටකටු හැඩගැස්සුවා.",
+     "claimIds": [
+      "rainforest-hunting",
+      "bone-tools"
+     ]
+    },
+    {
+     "en": "But did they stay the whole time? Look at the upper layers before you decide.",
+     "si": "හැබැයි එයාලා දිගටම මෙහේ හිටියද? තීරණය කරන්න කලින් උඩ ස්ථර බලන්න.",
+     "claimIds": []
+    }
+   ]
+  },
+  {
+   "id": "later",
+   "kind": "inspect",
+   "goal": "Look at the upper layers in the trench.",
+   "items": [
+    "upper"
+   ]
+  },
+  {
+   "id": "entry",
+   "kind": "question",
+   "person": "guide",
+   "goal": "Go back to the guide and write the first entry.",
+   "questionFrom": "first-entry"
+  }
+ ],
+ "debriefFrom": "forgotten-island"
+}

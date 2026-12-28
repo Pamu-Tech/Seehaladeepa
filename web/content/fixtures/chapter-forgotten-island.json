@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "id": "forgotten-island",
+  "version": 1,
+  "contentLocale": "en",
+  "title": "The forgotten island",
+  "synopsis": "You receive an unfinished record of Sri Lanka's past. The first page is not a page at all. It is the floor of a cave.",
+  "objectives": [
+    "Learn to open evidence and read its label",
+    "See how archaeologists date people who left no writing"
+  ],
+  "place": "Fa-Hien Lena, near Bulathsinhala",
+  "dateLabel": "About 48,000 to 4,000 years ago",
+  "minutes": [
+    3,
+    5
+  ],
+  "entry": "record",
+  "nodes": [
+    {
+      "id": "record",
+      "title": "An unfinished record",
+      "scene": "coast",
+      "sceneAlt": "First light over a quiet coast. Low hills, a lagoon and an empty beach.",
+      "blocks": [
+        {
+          "kind": "guide",
+          "text": "Every island holds a memory. Some survive in stone, some in manuscripts, and some in stories passed from one generation to another."
+        },
+        {
+          "kind": "guide",
+          "text": "The history of this island is scattered across thousands of years. Your journey is to discover what remains, understand what it tells us, and preserve it for those who come after you."
+        },
+        {
+          "kind": "guide",
+          "text": "You are a young explorer at a digital archive. The record in front of you is unfinished, and the first pages are missing. You will have to look for them in the ground."
+        }
+      ],
+      "choices": [
+        {
+          "id": "begin",
+          "label": "Go to the cave",
+          "target": "floor"
+        }
+      ]
+    },
+    {
+      "id": "floor",
+      "title": "A floor made of time",
+      "scene": "cave",
+      "sceneAlt": "A wide rock shelter in rainforest, with a small fire and layers of soil cut open in the floor.",
+      "blocks": [
+        {
+          "kind": "fact",
+          "text": "This is Fa-Hien Lena, a cave in the wet zone about 75 km south-east of Colombo. People left fires, bones and tools here, and soil covered them, layer after layer.",
+          "claimIds": [
+            "cave-location",
+            "fauna-and-fire"
+          ]
+        },
+        {
+          "kind": "guide",
+          "text": "Nobody wrote anything down, but the layers can still be read. Look closer at three finds. Under each statement you can check the evidence, and add it to your notebook."
+        }
+      ],
+      "panel": {
+        "kind": "hotspots",
+        "prompt": "Look closer at the layers",
+        "spots": [
+          {
+            "id": "charcoal",
+            "label": "Charcoal",
+            "x": 52,
+            "y": 66,
+            "blocks": [
+              {
+                "kind": "fact",
+                "text": "Radiocarbon dating measures how long ago something stopped living. Here, thirty dates fall into groups. The oldest group is about 48,000 to 34,000 years old.",
+                "claimIds": [
+                  "early-occupation"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "bones",
+            "label": "Animal bones",
+            "x": 30,
+            "y": 86,
+            "blocks": [
+              {
+                "kind": "fact",
+                "text": "Most of the bones that could be identified come from monkeys and tree squirrels. Hunting such quick animals in a rainforest takes skill and planning.",
+                "claimIds": [
+                  "rainforest-hunting"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "tools",
+            "label": "Worked bone",
+            "x": 70,
+            "y": 86,
+            "blocks": [
+              {
+                "kind": "fact",
+                "text": "Some bones were shaped into tools. Damage on a few points suggests that they were fired or thrown.",
+                "claimIds": [
+                  "bone-tools"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "weigh",
+          "label": "Weigh what you found",
+          "target": "limits"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What a cave can and cannot say",
+      "scene": "cave",
+      "sceneAlt": "A wide rock shelter in rainforest, with a small fire and layers of soil cut open in the floor.",
+      "blocks": [
+        {
+          "kind": "fact",
+          "text": "People came back to this cave in later periods too, the last of them about 6,000 to 4,000 years ago.",
+          "claimIds": [
+            "later-cave-phases"
+          ]
+        },
+        {
+          "kind": "guide",
+          "text": "Your first entry is almost ready. Decide what it should say."
+        }
+      ],
+      "challenge": {
+        "kind": "single",
+        "id": "first-entry",
+        "question": "Which sentence can the cave support?",
+        "options": [
+          {
+            "id": "names",
+            "text": "The first people of the island were the yakkhas of the chronicles.",
+            "correct": false,
+            "feedback": "The study names no people from the chronicles. Bones and tools can show how people lived, but not what later writers would call them.",
+            "claimIds": [
+              "study-names-no-people"
+            ]
+          },
+          {
+            "id": "hunters",
+            "text": "People hunted in this rainforest tens of thousands of years ago.",
+            "correct": true,
+            "feedback": "Yes. That is what the dated layers, the bones and the tools show together, and it claims nothing more.",
+            "claimIds": [
+              "early-occupation",
+              "rainforest-hunting"
+            ]
+          },
+          {
+            "id": "whole-island",
+            "text": "The whole island was settled 48,000 years ago.",
+            "correct": false,
+            "feedback": "One cave can speak only for itself. Other sites would be needed to say how widely people lived.",
+            "claimIds": [
+              "early-occupation"
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "file",
+          "label": "Write the first entry",
+          "target": "entry"
+        }
+      ]
+    },
+    {
+      "id": "entry",
+      "title": "The first entry",
+      "scene": "archive",
+      "sceneAlt": "An archive room at night. Palm-leaf manuscripts lie on a table below a large outline of Sri Lanka.",
+      "blocks": [
+        {
+          "kind": "fact",
+          "text": "The record now begins with people hunting in a rainforest, long before anyone on the island is known to us by name.",
+          "claimIds": [
+            "early-occupation",
+            "study-names-no-people"
+          ]
+        },
+        {
+          "kind": "guide",
+          "text": "The next pages are different. They were written down, by people with a story to tell."
+        }
+      ],
+      "terminal": true
+    }
+  ],
+  "takeaways": {
+    "told": [],
+    "known": [
+      {
+        "kind": "fact",
+        "text": "People used Fa-Hien Lena between about 48,000 and 34,000 years ago, and again later.",
+        "claimIds": [
+          "early-occupation",
+          "later-cave-phases"
+        ]
+      },
+      {
+        "kind": "fact",
+        "text": "They hunted monkeys and squirrels and made tools from bone.",
+        "claimIds": [
+          "rainforest-hunting",
+          "bone-tools"
+        ]
+      }
+    ],
+    "open": [
+      {
+        "kind": "fact",
+        "text": "Who these people were, and what they called themselves.",
+        "claimIds": [
+          "study-names-no-people"
+        ]
+      }
+    ]
+  },
+  "relatedArticle": null,
+  "review": {
+    "status": "draft",
+    "reviewer": null
+  }
+}

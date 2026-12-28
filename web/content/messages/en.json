@@ -1,0 +1,304 @@
+{
+  "siteName": "Seehaladeepa",
+  "tagline": "Explore history. Discover the evidence. Form your own understanding.",
+  "skip": "Skip to content",
+  "demoBanner": "Private demo. The content is a draft and no historian has reviewed it.",
+  "uiDraft": "",
+  "fallbackNotice": "",
+  "nav": {
+    "label": "Main",
+    "journey": "Journey",
+    "timeline": "Timeline and map",
+    "evidence": "Evidence",
+    "library": "Library",
+    "notebook": "Notebook",
+    "about": "About",
+    "language": "Language"
+  },
+  "home": {
+    "title": "The island is older than its oldest story",
+    "start": "Start the journey",
+    "continue": "Continue the journey",
+    "explore": "Read the history",
+    "sectionLabel": "A cut through time, drawn to scale",
+    "sectionNote": "Every centimetre here stands for the same number of years. This is a drawing of time, not of the real soil at the cave.",
+    "featuredHeading": "Featured investigation",
+    "minutes": "About {a} to {b} minutes. No account needed.",
+    "evidenceHeading": "Three things in the file",
+    "evidenceIntro": "Each one answers a different question. None of them answers all of them.",
+    "seasonsHeading": "The whole journey",
+    "seasonsIntro": "Two missions are ready to try. The rest are plans. Each one will be researched and checked before it opens, so titles and order may change."
+  },
+  "section": {
+    "today": "Today",
+    "chronicles": "The chronicles are written",
+    "arrival": "Vijaya arrives, according to tradition",
+    "later": "People return to the cave in three later phases",
+    "gap": "No phase of use identified at this cave",
+    "oldest": "People live and hunt at Fa-Hien Lena cave",
+    "yearsAgo": "{n} years ago",
+    "slider": "Years before the present",
+    "goArrival": "Go to the traditional arrival",
+    "goOldest": "Go to the oldest layer",
+    "atToday": "You are at the surface, in the present.",
+    "atChronicles": "About now, the surviving chronicles are being written.",
+    "atArrival": "This is the traditional time of Vijaya's arrival, about 543 BCE.",
+    "atCave": "People are using Fa-Hien Lena cave.",
+    "atGap": "No phase of use has been identified at this cave for this time. Other places may tell us more.",
+    "listHeading": "The same timeline as a list"
+  },
+  "journey": {
+    "heading": "Journey",
+    "intro": "Each mission is a short investigation. You read, compare and decide, and nothing you choose changes what the sources say.",
+    "freeExplore": "Free explore: open any finished mission",
+    "locked": "Finish “{title}” to open this",
+    "soon": "Coming soon",
+    "done": "Completed",
+    "ready": "Ready to play",
+    "progress": "In progress",
+    "again": "Play again",
+    "open": "Open the mission",
+    "textVersion": "Read it as plain text",
+    "play3d": "Play in 3D",
+    "playArchive": "Start in the 3D archive",
+    "playNote": "Needs a computer with a keyboard. Nothing in 3D loads until you enter.",
+    "scenes": "{n} scenes",
+    "objectives": "What you will do",
+    "place": "Place",
+    "date": "Period",
+    "missions": "{n} missions planned",
+    "next": "Next mission",
+    "nextSoon": "The next mission is still being researched.",
+    "all": "All missions"
+  },
+  "story": {
+    "noScript": "The interactive version needs JavaScript. The whole chapter is also available as text.",
+    "illustration": "Original illustration. It is not evidence.",
+    "progress": "{n} of {total} scenes visited",
+    "trail": "Scenes you have visited",
+    "restart": "Start again",
+    "resumed": "You are back where you left off.",
+    "outdated": "This chapter has changed since your last visit, so it starts from the beginning.",
+    "back": "Previous scene",
+    "answerFirst": "Answer the question to continue.",
+    "readBoth": "Read both accounts to continue.",
+    "question": "Your call",
+    "check": "Check my answer",
+    "pickOne": "Choose an answer first.",
+    "tryAgain": "Not quite. Try another answer.",
+    "right": "That holds up.",
+    "attempts": "You can try as often as you like.",
+    "earlier": "Move earlier",
+    "later": "Move later",
+    "laneEvent": "When it happened, or is said to have",
+    "laneText": "When it was written down",
+    "lane": "Which clock?",
+    "oldest": "Oldest",
+    "newest": "Most recent",
+    "needLane": "Choose a clock for every card.",
+    "wrongLane": "Look again at the clock for: {items}.",
+    "wrongOrder": "“{a}” is later than “{b}”, so it should come after it.",
+    "takeaways": "What you can take away",
+    "told": "What the chronicles tell",
+    "known": "What is independently supported",
+    "open": "What is still open",
+    "firstGuess": "Your first guess was “{guess}”.",
+    "badges": "Earned in this chapter",
+    "earned": "Earned",
+    "notEarned": "Not yet",
+    "readArticle": "Read the full article",
+    "seeSources": "See every source",
+    "replay": "Play again",
+    "chapterDone": "Chapter complete"
+  },
+  "badges": {
+    "explorer": {
+      "name": "Explorer",
+      "how": "Visit every scene"
+    },
+    "source-detective": {
+      "name": "Source detective",
+      "how": "Open at least four pieces of evidence"
+    },
+    "timeline-navigator": {
+      "name": "Timeline navigator",
+      "how": "Place the cards on the two clocks"
+    },
+    "critical-reader": {
+      "name": "Critical reader",
+      "how": "Finish the chapter"
+    }
+  },
+  "panel": {
+    "known": "What we know",
+    "missing": "What is missing",
+    "topic": "Detail"
+  },
+  "map": {
+    "heading": "Stops named in the chronicles",
+    "choose": "Show the route in",
+    "mahavamsa": "The Mahāvaṃsa",
+    "dipavamsa": "The Dīpavaṃsa",
+    "cave": "Fa-Hien Lena cave",
+    "caption": "Modern coastline. Dashed lines only join the places in the order the text names them. They are not a sailing route.",
+    "solid": "Matched with a modern town",
+    "area": "Position uncertain",
+    "listHeading": "Stops in order",
+    "lala": "Lāḷa, where the ships leave. Perhaps Gujarat",
+    "supparaka": "Suppāraka, usually matched with Sopara",
+    "bharukaccha": "Bharukaccha, usually matched with Bharuch",
+    "landing": "Tambapaṇṇi, the landing place. Exact position unknown"
+  },
+  "evidence": {
+    "heading": "Evidence",
+    "intro": "Every source used in this demo, what it can show, and how far we have checked it.",
+    "check": "Check the evidence",
+    "close": "Close",
+    "drawerTitle": "Evidence",
+    "limits": "Keep in mind",
+    "passage": "What it says, in our words",
+    "locator": "Where to find it",
+    "written": "Work dated",
+    "eventDate": "Event dated",
+    "original": "Open the original",
+    "sourcePage": "About this source",
+    "addNote": "Add to notebook",
+    "inNotebook": "In your notebook",
+    "pin": "Pin to compare",
+    "unpin": "Unpin",
+    "pinFull": "You can compare two at a time. Unpin one first.",
+    "compare": "Compare pinned evidence",
+    "compareHeading": "Side by side",
+    "compareHint": "Choose two pieces of evidence to see them side by side.",
+    "first": "First",
+    "second": "Second",
+    "nothing": "Choose one",
+    "canShow": "What it can show",
+    "cannotShow": "What it cannot show",
+    "edition": "Edition",
+    "author": "Author",
+    "unknownAuthor": "Not named",
+    "language": "Language",
+    "rights": "Rights",
+    "accessed": "Last opened",
+    "checking": "How far we checked",
+    "passagesHeading": "Passages used",
+    "claimsHeading": "Statements that rely on it",
+    "notSeen": "Not seen by us",
+    "filter": "Type of source",
+    "all": "All sources",
+    "review": "Review",
+    "draft": "Draft. No named reviewer yet."
+  },
+  "assessment": {
+    "well-supported": "Well supported",
+    "attested-in-text": "Told in a text",
+    "contested": "Contested",
+    "uncertain": "Uncertain",
+    "hypothesis": "Hypothesis",
+    "interpretation": "Interpretation"
+  },
+  "assessmentHelp": {
+    "well-supported": "The sources we read back this up directly.",
+    "attested-in-text": "A text says this. That does not make it a fact.",
+    "contested": "Readers of the evidence disagree.",
+    "uncertain": "The evidence does not settle this.",
+    "hypothesis": "A possible explanation that has not been confirmed.",
+    "interpretation": "A named scholar's or our own reading of the evidence."
+  },
+  "relation": {
+    "supports": "Supports this",
+    "contradicts": "Pulls against this",
+    "contextualises": "Gives context",
+    "mentions": "Mentioned, not confirmed"
+  },
+  "sourceType": {
+    "chronicle": "Chronicle",
+    "commentary": "Commentary",
+    "inscription": "Inscription",
+    "archaeology": "Archaeology",
+    "scholarship": "Scholarship",
+    "catalogue": "Catalogue",
+    "lead": "Unverified lead",
+    "map-data": "Map data"
+  },
+  "verification": {
+    "read-online": "Read online",
+    "read-in-part": "Read in part",
+    "record-only": "Only the library record seen",
+    "not-read": "Not read yet"
+  },
+  "library": {
+    "heading": "Library",
+    "intro": "Look something up without playing.",
+    "search": "Search the library",
+    "placeholder": "Try Kuveni, විජය or Sopara",
+    "results": "{n} results",
+    "one": "1 result",
+    "none": "Nothing matches that. Check the spelling, or try a name such as Vijaya or Mahāvaṃsa.",
+    "article": "Article",
+    "chapter": "Chapter",
+    "source": "Source",
+    "contents": "On this page",
+    "names": "Names",
+    "pali": "Pāli",
+    "updated": "Last changed",
+    "play": "Play this as a story",
+    "sources": "Sources used"
+  },
+  "timeline": {
+    "heading": "Timeline and map",
+    "intro": "Two clocks run through every old story: when things happened, and when someone wrote them down.",
+    "events": "What happened, or is said to have",
+    "texts": "When it was written or cut in stone"
+  },
+  "notebook": {
+    "heading": "Notebook",
+    "intro": "Evidence you saved, with your own notes. It stays on this device.",
+    "empty": "Your notebook is empty. Open any piece of evidence and choose “Add to notebook”.",
+    "note": "Your note",
+    "remove": "Remove",
+    "export": "Download notebook",
+    "clear": "Delete everything",
+    "clearAsk": "Delete your notes and chapter progress from this device?",
+    "clearYes": "Yes, delete",
+    "clearNo": "Keep them",
+    "cleared": "Notes and progress deleted."
+  },
+  "about": {
+    "heading": "About Seehaladeepa",
+    "sections": [
+      {
+        "heading": "What this is",
+        "text": "Seehaladeepa is a place to explore Sri Lankan history through its evidence. You can play a chapter as a story, or read the same material as an article with its sources."
+      },
+      {
+        "heading": "How to read a label",
+        "text": "Every historical statement carries a label. “Told in a text” means that a source says it, not that it happened. We never score a statement with a percentage."
+      },
+      {
+        "heading": "What we do not do",
+        "text": "We do not invent sources, draw imitation artefacts, or connect ancient names such as yakkha with any community living today."
+      },
+      {
+        "heading": "Where this demo stands",
+        "text": "The first chapter is a draft. The sources were read online by an AI assistant, and no historian has reviewed the result. Verse numbers for the Mahāvaṃsa still have to be added from a printed edition."
+      },
+      {
+        "heading": "Your privacy",
+        "text": "You do not need an account. Your progress and notes are stored only in this browser, and you can delete them from the notebook."
+      }
+    ],
+    "labels": "The labels"
+  },
+  "notFound": {
+    "heading": "That page is not here",
+    "text": "The address may be mistyped, or the page may have moved.",
+    "home": "Go to the home page"
+  },
+  "error": {
+    "heading": "This page did not load",
+    "text": "Your notes and progress are safe on this device.",
+    "retry": "Try again"
+  }
+}
