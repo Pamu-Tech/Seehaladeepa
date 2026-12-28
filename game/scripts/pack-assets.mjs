@@ -1,4 +1,5 @@
 // Compresses the Blender output for the web. Usage: node scripts/pack-assets.mjs BLENDER_OUT_DIR
+import { fileURLToPath } from "node:url";
 import { NodeIO } from "@gltf-transform/core";
 import { ALL_EXTENSIONS } from "@gltf-transform/extensions";
 import { dedup, meshopt, prune, resample } from "@gltf-transform/functions";
@@ -7,7 +8,7 @@ import { copyFile, stat } from "node:fs/promises";
 import { join } from "node:path";
 
 const from = process.argv[2];
-const to = new URL("../public/assets/", import.meta.url).pathname;
+const to = fileURLToPath(new URL("../public/assets/", import.meta.url));
 await MeshoptEncoder.ready;
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ "meshopt.encoder": MeshoptEncoder });
 for (const name of ["shelter", "forest", "dig", "explorer", "guide", "archive"]) {

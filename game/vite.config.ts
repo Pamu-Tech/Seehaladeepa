@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 
-const at = (p: string) => new URL(p, import.meta.url).pathname;
+const at = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 /** File sizes, for a true progress bar. */
 const assets = Object.fromEntries(readdirSync(at("./public/assets/")).map((f) => [f, statSync(at("./public/assets/") + f).size]));
 const missions = JSON.parse(readFileSync(at("./public/data/missions.json"), "utf8")); // from scripts/build-content.mjs
