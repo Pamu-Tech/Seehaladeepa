@@ -17,6 +17,7 @@ export class Panel {
   private readonly caption: HTMLElement;
   private readonly nextButton: HTMLButtonElement;
   private readonly mouseHint: HTMLElement;
+  private readonly shown: HTMLElement;
   private dialog: HTMLDialogElement | null = null;
 
   constructor(private readonly box: HTMLElement, private readonly canvas: HTMLCanvasElement, private readonly hooks: Hooks) {
@@ -25,6 +26,8 @@ export class Panel {
     canvas.setAttribute("aria-label", "3D scene. Click to look with the mouse, and press Escape to let go. Move with W A S D or the arrow keys, turn with Q and R, act with E, open the notebook with N, pause with Escape.");
     this.goalLine = el(box, "p", "", "hud goal");
     this.goalLine.setAttribute("role", "status");
+    this.shown = el(box, "p", "", "hud telling");
+    this.shown.hidden = true;
     const tools = el(box, "div", "", "hud tools");
     this.button(tools, "Notebook", hooks.notebook, "");
     this.button(tools, "Pause", hooks.menu, "");
@@ -55,6 +58,8 @@ export class Panel {
   }
   size(v: string) { this.box.style.setProperty("--caption", v); }
   goal(text: string) { if (this.goalLine.textContent !== text) this.goalLine.textContent = text; }
+  /** Whose telling the place shows now. */
+  telling(text: string | null) { this.shown.hidden = !text; if (text && this.shown.textContent !== text) this.shown.textContent = text; }
   act(text: string | null) {
     this.actButton.hidden = !text;
     if (text) this.actButton.textContent = text;

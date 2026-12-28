@@ -4,6 +4,7 @@ import type { RegionId } from "./types";
 declare const __ASSETS__: Record<string, number>;
 const regions: Record<RegionId, string[]> = {
   archive: ["archive.glb", "explorer.glb", "guide.glb"],
+  shore: ["shore.glb", "forest.glb", "explorer.glb", "guide.glb", "follower.glb", "vijaya.glb", "kuvanna.glb", "ground_color.webp", "ground_normal.webp"],
   "fa-hien-lena": ["shelter.glb", "forest.glb", "dig.glb", "explorer.glb", "guide.glb", "ground_color.webp", "ground_normal.webp", "terrain.bin", "terrain.json"],
 };
 export function regionFiles(region: RegionId): [string, number][] {

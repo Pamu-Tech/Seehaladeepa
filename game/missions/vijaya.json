@@ -1,0 +1,579 @@
+{
+ "schemaVersion": 2,
+ "id": "vijaya",
+ "revision": 1,
+ "status": "draft",
+ "optional": false,
+ "region": "shore",
+ "next": null,
+ "soon": "panduvasudeva",
+ "chapterId": "vijaya-kuveni",
+ "title": "Vijaya",
+ "synopsis": "Two old chronicles tell how Vijaya came to the island. Walk one shore, change it from one telling to the other, and find out what each of them really says.",
+ "place": "An invented shore at dusk",
+ "minutes": [
+  10,
+  15
+ ],
+ "reconstruction": "The whole shore is invented, because the real landing place is unknown. The ship, the reading place, the clothes and every object are plain stand-ins. Vijaya, Kuvaṇṇā and the followers are figures from the chronicles' story, not portraits, and their lines only retell what the texts say. The guide is a fictional modern person. The Sinhala subtitles are drafts and have not been reviewed. There are no recorded voices in this mission yet.",
+ "spawn": {
+  "x": 11,
+  "z": 27,
+  "heading": 195
+ },
+ "tellings": {
+  "stand": {
+   "id": "reading-place",
+   "label": "The reading place",
+   "x": 26,
+   "y": 2.47,
+   "z": 5
+  },
+  "prompt": "Whose telling should the shore follow?",
+  "list": [
+   {
+    "id": "mahavamsa",
+    "name": "Mahāvaṃsa",
+    "note": "The longer telling. It was compiled around the 5th to 6th century CE.",
+    "claimIds": [
+     "mahavamsa-date"
+    ]
+   },
+   {
+    "id": "dipavamsa",
+    "name": "Dīpavaṃsa",
+    "note": "The older and shorter telling. It reached its present form around the 4th to early 5th century CE.",
+    "claimIds": [
+     "dipavamsa-date"
+    ]
+   }
+  ]
+ },
+ "people": [
+  {
+   "id": "guide",
+   "model": "guide",
+   "name": "Guide",
+   "x": 18,
+   "z": 7,
+   "heading": -60
+  },
+  {
+   "id": "follower",
+   "model": "follower",
+   "name": "the follower",
+   "figure": true,
+   "x": 9.8,
+   "z": -13.2,
+   "heading": 20
+  },
+  {
+   "id": "follower-2",
+   "model": "follower",
+   "name": "a follower",
+   "figure": true,
+   "silent": true,
+   "rest": "crawl",
+   "x": 6.4,
+   "z": -14.8,
+   "heading": 80
+  },
+  {
+   "id": "follower-3",
+   "model": "follower",
+   "name": "a follower",
+   "figure": true,
+   "silent": true,
+   "rest": "crawl",
+   "x": 7.6,
+   "z": -17,
+   "heading": 110
+  },
+  {
+   "id": "vijaya",
+   "model": "vijaya",
+   "name": "Vijaya",
+   "figure": true,
+   "x": 28,
+   "z": -9,
+   "heading": -70
+  },
+  {
+   "id": "kuvanna",
+   "model": "kuvanna",
+   "name": "Kuvaṇṇā",
+   "figure": true,
+   "rest": "spin",
+   "speak": "spin-talk",
+   "telling": "mahavamsa",
+   "x": 38.2,
+   "z": -14,
+   "heading": -85
+  }
+ ],
+ "props": [
+  {
+   "asset": "shore_sign",
+   "x": 8.5,
+   "z": 2,
+   "heading": 0,
+   "radius": 0.3
+  },
+  {
+   "asset": "shore_post",
+   "x": 17.5,
+   "z": -3.5,
+   "heading": 0,
+   "radius": 0.25
+  },
+  {
+   "asset": "shore_post_2",
+   "x": 18.6,
+   "z": -4.9,
+   "heading": 0,
+   "radius": 0.25,
+   "telling": "dipavamsa"
+  },
+  {
+   "asset": "shore_lamp",
+   "x": 11.5,
+   "z": 12,
+   "heading": 0,
+   "radius": 0.35,
+   "light": true
+  },
+  {
+   "asset": "shore_seat",
+   "x": 38.2,
+   "z": -14,
+   "heading": 0,
+   "radius": 0.5
+  },
+  {
+   "asset": "shore_spindle",
+   "x": 37.7,
+   "z": -15.4,
+   "heading": 0,
+   "radius": 0.3,
+   "telling": "mahavamsa"
+  },
+  {
+   "asset": "shore_drum",
+   "x": 39.5,
+   "z": -22.5,
+   "heading": 30,
+   "radius": 0.45,
+   "telling": "mahavamsa"
+  },
+  {
+   "asset": "shore_stone",
+   "x": 51.5,
+   "z": -9.5,
+   "heading": 0,
+   "radius": 0.45,
+   "telling": "mahavamsa"
+  },
+  {
+   "asset": "shore_frame",
+   "x": 30.8,
+   "z": 10.5,
+   "heading": -49,
+   "radius": 0.6
+  }
+ ],
+ "evidence": [
+  {
+   "id": "ship",
+   "label": "The ship",
+   "verb": "study",
+   "x": 6.6,
+   "y": 1.88,
+   "z": -9,
+   "look": "A plain open ship, made up for this scene. Neither text describes the ship closely enough to copy it. What they do agree on is why it sailed.",
+   "claimIds": [
+    "exile-both"
+   ]
+  },
+  {
+   "id": "harbour",
+   "label": "The harbour post",
+   "verb": "read",
+   "x": 17.5,
+   "y": 2.78,
+   "z": -3.5,
+   "telling": "mahavamsa",
+   "look": "One post, for the one harbour that this chronicle names on the way.",
+   "claimIds": [
+    "route-mahavamsa",
+    "supparaka-sopara"
+   ]
+  },
+  {
+   "id": "sign",
+   "label": "The blank sign",
+   "verb": "study",
+   "x": 8.5,
+   "y": 1.92,
+   "z": 2,
+   "look": "There is no name or arrow on this board. We cannot say where the real shore was.",
+   "claimIds": [
+    "tambapanni-landing",
+    "modern-coastline"
+   ]
+  },
+  {
+   "id": "day",
+   "label": "The lamp",
+   "verb": "study",
+   "x": 11.5,
+   "y": 1.7,
+   "z": 12,
+   "look": "A lamp for the day of the landing. The day comes from a story with a religious meaning, and the year is counted back from it.",
+   "claimIds": [
+    "landing-day",
+    "traditional-date",
+    "date-arranged"
+   ]
+  },
+  {
+   "id": "spindle",
+   "label": "The spindle",
+   "verb": "study",
+   "x": 37.7,
+   "y": 1.99,
+   "z": -15.4,
+   "telling": "mahavamsa",
+   "look": "In this telling, one of Vijaya's men follows a dog to a pond and finds a woman spinning there.",
+   "claimIds": [
+    "kuvanna-meeting"
+   ]
+  },
+  {
+   "id": "drum",
+   "label": "The drum",
+   "verb": "study",
+   "x": 39.5,
+   "y": 2.2,
+   "z": -22.5,
+   "telling": "mahavamsa",
+   "look": "It stands for the wedding festival in the yakkha city that Kuvaṇṇā tells Vijaya about.",
+   "claimIds": [
+    "kuvanna-alliance"
+   ]
+  },
+  {
+   "id": "stone",
+   "label": "The stone by the hill path",
+   "verb": "study",
+   "x": 51.5,
+   "y": 3.03,
+   "z": -9.5,
+   "telling": "mahavamsa",
+   "look": "The story of Kuvaṇṇā ends on a road to the hills. This stone marks no real place.",
+   "claimIds": [
+    "kuvanna-parting"
+   ]
+  },
+  {
+   "id": "pond",
+   "label": "The empty bank",
+   "verb": "study",
+   "x": 38.2,
+   "y": 2.31,
+   "z": -14,
+   "telling": "dipavamsa",
+   "look": "The stone is still here. The woman, the spindle, the drum and the path marker have gone, because this chronicle has none of them.",
+   "claimIds": [
+    "dipavamsa-silence"
+   ]
+  },
+  {
+   "id": "harbours",
+   "label": "The second harbour post",
+   "verb": "read",
+   "x": 18.6,
+   "y": 2.76,
+   "z": -4.9,
+   "telling": "dipavamsa",
+   "look": "There are two posts now. This chronicle adds a second harbour, and a stay of three months.",
+   "claimIds": [
+    "route-dipavamsa",
+    "bharukaccha-bharuch"
+   ]
+  },
+  {
+   "id": "hands",
+   "label": "The reddened hands",
+   "verb": "study",
+   "x": 6.4,
+   "y": 1.42,
+   "z": -14.8,
+   "look": "The men on the sand look the same in both tellings. Look at their hands, and at what each text says about them.",
+   "claimIds": [
+    "dipavamsa-first-town",
+    "mahavamsa-red-hands"
+   ]
+  },
+  {
+   "id": "seal",
+   "label": "The case file",
+   "verb": "open",
+   "x": 30.8,
+   "y": 2.89,
+   "z": 10.5,
+   "empty": "No picture. The original publications have not been obtained, so we do not show or draw the seal. Its meaning is disputed.",
+   "look": "A seal from Chandraketugarh in West Bengal is sometimes said to show the marriage of Vijaya and Kuveni. The frame is empty for a reason.",
+   "claimIds": [
+    "seal-marriage-reading",
+    "seal-rival-reading",
+    "seal-original-missing"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "turn",
+   "kind": "look",
+   "goal": "Click the scene and move the mouse to look around. Or press Q and R."
+  },
+  {
+   "id": "walk",
+   "kind": "move",
+   "goal": "Walk with W A S D or the arrow keys."
+  },
+  {
+   "id": "run",
+   "kind": "run",
+   "goal": "Hold Shift and W to run along the beach."
+  },
+  {
+   "id": "brief",
+   "kind": "talk",
+   "person": "guide",
+   "goal": "Find the guide near the thatched roof. Press E to talk.",
+   "lines": [
+    {
+     "en": "Welcome. This shore is invented. Nobody knows today exactly where Vijaya is said to have landed.",
+     "si": "ආයුබෝවන්. මේ වෙරළ අපි හිතලා හදපු එකක්. විජය ගොඩබැස්සා කියන තැන හරියටම කොහෙද කියලා අද කවුරුත් දන්නේ නැහැ.",
+     "claimIds": [
+      "tambapanni-landing"
+     ]
+    },
+    {
+     "en": "Two old chronicles tell his story, the Mahāvaṃsa and the Dīpavaṃsa. They do not tell it in the same way.",
+     "si": "පරණ වංශකථා දෙකක් මේ කතාව කියනවා. මහාවංසයයි, දීපවංසයයි. ඒ දෙක කියන්නේ එකම විදිහට නෙවෙයි.",
+     "claimIds": [
+      "dipavamsa-silence"
+     ]
+    },
+    {
+     "en": "Find out which parts each of them tells. Begin with the marked things on the beach.",
+     "si": "එක එක පොත කියන්නේ මොන කොටස්ද කියලා හොයාගන්න. මුලින්ම වෙරළේ සලකුණු කරපු දේවල් බලන්න.",
+     "claimIds": []
+    }
+   ]
+  },
+  {
+   "id": "landing",
+   "kind": "inspect",
+   "goal": "Look at the landing: the ship, the post, the sign and the lamp.",
+   "items": [
+    "ship",
+    "harbour",
+    "sign",
+    "day"
+   ]
+  },
+  {
+   "id": "men",
+   "kind": "talk",
+   "person": "follower",
+   "goal": "Talk to the follower beside the ship.",
+   "lines": [
+    {
+     "en": "I am a figure from a story. Both chronicles say that Vijaya and the rest of us were sent away by ship, because of what we had done.",
+     "si": "මම කතාවක එන චරිතයක්. අපි කරපු දේවල් හින්දා විජයත් එක්ක අපිව නැවකින් පිටත් කරලා යැව්වා කියලා වංශකථා දෙකම කියනවා.",
+     "claimIds": [
+      "exile-both"
+     ]
+    },
+    {
+     "en": "In the Mahāvaṃsa, we stop at Suppāraka and then reach this island.",
+     "si": "මහාවංසයේ හැටියට, අපි සුප්පාරක කියන තොටුපළේ නැවතිලා, ඊට පස්සේ මේ දිවයිනට එනවා.",
+     "claimIds": [
+      "route-mahavamsa"
+     ]
+    },
+    {
+     "en": "Vijaya is further inland, on the way to the pond.",
+     "si": "විජය ඉන්නේ ගොඩබිම පැත්තේ, පොකුණට යන පාරේ.",
+     "claimIds": []
+    }
+   ]
+  },
+  {
+   "id": "leader",
+   "kind": "talk",
+   "person": "vijaya",
+   "goal": "Go inland and talk to Vijaya.",
+   "lines": [
+    {
+     "en": "In both chronicles I am the grandson of a lion.",
+     "si": "වංශකථා දෙකේම මම සිංහයෙකුගේ මුනුබුරෙක්.",
+     "claimIds": [
+      "lineage-mahavamsa",
+      "lineage-dipavamsa"
+     ]
+    },
+    {
+     "en": "Both say I landed at the time of the Buddha's passing. The traditional date is about 543 BCE.",
+     "si": "බුදුන් වහන්සේ පිරිනිවන් පාන කාලයේදී මම ගොඩබැස්සා කියලා ඒ දෙකේම තියෙනවා. සම්ප්‍රදායික දිනය ක්‍රිස්තු පූර්ව පන්සිය හතළිස් තුන විතර.",
+     "claimIds": [
+      "landing-day",
+      "traditional-date"
+     ]
+    },
+    {
+     "en": "In the Mahāvaṃsa, someone was here before us. Go on to the pond.",
+     "si": "මහාවංසයේ හැටියට, අපිට කලින් මෙහෙ කෙනෙක් හිටියා. පොකුණ ළඟට යන්න.",
+     "claimIds": [
+      "kuvanna-meeting"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meeting",
+   "kind": "talk",
+   "person": "kuvanna",
+   "goal": "Meet Kuvaṇṇā by the pond.",
+   "lines": [
+    {
+     "en": "The Mahāvaṃsa calls me Kuvaṇṇā. It says I sat spinning by a pond when Vijaya met me.",
+     "si": "මහාවංසය මට කියන්නේ කුවණ්ණා කියලා. විජයට මාව හමුවෙද්දී මම පොකුණක් ළඟ නූල් කටිමින් හිටියා කියලා ඒකේ තියෙනවා.",
+     "claimIds": [
+      "kuvanna-meeting"
+     ]
+    },
+    {
+     "en": "It says I became his partner, and helped him to defeat the yakkhas.",
+     "si": "මම එයාගේ සහකාරිය වුණා, යක්ඛයන්ව පරද්දන්න උදව් කළා කියලත් ඒක කියනවා.",
+     "claimIds": [
+      "kuvanna-alliance"
+     ]
+    },
+    {
+     "en": "Then he married a princess from Madhurā and sent me away. I was killed, and my two children escaped to the hills.",
+     "si": "පස්සේ එයා මධුරාවේ කුමරියක් විවාහ කරගෙන මාව පිටත් කරලා යැව්වා. මාව මැරුවා. මගේ දරුවෝ දෙන්නා කඳුකරයට පැනලා ගියා.",
+     "claimIds": [
+      "kuvanna-parting"
+     ]
+    },
+    {
+     "en": "That is how one chronicle tells it. Now find out what the other one says.",
+     "si": "ඒ එක වංශකථාවක් කියන විදිහ. දැන් අනිත් එක කියන්නේ මොකක්ද කියලා හොයාගන්න.",
+     "claimIds": []
+    }
+   ]
+  },
+  {
+   "id": "story",
+   "kind": "inspect",
+   "goal": "Follow the story around the pond: the spindle, the drum and the stone.",
+   "items": [
+    "spindle",
+    "drum",
+    "stone"
+   ]
+  },
+  {
+   "id": "switch",
+   "kind": "tell",
+   "telling": "dipavamsa",
+   "goal": "Go to the reading place under the thatched roof, and show the shore as the Dīpavaṃsa tells it."
+  },
+  {
+   "id": "changes",
+   "kind": "inspect",
+   "goal": "Find what has changed, and one thing that has not.",
+   "items": [
+    "pond",
+    "harbours",
+    "hands"
+   ]
+  },
+  {
+   "id": "sort",
+   "kind": "sort",
+   "person": "guide",
+   "goal": "Tell the guide which chronicle each scene belongs to. You can still change the shore to check.",
+   "prompt": "Which chronicle tells it?",
+   "labels": [
+    {
+     "id": "mahavamsa",
+     "text": "Mahāvaṃsa only"
+    },
+    {
+     "id": "dipavamsa",
+     "text": "Dīpavaṃsa only"
+    },
+    {
+     "id": "both",
+     "text": "Both"
+    },
+    {
+     "id": "neither",
+     "text": "Neither"
+    }
+   ],
+   "items": [
+    {
+     "evidence": "spindle",
+     "label": "mahavamsa",
+     "text": "Vijaya meets Kuvaṇṇā by a pond.",
+     "hint": "Look at the bank in both tellings. In one of them nobody sits there."
+    },
+    {
+     "evidence": "harbours",
+     "label": "dipavamsa",
+     "text": "The ship stays for three months at Bharukaccha.",
+     "hint": "Count the harbour posts in each telling."
+    },
+    {
+     "evidence": "hands",
+     "label": "both",
+     "text": "The earth reddens the men's hands, and the place is named for it.",
+     "hint": "The men on the sand did not change. Read both statements in the notebook."
+    },
+    {
+     "evidence": "ship",
+     "label": "both",
+     "text": "Vijaya and his followers are sent away by ship.",
+     "hint": "The follower spoke about this, and so does the note on the ship."
+    },
+    {
+     "evidence": "sign",
+     "label": "neither",
+     "text": "The exact place of the landing on today's map.",
+     "hint": "Both give the name Tambapaṇṇi, but a name is not a position. The sign stays blank in both tellings."
+    }
+   ]
+  },
+  {
+   "id": "file",
+   "kind": "inspect",
+   "goal": "Open the case file beside the reading place.",
+   "items": [
+    "seal"
+   ]
+  },
+  {
+   "id": "last",
+   "kind": "question",
+   "person": "guide",
+   "goal": "Go back to the guide for one last question.",
+   "questionFrom": "reading-silence"
+  }
+ ],
+ "debriefFrom": "vijaya-kuveni"
+}

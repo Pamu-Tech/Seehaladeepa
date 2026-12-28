@@ -1,10 +1,11 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
-import { answer, cueAt, cuesOf, current, END, finish, nextCue, restore, see, sort, start, type State } from "../src/mission";
+import { answer, cueAt, cuesOf, current, END, finish, nextCue, present, restore, see, sort, start, tell, type State } from "../src/mission";
 import { cleanSensitivity, isCaptureJump, Look, sensitivityRange, tilt } from "../src/look";
 import { loadSettings, saveSettings } from "../src/save";
 import { percentile, summary } from "../src/stats";
+import { hall, inPond, shoreHeight, tooDeep } from "../src/shoreline";
 import { makeHeight } from "../src/terrain";
 import type { MissionFile, TerrainFile } from "../src/types";
 import { checkOrder, join, library } from "../scripts/build-content.mjs";
@@ -13,6 +14,7 @@ const file = (n: string) => readFileSync(new URL(n, import.meta.url));
 const mission = (id: string): MissionFile => JSON.parse(file(`../public/data/${id}.json`).toString());
 const archive = mission("archive-tutorial");
 const cave = mission("fa-hien-lena");
+const vijaya = mission("vijaya");
 const terrain: TerrainFile = JSON.parse(file("../public/assets/terrain.json").toString());
 const bin = file("../public/assets/terrain.bin");
 const land = makeHeight(terrain, new Uint16Array(bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.length)));
@@ -21,11 +23,12 @@ const source = (id: string) => JSON.parse(file(`../missions/${id}.json`).toStrin
 /** Plays to a step the short way. */
 function until(m: MissionFile, id: string): State {
   let s = start(m);
-  for (let i = 0; i < 20 && s.step !== id; i++) {
+  for (let i = 0; i < 40 && s.step !== id; i++) {
     const step = current(m, s)!;
     if (step.kind === "inspect") for (const e of step.items) s = see(m, s, e);
     else if (step.kind === "sort") s = sort(m, s, Object.fromEntries(step.items.map((x) => [x.evidence, x.label]))).state;
     else if (step.kind === "question") s = answer(m, s, step.question.options.find((o) => o.correct)!.id).state;
+    else if (step.kind === "tell") s = tell(m, s, step.telling);
     else s = finish(m, s, step.id);
   }
   return s;
@@ -33,7 +36,7 @@ function until(m: MissionFile, id: string): State {
 
 describe("mission", () => {
   it("can be finished, one step at a time", () => {
-    for (const m of [archive, cave]) expect(until(m, END).step).toBe(END);
+    for (const m of [archive, cave, vijaya]) expect(until(m, END).step).toBe(END);
   });
   it("only finishes the current step", () => {
     const s = start(cave);
@@ -66,6 +69,74 @@ describe("mission", () => {
   });
 });
 
+describe("two tellings", () => {
+  const at = (id: string) => vijaya.evidence.find((e) => e.id === id)!;
+  it("start with the first, and change when asked", () => {
+    expect(start(vijaya).telling).toBe("mahavamsa");
+    expect(start(cave)).not.toHaveProperty("telling");
+    const s = until(vijaya, "switch");
+    expect(tell(vijaya, s, "mahavamsa")).toBe(s);
+    expect(tell(vijaya, s, "dipavamsa")).toMatchObject({ step: "changes", telling: "dipavamsa" });
+    expect(() => tell(vijaya, s, "other")).toThrow("Unknown telling");
+  });
+  it("can be changed back later without losing a step or a find", () => {
+    const s = see(vijaya, until(vijaya, "changes"), "pond");
+    expect(tell(vijaya, s, "mahavamsa")).toMatchObject({ step: "changes", telling: "mahavamsa", seen: s.seen });
+  });
+  it("show Kuvaṇṇā only in the Mahāvaṃsa, and the reddened hands in both", () => {
+    const m = start(vijaya);
+    const d = tell(vijaya, m, "dipavamsa");
+    const she = vijaya.people.find((p) => p.id === "kuvanna")!;
+    expect([present(m, she), present(d, she)]).toEqual([true, false]);
+    expect([present(m, at("hands")), present(d, at("hands"))]).toEqual([true, true]);
+    expect([present(m, at("harbours")), present(d, at("harbours"))]).toEqual([false, true]);
+  });
+  it("are kept in a save, and a save with an unknown one starts again", () => {
+    const s = until(vijaya, "sort");
+    expect(restore(vijaya, JSON.parse(JSON.stringify(s)))).toEqual(s);
+    expect(restore(vijaya, { ...s, telling: "x" })).toEqual(start(vijaya));
+    expect(restore(vijaya, { ...s, telling: undefined })).toEqual(start(vijaya));
+    expect(restore(cave, { ...start(cave), telling: "mahavamsa" })).toEqual(start(cave));
+  });
+  it("are checked when the mission is built", () => {
+    const broken = (change: (m: ReturnType<typeof source>) => void) => () => { const m = source("vijaya"); change(m); join(m); };
+    const step = (m: ReturnType<typeof source>, id: string) => m.steps.find((s: { id: string }) => s.id === id);
+    expect(broken(() => {})).not.toThrow();
+    expect(broken((m) => { m.people[0].telling = "x"; })).toThrow("unknown telling x");
+    expect(broken((m) => { step(m, "switch").telling = "x"; })).toThrow("unknown telling x");
+    expect(broken((m) => { step(m, "landing").items.push("pond"); })).toThrow("pond is not there");
+    expect(broken((m) => { step(m, "last").person = "kuvanna"; })).toThrow("kuvanna is not there");
+    expect(broken((m) => { step(m, "men").person = "follower-2"; })).toThrow("silent");
+    expect(broken((m) => { m.soon = "vijaya"; })).toThrow("still to come");
+  });
+});
+
+describe("the Vijaya mission", () => {
+  it("needs no other mission and names the next king", () => {
+    expect(vijaya).toMatchObject({ optional: false, next: null, soon: "Panduvasudeva", chapter: { id: "vijaya-kuveni" } });
+    expect([archive, cave].every((m) => m.next !== "vijaya")).toBe(true);
+  });
+  it("teaches looking, walking and running before anything else", () => expect(vijaya.steps.slice(0, 3).map((s) => s.kind)).toEqual(["look", "move", "run"]));
+  it("shows the seal as an empty frame, disputed and without its original publications", () => {
+    const seal = vijaya.evidence.find((e) => e.id === "seal")!;
+    expect(seal.empty).toMatch(/not been obtained/);
+    expect(seal.claimIds.map((id) => vijaya.claims[id].assessment)).toEqual(["contested", "contested", "uncertain"]);
+  });
+  it("marks everyone from the story as a figure, and does not pretend to have voices", () => {
+    expect(vijaya.people.filter((p) => !p.figure).map((p) => p.id)).toEqual(["guide"]);
+    for (const s of vijaya.steps) if (s.kind === "talk") { expect(s.audio).toBeUndefined(); for (const l of s.lines) expect(l.si).toBeTruthy(); }
+  });
+  it("puts everybody and everything on dry ground, in reach", () => {
+    for (const p of [vijaya.spawn, ...vijaya.people, ...vijaya.props, ...vijaya.evidence]) { expect(tooDeep(p.x, p.z), JSON.stringify(p)).toBe(false); expect(Math.hypot(p.x, p.z)).toBeLessThan(62); }
+    for (const e of vijaya.evidence) { const up = e.y - shoreHeight(e.x, e.z); expect(up, e.id).toBeGreaterThan(0.3); expect(up, e.id).toBeLessThan(1.7); }
+    expect(Math.abs(vijaya.tellings!.stand.y - shoreHeight(hall.x, hall.z) - 1.05)).toBeLessThan(0.02);
+  });
+  it("stops the player at the sea, the lagoon and the pond", () => {
+    for (const [x, z] of [[-12, 0], [32, 43], [45, -16]]) expect(tooDeep(x, z)).toBe(true);
+    expect(inPond(38.2, -14)).toBeGreaterThan(1.2);
+  });
+});
+
 describe("captions", () => {
   const cues = cuesOf([[200, 3800], [4200, 9400], [9800, 13800]].map(([startMs, endMs], i) => ({ en: `Line ${i + 1}`, si: "", claimIds: [], startMs, endMs })));
   it("follow the recording's times, with gaps between lines", () => {
@@ -88,7 +159,7 @@ describe("captions", () => {
 
 describe("mission files", () => {
   it("carry the website's claims word for word", () => {
-    for (const m of [archive, cave]) for (const [id, c] of Object.entries(m.claims)) expect(library.claims.find((x: { id: string }) => x.id === id)).toMatchObject({ statement: c.statement, assessment: c.assessment, limitations: c.limitations });
+    for (const m of [archive, cave, vijaya]) for (const [id, c] of Object.entries(m.claims)) expect(library.claims.find((x: { id: string }) => x.id === id)).toMatchObject({ statement: c.statement, assessment: c.assessment, limitations: c.limitations });
   });
   it("are refused when something is wrong", () => {
     const broken = (change: (m: ReturnType<typeof source>) => void) => () => { const m = source("fa-hien-lena"); change(m); join(m); };
@@ -175,7 +246,7 @@ describe("mouse", () => {
 });
 
 describe("voices", () => {
-  it("every talk has a recording that ships, and a caption from start to end", () => {
+  it("every talk in the two older missions has a recording that ships, and a caption from start to end", () => {
     const shipped = readdirSync(new URL("../public/assets/", import.meta.url));
     for (const m of [archive, cave]) for (const s of m.steps) {
       if (s.kind !== "talk") continue;

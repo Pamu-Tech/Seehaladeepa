@@ -4,8 +4,8 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const web = "../../web/content/fixtures/";
-export const library = { claims: read(`${web}claims.json`), passages: read(`${web}passages.json`), sources: read(`${web}sources.json`), chapters: [read(`${web}chapter-forgotten-island.json`), read(`${web}chapter-vijaya-kuveni.json`)] };
-const kinds = ["move", "look", "reach", "talk", "inspect", "sort", "question"];
+export const library = { claims: read(`${web}claims.json`), passages: read(`${web}passages.json`), sources: read(`${web}sources.json`), chapters: [read(`${web}chapter-forgotten-island.json`), read(`${web}chapter-vijaya-kuveni.json`)], campaign: read(`${web}campaign.json`) };
+const kinds = ["move", "look", "run", "tell", "reach", "talk", "inspect", "sort", "question"];
 
 /** Returns the finished mission, or throws a list of everything that is wrong with it. */
 export function join(source, lib = library) {
@@ -29,7 +29,17 @@ export function join(source, lib = library) {
   for (const [name, list] of [["step", m.steps], ["evidence", m.evidence], ["person", m.people]]) check(new Set(list.map((x) => x.id)).size === list.length, `two ${name} entries share an id`);
   const evidence = new Set(m.evidence.map((e) => e.id));
   const people = new Set(m.people.map((p) => p.id));
+  // Every way to show the place, and whatever is only there in one of them.
+  const tellings = m.tellings?.list.map((t) => t.id) ?? [];
+  check(!m.tellings || tellings.length > 1, "tellings: needs at least two");
+  for (const x of [...m.people, ...m.evidence, ...m.props]) check(!x.telling || tellings.includes(x.telling), `${x.id ?? x.asset}: unknown telling ${x.telling}`);
+  // What a step needs must be there: the place starts in the first telling, and later in the one the steps last asked for.
+  let shown = tellings[0];
+  const there = (s, x) => check(!x?.telling || x.telling === shown || (s.kind === "inspect" && m.steps.slice(0, m.steps.indexOf(s)).some((t) => t.kind === "tell")), `${s.id}: ${x?.id} is not there in this telling`);
   for (const s of m.steps) {
+    if (s.kind === "tell") { check(tellings.includes(s.telling), `${s.id}: unknown telling ${s.telling}`); shown = s.telling; }
+    if (s.person) { const p = m.people.find((x) => x.id === s.person); there(s, p); check(!p?.silent, `${s.id}: ${s.person} is silent`); }
+    if (s.kind === "inspect") for (const i of s.items) there(s, m.evidence.find((e) => e.id === i));
     check(kinds.includes(s.kind), `${s.id}: unknown kind ${s.kind}`);
     check(s.goal, `${s.id}: no goal`);
     if (["talk", "sort", "question"].includes(s.kind)) check(people.has(s.person), `${s.id}: unknown person ${s.person}`);
@@ -56,6 +66,9 @@ export function join(source, lib = library) {
   for (const e of m.evidence) check(e.claimIds.length, `evidence ${e.id} has no claim`);
   m.chapter = m.chapterId ? { id: chapter.id, version: chapter.version, entry: chapter.entry } : null;
   m.optional = m.optional === true;
+  const king = lib.campaign.seasons.flatMap((s) => s.missions).find((x) => x.id === m.soon);
+  check(!m.soon || (king && !king.chapterId && !m.next), `soon: ${m.soon} is not a mission that is still to come`);
+  m.soon = king?.title ?? null;
   if (errors.length) throw new Error(`${m.id}:\n- ${errors.join("\n- ")}`);
   return m;
 }

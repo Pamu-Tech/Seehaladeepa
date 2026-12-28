@@ -120,11 +120,18 @@ $("read").onclick = async () => {
     p("p", m.synopsis).className = "lead";
     // The same steps in the same order as in 3D.
     for (const s of m.steps) {
-      if (s.kind === "talk") for (const l of s.lines) p("p", l.en);
+      if (s.kind === "talk") {
+        const who = m.people.find((x) => x.id === s.person)!;
+        if (who.figure) p("h2", `${who.name[0].toUpperCase()}${who.name.slice(1)}, a figure from the story`);
+        for (const l of s.lines) p("p", l.en);
+      }
+      if (s.kind === "tell" && m.tellings) { p("h2", m.tellings.prompt); for (const t of m.tellings.list) p("p", `${t.name}: ${t.note}`); }
       if (s.kind === "inspect")
         for (const e of m.evidence.filter((x) => s.items.includes(x.id))) {
-          p("h2", e.label);
+          const telling = m.tellings?.list.find((t) => t.id === e.telling);
+          p("h2", telling ? `${e.label} (in the ${telling.name})` : e.label);
           p("p", e.look);
+          if (e.empty) p("p", e.empty).className = "empty";
           for (const id of e.claimIds) { const c = m.claims[id]; p("p", c.statement); p("p", `Limits: ${c.limitations} Source: ${c.sources.map((x) => x.title).join("; ")}.`).className = "small"; }
         }
       if (s.kind === "sort") { p("h2", s.prompt); for (const i of s.items) fold(i.text, `${s.labels.find((l) => l.id === i.label)!.text}. ${i.hint}`); }
@@ -132,6 +139,7 @@ $("read").onclick = async () => {
     }
     for (const [title, list] of [["Told in the texts", m.debrief.told], ["Supported by evidence", m.debrief.known], ["Still open", m.debrief.open]] as const)
       if (list.length) { p("h2", title); for (const x of list) p("p", x.text); }
+    if (m.soon) p("p", `Next king: ${m.soon}. Coming soon.`);
     p("p", m.reconstruction).className = "small";
     p("button", "Back").onclick = () => { t.hidden = true; $("front").hidden = false; $("read").focus(); };
     $("front").hidden = true;
@@ -146,8 +154,9 @@ $("read").onclick = async () => {
 
 $("bench").onclick = () => run(async (signal) => {
   const begun = performance.now();
-  const forest = missions.find((m) => m.region === "fa-hien-lena")!;
-  const [{ benchmark }, { file, assets }] = await Promise.all([import("./bench"), open(forest, signal)]);
+  // The chosen place, if it is an open-air one. The archive is far lighter and would say little.
+  const outdoor = chosenMission.region === "archive" ? missions.find((m) => m.region === "fa-hien-lena")! : chosenMission;
+  const [{ benchmark }, { file, assets }] = await Promise.all([import("./bench"), open(outdoor, signal)]);
   const loadMs = Math.round(performance.now() - begun);
   $("game").hidden = false;
   // A shorter and smaller run, for automatic tests on computers without a graphics card.

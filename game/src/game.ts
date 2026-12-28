@@ -1,11 +1,10 @@
 import * as THREE from "three";
-import { Archive } from "./archive";
 import { Sound } from "./audio";
-import { Forest } from "./forest";
 import * as rules from "./mission";
 import { Mouse } from "./mouse";
 import { mouseSettings } from "./mouse-settings";
 import { Panel, el } from "./panel";
+import { places } from "./places";
 import { Person, Player } from "./player";
 import type { Assets, Region } from "./region";
 import { loadSettings, loadState, saveSettings, saveState, tellWebsite } from "./save";
@@ -32,7 +31,7 @@ export class Game {
   private state: rules.State;
   private quality: Quality;
   private auto: boolean;
-  private near: { kind: "person" | "evidence"; id: string } | null = null;
+  private near: { kind: "person" | "evidence" | "stand"; id: string } | null = null;
   private speaker: string | null = null;
   private seconds = 0;
   private savedAt = 0;
@@ -56,20 +55,19 @@ export class Game {
     this.auto = quality === "auto";
     this.quality = quality === "auto" ? "medium" : quality;
     this.view = new View(box, this.quality !== "low");
-    this.region = m.region === "archive" ? new Archive(this.view.renderer, a, m) : new Forest(this.view.renderer, a, m);
+    this.region = new places[m.region].make(this.view.renderer, a, m);
     this.state = loadState(m);
     const at = this.state.at;
     this.player = new Player(a.models.explorer, this.region, at ? { x: at[0], z: at[1], heading: at[2] } : m.spawn);
     this.region.scene.add(this.player.body);
     for (const data of m.people) {
-      const person = new Person(a.models[data.model]);
+      const person = new Person(a.models[data.model], data.rest);
       person.body.position.set(data.x, this.region.height(data.x, data.z), data.z);
       person.body.rotation.y = THREE.MathUtils.degToRad(data.heading);
-      this.region.solid.push({ x: data.x, z: data.z, r: 0.35 });
-      this.region.scene.add(person.body);
+      this.region.place(person.body, 0.35, data.telling);
       this.people.set(data.id, { data, person });
     }
-    this.sound = new Sound(base, m.region === "archive" ? null : "forest.m4a");
+    this.sound = new Sound(base, places[m.region].background);
     this.sound.mute(this.settings.muted);
     this.panel = new Panel(box, this.canvas, {
       act: () => this.use(),
@@ -116,13 +114,16 @@ export class Game {
     this.state = { ...next, at: [this.player.at.x, this.player.at.z, THREE.MathUtils.radToDeg(this.player.yaw)] };
     saveState(this.state);
     if (!moved) return this.show();
-    this.player.walked = this.player.turned = 0;
+    this.player.walked = this.player.ran = this.player.turned = 0;
     this.show();
     if (this.state.step === rules.END && this.m.chapter) tellWebsite(this.m.chapter);
   }
 
   private show() {
     const s = this.step;
+    this.region.tell(this.state.telling);
+    const telling = this.told();
+    this.panel.telling(telling ? `Shown as told in the ${telling.name}` : null);
     const left = s?.kind === "inspect" ? s.items.filter((i) => !this.state.seen.includes(i)).length : 0;
     this.panel.goal(s ? s.goal + (s.kind === "inspect" && s.items.length > 1 ? ` ${left} left.` : "") : "Mission complete. Look around as long as you like.");
     this.box.dataset.step = this.state.step;
@@ -130,16 +131,28 @@ export class Game {
     this.near = null;
     this.panel.act(null);
   }
+  private told() { return this.m.tellings?.list.find((t) => t.id === this.state.telling); }
+  /** The place can be changed from the step that asks for it, and at any time after that. */
+  private get canTell() {
+    const first = this.m.steps.findIndex((s) => s.kind === "tell");
+    const now = this.m.steps.findIndex((s) => s.id === this.state.step);
+    return !!this.m.tellings && (now < 0 || first <= now);
+  }
   /** Whether the current step needs this person, place or piece of evidence. */
-  private wanted(id: string) {
+  private wanted(id: string): boolean {
     const s = this.step;
     if (!s) return false;
-    if (s.kind === "inspect") return s.items.includes(id) && !this.state.seen.includes(id);
+    if (id === this.m.tellings?.stand.id) {
+      // Also when the player changed the place back too early, and what is left to find is not there now.
+      return s.kind === "tell" || (s.kind === "inspect" && !this.m.evidence.some((e) => this.wanted(e.id)));
+    }
+    if (s.kind === "inspect") return s.items.includes(id) && !this.state.seen.includes(id) && this.m.evidence.some((e) => e.id === id && rules.present(this.state, e));
     if (s.kind === "reach") return s.id === id;
     return "person" in s && s.person === id && this.speaker !== id;
   }
   /** Evidence can be opened from the step that asks for it, and at any time after that. */
   private open(e: Evidence) {
+    if (!rules.present(this.state, e)) return false;
     const now = this.m.steps.findIndex((s) => s.id === this.state.step);
     const first = this.m.steps.findIndex((s) => s.kind === "inspect" && s.items.includes(e.id));
     return now < 0 || first <= now;
@@ -187,10 +200,10 @@ export class Game {
       this.seconds += dt;
       this.player.move(dt, false);
       this.sound.update(dt);
-      for (const [id, { person }] of this.people) {
+      for (const [id, { data, person }] of this.people) {
         const talking = this.speaker === id;
-        if (talking) person.turn(Math.atan2(this.player.at.x - person.body.position.x, this.player.at.z - person.body.position.z), 3 * dt);
-        person.play(talking ? "talk" : "idle");
+        if (talking && !this.people.get(id)!.data.rest) person.turn(Math.atan2(this.player.at.x - person.body.position.x, this.player.at.z - person.body.position.z), 3 * dt);
+        person.play(talking ? (data.speak ?? "talk") : (data.rest ?? "idle"));
         person.update(dt);
       }
       this.player.camera(this.view.camera, dt, false);
@@ -198,7 +211,7 @@ export class Game {
       this.sound.hear(this.view.camera.position, this.player.yaw);
       this.watch();
       this.look();
-      this.panel.line(this.sound.cue, this.settings.caption, this.speaker ? this.people.get(this.speaker)!.data.name : "", this.sound.talking);
+      this.panel.line(this.sound.cue, this.settings.caption, this.speaker ? this.who(this.speaker) : "", this.sound.talking);
       if (real < 1) this.tune(real * 1000);
       if (this.seconds - this.savedAt > 10) this.keepPlace();
     }
@@ -215,7 +228,7 @@ export class Game {
     const s = this.step;
     if (!s) return;
     const p = this.player;
-    if ((s.kind === "move" && p.walked > 2) || (s.kind === "look" && p.turned > 1.2) || (s.kind === "reach" && Math.hypot(p.at.x - s.x, p.at.z - s.z) < s.radius)) this.set(rules.finish(this.m, this.state, s.id));
+    if ((s.kind === "move" && p.walked > 2) || (s.kind === "run" && p.ran > 6) || (s.kind === "look" && p.turned > 1.2) || (s.kind === "reach" && Math.hypot(p.at.x - s.x, p.at.z - s.z) < s.radius)) this.set(rules.finish(this.m, this.state, s.id));
   }
 
   /** On Automatic, goes to Low when most frames in the last few seconds were slow. It never moves back up. */
@@ -235,26 +248,36 @@ export class Game {
     let best = Infinity;
     let found: typeof this.near = null;
     if (!this.sound.talking) {
-      const reach = this.m.region === "archive" ? 2 : 3;
-      const consider = (kind: "person" | "evidence", id: string, x: number, z: number) => {
+      const { reach } = places[this.m.region];
+      const consider = (kind: "person" | "evidence" | "stand", id: string, x: number, z: number) => {
         const far = Math.hypot(this.player.at.x - x, this.player.at.z - z);
         const score = far - (this.wanted(id) ? 10 : 0);
         if (far < reach && score < best) { best = score; found = { kind, id }; }
       };
-      for (const { data } of this.people.values()) consider("person", data.id, data.x, data.z);
+      for (const { data } of this.people.values()) if (!data.silent && rules.present(this.state, data)) consider("person", data.id, data.x, data.z);
+      if (this.canTell) { const { id, x, z } = this.m.tellings!.stand; consider("stand", id, x, z); }
       for (const e of this.m.evidence) if (this.open(e)) consider("evidence", e.id, e.x, e.z);
     }
     const now = found as typeof this.near;
     if (now?.id === this.near?.id) return;
     this.near = now;
     if (!now) return this.panel.act(null);
+    if (now.kind === "stand") return this.panel.act(`Press E to use ${this.m.tellings!.stand.label.toLowerCase()}`);
     const e = this.m.evidence.find((x) => x.id === now.id);
-    this.panel.act(e ? `Press E to ${e.verb} ${e.label[0].toLowerCase()}${e.label.slice(1)}` : `Press E to talk to the ${this.people.get(now.id)!.data.name.toLowerCase()}`);
+    if (e) return this.panel.act(`Press E to ${e.verb} ${e.label[0].toLowerCase()}${e.label.slice(1)}`);
+    const { name, figure } = this.people.get(now.id)!.data;
+    this.panel.act(`Press E to talk to ${figure ? name : `the ${name.toLowerCase()}`}`);
+  }
+  /** Captions always say when a figure from a story is speaking. */
+  private who(id: string) {
+    const { name, figure } = this.people.get(id)!.data;
+    return figure ? `${name[0].toUpperCase()}${name.slice(1)}, a figure from the story` : name;
   }
 
   private use() {
     if (!this.near || this.panel.open) return;
     if (this.near.kind === "evidence") return this.evidence(this.m.evidence.find((e) => e.id === this.near!.id)!);
+    if (this.near.kind === "stand") return this.choose();
     const { id } = this.near;
     const s = this.step;
     const mine = s && "person" in s && s.person === id;
@@ -273,6 +296,21 @@ export class Game {
       done();
     });
     this.show();
+  }
+
+  /** Changes which source the place is shown after. */
+  private choose() {
+    const { prompt, list } = this.m.tellings!;
+    this.panel.show(prompt, (d, close) => {
+      for (const t of list) {
+        const now = t.id === this.state.telling;
+        el(d, "h3", now ? `${t.name}, shown now` : t.name);
+        el(d, "p", t.note);
+        const wanted = this.step?.kind === "tell" && this.step.telling === t.id;
+        if (!now || wanted) this.panel.button(d, `Show the ${t.name}`, () => { close(); this.set(rules.tell(this.m, this.state, t.id)); });
+      }
+      this.panel.button(d, "Close", close, "");
+    });
   }
 
   /** A statement with how sure it is, what it cannot tell, and where it comes from. */
@@ -298,6 +336,7 @@ export class Game {
   private evidence(e: Evidence) {
     this.panel.show(e.label, (d, close) => {
       el(d, "p", e.look);
+      if (e.empty) el(d, "p", e.empty, "empty");
       for (const id of e.claimIds) this.claim(d, id);
       this.panel.button(d, this.state.seen.includes(e.id) ? "Close" : "Add to notebook", () => { close(); this.set(rules.see(this.m, this.state, e.id)); });
     });
@@ -371,6 +410,7 @@ export class Game {
         d.append(ul);
       }
       el(d, "p", this.m.reconstruction, "small");
+      if (this.m.soon) el(d, "p", `Next king: ${this.m.soon}. Coming soon.`);
       if (this.m.next) this.panel.button(d, "Go to the next mission", () => { close(); this.leave({ to: "next" }); });
       this.panel.button(d, "Keep looking around", close, "");
       this.panel.button(d, "Leave", () => { close(); this.leave({ to: "front" }); }, "");

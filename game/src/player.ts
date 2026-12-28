@@ -10,13 +10,13 @@ export class Person {
   private readonly clips = new Map<string, THREE.AnimationAction>();
   private now = "";
 
-  constructor(gltf: GLTF) {
+  constructor(gltf: GLTF, rest = "idle") {
     // Several people can share one file, so each gets its own copy of the skeleton.
     this.body = clone(gltf.scene);
     this.body.traverse((o) => { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; });
     this.mixer = new THREE.AnimationMixer(this.body);
     for (const c of gltf.animations) this.clips.set(c.name, this.mixer.clipAction(c));
-    this.play("idle");
+    this.play(rest);
   }
   /** Speed 1 is normal, and -1 plays the steps backwards. */
   play(name: string, speed = 1) {
@@ -48,6 +48,7 @@ export class Player extends Person {
   private distance: number;
   /** How far the player has walked and turned, for the tutorial. */
   walked = 0;
+  ran = 0;
   turned = 0;
 
   constructor(gltf: GLTF, private readonly world: Region, spawn: { x: number; z: number; heading: number }) {
@@ -85,12 +86,14 @@ export class Player extends Person {
     const heading = Math.atan2(-right, ahead) + this.yaw;
     const dir = new THREE.Vector3(Math.sin(heading), 0, Math.cos(heading));
     // Models face +z in the engine, and yaw 0 looks along +z.
+    const before = this.walked;
     let left = (run ? 4.6 : 1.9) * dt;
     while (left > 0) {
       const d = Math.min(left, 0.15);
       left -= d;
       this.stepOnce(dir, d);
     }
+    if (run) this.ran += Math.max(0, this.walked - before);
     this.play(run ? "run" : "walk", ahead < 0 ? -1 : 1);
     this.update(dt);
   }
@@ -110,6 +113,7 @@ export class Player extends Person {
     let x = p.x + go.x * d;
     let z = p.z + go.z * d;
     for (const s of this.world.solid) {
+      if (s.off) continue;
       const dx = x - s.x;
       const dz = z - s.z;
       const min = s.r + RADIUS;
@@ -120,6 +124,9 @@ export class Player extends Person {
         z = s.z + dz * f;
       }
     }
+    // Along the water's edge, not into it.
+    const w = this.world;
+    if (w.deep(x, z) && !w.deep(p.x, p.z)) { if (!w.deep(x, p.z)) z = p.z; else if (!w.deep(p.x, z)) x = p.x; else return; }
     // Too steep to climb, or the edge of the area.
     if (this.world.height(x, z) - p.y > Math.hypot(x - p.x, z - p.z) * 1.1 + 0.02 || Math.hypot(x, z) > this.world.edge) return;
     this.walked += Math.hypot(x - p.x, z - p.z);

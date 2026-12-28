@@ -1,53 +1,29 @@
 import * as THREE from "three";
-import { Region, type Assets } from "./region";
+import { Outdoors, random, useHeightFog, type Spot } from "./outdoors";
+import type { Assets } from "./region";
 import { makeHeight } from "./terrain";
 import { presets, type MissionFile, type Quality, type TerrainFile } from "./types";
 
 const FOG = new THREE.Color(0xa9bda6);
 const SUN = new THREE.Vector3(0.62, 0.55, 0.38).normalize(); // A morning sun, because the mouth faces east.
 
-/** Mist that thins out with height, for every material. */
-function useHeightFog() {
-  const c = THREE.ShaderChunk as Record<string, string>;
-  if (c.fog_vertex.includes("vFogY")) return;
-  c.fog_pars_vertex = c.fog_pars_vertex.replace("varying float vFogDepth;", "varying float vFogDepth;\n\tvarying float vFogY;");
-  c.fog_vertex = c.fog_vertex.replace("vFogDepth = - mvPosition.z;", "vFogDepth = - mvPosition.z;\n\tvFogY = cameraPosition.y + ( transpose( mat3( viewMatrix ) ) * mvPosition.xyz ).y;");
-  c.fog_pars_fragment = c.fog_pars_fragment.replace("varying float vFogDepth;", "varying float vFogDepth;\n\tvarying float vFogY;");
-  c.fog_fragment = c.fog_fragment.replace("gl_FragColor.rgb = mix", "fogFactor *= mix( 1.0, 0.72, smoothstep( 0.0, 70.0, vFogY ) );\n\tgl_FragColor.rgb = mix");
-}
-
-function random(seed: number) {
-  let s = seed;
-  return () => (s = (s * 16807) % 2147483647) / 2147483647;
-}
-
-type Scatter = { x: number; z: number; y: number; matrix: THREE.Matrix4 };
-type Kind = { spots: Scatter[]; levels: { meshes: THREE.InstancedMesh[]; local: THREE.Matrix4[]; from: number; to: number }[] };
-
 /** The land around Fa-Hien Lena. */
-export class Forest extends Region {
+export class Forest extends Outdoors {
   readonly height: (x: number, z: number) => number;
   readonly collider: THREE.Mesh;
   readonly cameraDistance = 4.2;
-  private readonly kinds: Kind[] = [];
-  private readonly wind = { value: 0 };
   private readonly shafts = new THREE.Group();
-  private lastSort = new THREE.Vector3(1e9, 0, 0);
 
   constructor(renderer: THREE.WebGLRenderer, a: Assets, mission: MissionFile) {
-    super(a, new THREE.DirectionalLight(0xffe2b4, 3.6));
+    super(a, new THREE.DirectionalLight(0xffe2b4, 3.6), SUN);
     useHeightFog();
     const { scene } = this;
     this.height = makeHeight(a.json["terrain.json"] as TerrainFile, new Uint16Array(a.data["terrain.bin"])).height;
     scene.fog = new THREE.FogExp2(FOG, 0.0052);
 
-    const sky = this.sky();
+    const sky = this.sky(FOG, new THREE.Color(0.22, 0.42, 0.62), new THREE.Color(1, 0.72, 0.42));
     this.light(renderer, sky.clone(), 0x1a2312, -4, 1.15);
     scene.add(sky);
-
-    this.sun.shadow.camera = new THREE.OrthographicCamera(-34, 34, 34, -34, 1, 190);
-    this.sun.shadow.bias = -0.0006;
-    this.sun.shadow.normalBias = 0.08;
 
     scene.add(this.ground());
     const shelter = a.models.shelter.scene;
@@ -64,27 +40,6 @@ export class Forest extends Region {
     this.mark(mission);
     this.plants(near.material as THREE.Material);
     this.lightShafts();
-  }
-
-  private sky() {
-    const m = new THREE.ShaderMaterial({
-      side: THREE.BackSide,
-      depthWrite: false,
-      uniforms: { sun: { value: SUN }, haze: { value: FOG } },
-      vertexShader: "varying vec3 v; void main(){ v = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
-      fragmentShader: `uniform vec3 sun; uniform vec3 haze; varying vec3 v;
-        void main(){ vec3 d = normalize(v); float s = max(dot(d, sun), 0.0);
-          vec3 c = mix(haze * 1.15, vec3(0.22, 0.42, 0.62), smoothstep(0.02, 0.6, d.y));
-          c += vec3(1.0, 0.72, 0.42) * (pow(s, 6.0) * 0.28 + pow(s, 260.0) * 6.0);
-          gl_FragColor = vec4(c, 1.0);
-          #include <tonemapping_fragment>
-          #include <colorspace_fragment>
-        }`,
-    });
-    const s = new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), m);
-    s.frustumCulled = false;
-    s.renderOrder = -1;
-    return s;
   }
 
   /** One surface: fine near the shelter, coarse towards the edge, with no seams to hide. */
@@ -163,36 +118,13 @@ export class Forest extends Region {
     };
   }
 
-  private sway(m: THREE.Material) {
-    if (!(m as THREE.MeshStandardMaterial).alphaTest) return;
-    m.side = THREE.DoubleSide;
-    m.onBeforeCompile = (s) => {
-      s.uniforms.uWind = this.wind;
-      s.vertexShader = "uniform float uWind;\n" + s.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>
-        #ifdef USE_INSTANCING
-          vec2 wp = instanceMatrix[3].xz;
-          transformed.xz += vec2( sin( uWind * 1.3 + wp.x + uv.x * 5.0 ), cos( uWind * 1.1 + wp.y + uv.y * 5.0 ) ) * 0.035 / length( instanceMatrix[0].xyz );
-        #endif`);
-      // Leaves glow a little when the sun is behind them, and both faces are lit alike.
-      s.fragmentShader = s.fragmentShader.replace("#include <map_fragment>", "#include <map_fragment>\n diffuseColor.rgb = mix( vec3( dot( diffuseColor.rgb, vec3( 0.333 ) ) ), diffuseColor.rgb, 0.78 ) * vec3( 1.12, 0.95, 0.75 );").replace("#include <normal_fragment_begin>", "#include <normal_fragment_begin>\n normal = normalize( vNormal );").replace("#include <opaque_fragment>", "outgoingLight += diffuseColor.rgb * vec3( 0.13, 0.12, 0.03 );\n#include <opaque_fragment>");
-    };
-  }
-
   private plants(stone: THREE.Material) {
-    const src = this.a.models.forest.scene;
-    src.updateMatrixWorld(true);
-    const parts = (name: string) => {
-      const list: THREE.Mesh[] = [];
-      src.getObjectByName(name)!.traverse((o) => { if ((o as THREE.Mesh).isMesh) list.push(o as THREE.Mesh); });
-      list.forEach((m) => this.sway(m.material as THREE.Material));
-      return list;
-    };
     const r = random(4711);
     const up = new THREE.Vector3(0, 1, 0);
     const clear = (x: number, z: number) => x > -34 && x < 15 && Math.abs(z) < 18; // the shelter and the space in front
-    const trunks: Scatter[] = [];
+    const trunks: Spot[] = [];
     const make = (count: number, place: () => [number, number], size: [number, number], sink: number, apart = 0) => {
-      const out: Scatter[] = [];
+      const out: Spot[] = [];
       while (out.length < count) {
         const [x, z] = place();
         if (clear(x, z) || (Math.abs(z) < 47 && x < 4 && x > -30)) continue;
@@ -213,32 +145,14 @@ export class Forest extends Region {
       return [10 + Math.cos(a) * d, Math.sin(a) * d];
     };
     const max = presets.high;
-    const add = (names: string[], spots: Scatter[], bands: [number, number][]) => {
-      this.kinds.push({
-        spots,
-        levels: names.map((n, i) => {
-          const p = parts(n);
-          const meshes = p.map((m) => {
-            const im = new THREE.InstancedMesh(m.geometry, n === "boulder" ? stone : m.material, spots.length);
-            im.count = 0;
-            im.frustumCulled = false;
-            im.castShadow = i === 0;
-            im.receiveShadow = i < 2;
-            this.scene.add(im);
-            return im;
-          });
-          return { meshes, local: p.map((m) => m.matrixWorld.clone()), from: bands[i][0], to: bands[i][1] };
-        }),
-      });
-    };
     for (const [name, share] of [["tree_a", 0.4], ["tree_b", 0.3], ["tree_c", 0.3]] as const) {
       const spots = make(Math.round(max.trees * share), ring(14, 620, 1.35), [0.7, 1.15], 0.3, 5.2);
-      add([0, 1, 2].map((l) => `${name}_LOD${l}`), spots, [[0, 1], [1, 2], [2, 3]]);
+      this.plant("trees", [0, 1, 2].map((l) => `${name}_LOD${l}`), spots, [[0, 1], [1, 2], [2, 3]]);
       for (const s of spots) if (Math.hypot(s.x, s.z) < 70) this.solid.push({ x: s.x, z: s.z, r: 0.75 });
     }
-    add(["fern"], make(Math.round(max.plants * 0.55), ring(16, 85, 0.8), [0.8, 1.7], 0.05), [[0, 1.5]]);
-    add(["shrub"], make(Math.round(max.plants * 0.4), ring(18, 90, 0.8), [0.8, 1.9], 0.05), [[0, 1.5]]);
-    add(["boulder"], make(70, ring(18, 75, 0.7), [0.35, 1.5], 0.2), [[0, 3]]);
+    this.plant("plants", ["fern"], make(Math.round(max.plants * 0.55), ring(16, 85, 0.8), [0.8, 1.7], 0.05), [[0, 1.5]]);
+    this.plant("plants", ["shrub"], make(Math.round(max.plants * 0.4), ring(18, 90, 0.8), [0.8, 1.9], 0.05), [[0, 1.5]]);
+    this.plant("all", ["boulder"], make(70, ring(18, 75, 0.7), [0.35, 1.5], 0.2), [[0, 3]], stone);
   }
 
   /** Sunbeams through the trees, drawn as a few soft sheets. True volume light would cost far more. */
@@ -262,45 +176,6 @@ export class Forest extends Region {
   override setQuality(q: Quality) {
     super.setQuality(q);
     this.shafts.visible = this.preset.shafts;
-    this.lastSort.set(1e9, 0, 0);
   }
 
-  override update(seconds: number, focus: THREE.Vector3, eye: THREE.Vector3) {
-    super.update(seconds, focus, eye);
-    this.wind.value = this.still ? 0 : seconds;
-    // Move the shadow in whole steps, so its edges do not shimmer.
-    const g = 68 / (this.preset.shadow || 1024) * 8;
-    this.sun.target.position.set(Math.round(focus.x / g) * g, 0, Math.round(focus.z / g) * g);
-    this.sun.position.copy(this.sun.target.position).addScaledVector(SUN, 95);
-    if (this.lastSort.distanceToSquared(eye) > 9) this.sort(eye);
-  }
-
-  /** Gives each plant the level of detail its distance needs. Runs only after the camera has moved 3 m. */
-  private sort(eye: THREE.Vector3) {
-    this.lastSort.copy(eye);
-    const edges = [0, this.preset.near, this.preset.mid, 1e9];
-    const edge = (k: number) => (Number.isInteger(k) ? edges[k] : (edges[Math.floor(k)] + edges[Math.ceil(k)]) / 2);
-    const m = new THREE.Matrix4();
-    this.kinds.forEach((kind, i) => {
-      const share = i < 3 ? this.preset.trees / presets.high.trees : i < 5 ? this.preset.plants / presets.high.plants : 1;
-      const count = Math.round(kind.spots.length * share);
-      for (const level of kind.levels) {
-        const a = edge(level.from) ** 2;
-        const b = edge(level.to) ** 2;
-        let n = 0;
-        for (let s = 0; s < count; s++) {
-          const p = kind.spots[s];
-          const d = (p.x - eye.x) ** 2 + (p.z - eye.z) ** 2;
-          if (d < a || d >= b) continue;
-          level.meshes.forEach((mesh, k) => mesh.setMatrixAt(n, m.multiplyMatrices(p.matrix, level.local[k])));
-          n++;
-        }
-        for (const mesh of level.meshes) {
-          mesh.count = n;
-          mesh.visible = n > 0;
-          mesh.instanceMatrix.needsUpdate = true;
-        }
-      }
-    });
-  }
 }
