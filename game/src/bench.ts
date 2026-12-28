@@ -22,8 +22,9 @@ const path = {
   ] as { eye: [number, number, number]; look: [number, number, number] }[],
 };
 
-export async function benchmark(box: HTMLElement, mission: MissionFile, a: Assets, list: Quality[], loadMs: number, signal: AbortSignal, seconds?: number): Promise<BenchResult> {
-  const b = path;
+export async function benchmark(box: HTMLElement, mission: MissionFile, a: Assets, list: Quality[], loadMs: number, signal: AbortSignal, seconds?: number, width?: number): Promise<BenchResult> {
+  // The results name the size, so a smaller picture is never mistaken for the usual one.
+  const b = width ? { ...path, width, height: Math.round((width * 9) / 16) } : path;
   const length = seconds ?? b.seconds;
   const view = new View(box, true);
   const world = new Forest(view.renderer, a, mission);

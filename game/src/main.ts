@@ -145,8 +145,11 @@ $("bench").onclick = () => run(async (signal) => {
   const [{ benchmark }, { file, assets }] = await Promise.all([import("./bench"), open(forest, signal)]);
   const loadMs = Math.round(performance.now() - begun);
   $("game").hidden = false;
-  const seconds = Number(new URLSearchParams(location.search).get("seconds")) || undefined;
-  const result = await benchmark($("game"), file, assets, [...qualities], loadMs, signal, seconds);
+  // A shorter and smaller run, for automatic tests on computers without a graphics card.
+  const query = new URLSearchParams(location.search);
+  const seconds = Number(query.get("seconds")) || undefined;
+  const width = Number(query.get("width")) || undefined;
+  const result = await benchmark($("game"), file, assets, [...qualities], loadMs, signal, seconds, width);
   $("game").hidden = true;
   $("game").replaceChildren();
   $("front").hidden = true;

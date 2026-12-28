@@ -231,13 +231,14 @@ const tests = {
   },
   async "heavy: the speed test gives results for each quality"() {
     const p = await page();
-    await p.goto(`${home}?seconds=3`);
+    await p.goto(`${home}?seconds=3&width=320`);
     await p.click("summary");
     await p.click("#bench");
     const area = p.locator("#results textarea");
     await area.waitFor({ timeout: 110_000 });
     const r = JSON.parse(await area.inputValue());
     assert.deepEqual(r.runs.map((x) => x.quality), ["low", "medium", "high"]);
+    assert.deepEqual([r.width, r.height], [320, 180]);
     for (const x of r.runs) assert.ok(x.frames > 0 && x.p95Ms >= x.medianMs && x.maxTriangles > 10_000);
     console.log(JSON.stringify(r));
     await p.end();

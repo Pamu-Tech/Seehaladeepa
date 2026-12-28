@@ -22,6 +22,8 @@
 
 **Known problem:** the slow-phone tap check is unsteady on this computer. Its limit is 200 ms. It measured 192 ms in the run that passed, 200 ms in the full run under the path, and 216 to 456 ms in six runs alone, while other programs were using about half of the processor. Without the slowdown that imitates a phone, the slowest tap took 24 ms.
 
+**GitHub checks:** the first run on the pull request passed 9 of 10 play tests. The speed test check **failed**: it did not finish in 110 seconds, because the server draws without a graphics card. The check now draws a 320 by 180 picture, and still needs results for all three qualities. The 110 second limit is the same. On this computer, held to 4 processor threads, it went from 53 to 27 seconds. The speed test that players run is unchanged, at 1280 by 720.
+
 **Speed on a real computer:** the game's own speed test, 20 seconds for each quality, in Microsoft Edge 159 at 1280 by 720. The computer is a laptop with an Intel Core i5-13450HX, 16 GB of memory, Intel UHD Graphics and an NVIDIA GeForce RTX 3050 6GB. Edge used the **Intel UHD Graphics**. The test was started by script, in a normal window. The owner has not run it by hand.
 | Quality | Average | Median frame | Slowest 5% | Slowest 1% | Worst frame | Triangles | Draw calls |
 |---|---|---|---|---|---|---|---|
