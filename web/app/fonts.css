@@ -1,0 +1,9 @@
+/* Built by scripts/build-fonts.py from the Noto fonts (SIL Open Font License, see fonts/OFL.txt). */
+@font-face { font-family: "Noto Serif"; src: url("./fonts/noto-serif-latin.woff2") format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: "Noto Sans"; src: url("./fonts/noto-sans-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+/* unicode-range stops the browser from fetching a script the page does not use. */
+@font-face { font-family: "Noto Sinhala"; src: url("./fonts/noto-sans-sinhala.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0D80-0DFF, U+200C-200D, U+25CC; }
+@font-face { font-family: "Noto Tamil"; src: url("./fonts/noto-sans-tamil.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0B80-0BFF, U+200C-200D, U+25CC; }
+/* Only the letters of "සිංහල" and "தமிழ்", for the language menu on every page. */
+@font-face { font-family: "Language names"; src: url("./fonts/language-name-si.woff2") format("woff2"); font-display: swap; unicode-range: U+0D80-0DFF; }
+@font-face { font-family: "Language names"; src: url("./fonts/language-name-ta.woff2") format("woff2"); font-display: swap; unicode-range: U+0B80-0BFF; }

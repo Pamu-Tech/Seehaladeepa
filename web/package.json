@@ -1,0 +1,43 @@
+{
+  "name": "seehaladeepa",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "game": "node scripts/add-game.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "map": "node scripts/build-map.mjs",
+    "check": "npm run game && npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "d3-geo": "3.1.2",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "topojson-client": "3.1.0",
+    "typescript": "^5",
+    "vitest": "5.1.2",
+    "world-atlas": "2.0.2"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
+  }
+}
