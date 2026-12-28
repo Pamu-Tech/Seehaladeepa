@@ -207,6 +207,20 @@ const tests = {
     assert.ok(!p.requests.some((u) => u.includes("glb")));
     await p.end();
   },
+  async "heavy: a key pressed just as a panel closes is not lost"() {
+    const p = await page();
+    await enter(p, "archive-tutorial");
+    await p.keyboard.press("Escape");
+    await p.getByRole("heading", { name: "Paused" }).waitFor();
+    // Both in one go, with no frame or event in between, as on a slow computer.
+    await p.evaluate(() => {
+      [...document.querySelectorAll("dialog button")].find((b) => b.textContent === "Continue").click();
+      document.querySelector("canvas").dispatchEvent(new KeyboardEvent("keydown", { code: "KeyN", bubbles: true }));
+    });
+    await p.getByRole("heading", { name: "Notebook" }).waitFor({ timeout: 10_000 });
+    assert.equal(await p.locator("dialog").count(), 1);
+    await p.end();
+  },
   async "heavy: a lost graphics card returns to the front page with progress saved"() {
     const p = await page(true);
     await enter(p, "archive-tutorial");

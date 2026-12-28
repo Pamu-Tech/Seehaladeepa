@@ -81,7 +81,8 @@ export class Panel {
     const h = el(d, "h2", title);
     h.id = "panel-title";
     d.setAttribute("aria-labelledby", h.id);
-    d.onclose = () => {
+    // The browser reports a closed dialog a little later. Buttons do not wait for that, or key presses in between are lost.
+    const done = () => {
       d.remove();
       if (this.dialog !== d) return;
       this.dialog = null;
@@ -89,7 +90,8 @@ export class Panel {
       this.canvas.focus();
       closed?.();
     };
-    fill(d, () => d.close());
+    d.onclose = done;
+    fill(d, () => { d.close(); done(); });
     this.box.append(d);
     if (!old) this.hooks.pause(true);
     d.showModal();
