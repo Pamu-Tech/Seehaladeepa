@@ -1,54 +1,41 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "seasons": [
     {
-      "id": "prologue",
-      "title": "Before the chronicles",
-      "theme": "Life before written records",
+      "id": "before-the-kings",
+      "title": "Before the kings",
+      "theme": "An optional introduction. You can start with Vijaya and come back to it at any time",
+      "optional": true,
       "missions": [
         {
-          "id": "forgotten-island",
-          "title": "The forgotten island",
+          "id": "fa-hien-lena",
+          "title": "Fa-Hien Lena",
           "chapterId": "forgotten-island"
         }
       ]
     },
     {
-      "id": "origins",
-      "title": "Origins and early settlements",
-      "theme": "Origin traditions, migration accounts and material evidence",
+      "id": "first-kings",
+      "title": "The first kings",
+      "theme": "Kings named in the chronicles, and what can be checked",
       "missions": [
         {
-          "id": "sinhabahu",
-          "title": "Sinhabahu and Sihapura",
-          "chapterId": null
-        },
-        {
-          "id": "vijaya-voyage",
-          "title": "Vijaya's voyage",
-          "chapterId": null
-        },
-        {
-          "id": "vijaya-kuveni",
-          "title": "Vijaya, Kuveni and the evidence",
+          "id": "vijaya",
+          "title": "Vijaya",
+          "note": "With Kuveni",
           "chapterId": "vijaya-kuveni"
         },
         {
-          "id": "early-settlements",
-          "title": "Early settlements",
-          "chapterId": null
-        },
-        {
           "id": "panduvasudeva",
-          "title": "Panduvasudeva and Bhaddakaccayana",
+          "title": "Panduvasudeva",
           "chapterId": null
         }
       ]
     },
     {
-      "id": "rise-of-anuradhapura",
-      "title": "The rise of Anuradhapura",
-      "theme": "A growing city, and religious and cultural change",
+      "id": "anuradhapura",
+      "title": "Anuradhapura",
+      "theme": "Rule, belief, war and water",
       "missions": [
         {
           "id": "pandukabhaya",
@@ -62,30 +49,14 @@
         },
         {
           "id": "devanampiyatissa",
-          "title": "Devanampiyatissa and Mahinda",
+          "title": "Devanampiyatissa",
           "chapterId": null
         },
         {
-          "id": "early-inscriptions",
-          "title": "Buddhist institutions and early inscriptions",
-          "chapterId": null
-        }
-      ]
-    },
-    {
-      "id": "anuradhapura-world",
-      "title": "The Anuradhapura world",
-      "theme": "Rule, belief, water and everyday life",
-      "missions": [
-        {
-          "id": "kavantissa",
-          "title": "Kavantissa",
-          "chapterId": null
-        },
-        {
-          "id": "dutugemunu-elara",
-          "title": "Dutugemunu and Elara",
-          "chapterId": null
+          "id": "elara-dutugemunu",
+          "title": "Elara and Dutugemunu",
+          "chapterId": null,
+          "note": "With Kavantissa"
         },
         {
           "id": "saddhatissa",
@@ -103,27 +74,18 @@
           "chapterId": null
         },
         {
-          "id": "dhatusena-sigiriya",
-          "title": "Dhatusena and Sigiriya",
-          "chapterId": null
-        },
-        {
-          "id": "society-trade-water",
-          "title": "Society, trade and reservoirs",
-          "chapterId": null
+          "id": "dhatusena-kashyapa",
+          "title": "Dhatusena and Kashyapa",
+          "chapterId": null,
+          "note": "Sigiriya"
         }
       ]
     },
     {
       "id": "polonnaruwa",
       "title": "Polonnaruwa",
-      "theme": "Political change, trade, irrigation and inscriptions",
+      "theme": "Rule, trade, water and inscriptions",
       "missions": [
-        {
-          "id": "chola-period",
-          "title": "The Chola period and regional connections",
-          "chapterId": null
-        },
         {
           "id": "vijayabahu",
           "title": "Vijayabahu I",
@@ -142,113 +104,33 @@
       ]
     },
     {
-      "id": "regional-kingdoms",
-      "title": "Regional kingdoms",
-      "theme": "Kingdoms that overlapped, and their languages and literature",
+      "id": "later-kingdoms",
+      "title": "The later kingdoms",
+      "theme": "Kingdoms that overlapped in time",
       "missions": [
         {
-          "id": "dambadeniya",
-          "title": "Dambadeniya",
-          "chapterId": null
-        },
-        {
-          "id": "yapahuwa",
-          "title": "Yapahuwa",
-          "chapterId": null
-        },
-        {
-          "id": "kurunegala",
-          "title": "Kurunegala",
-          "chapterId": null
-        },
-        {
-          "id": "gampola",
-          "title": "Gampola",
-          "chapterId": null
+          "id": "jaffna",
+          "title": "Ruler not chosen yet",
+          "chapterId": null,
+          "kingdom": "Jaffna"
         },
         {
           "id": "kotte",
-          "title": "Kotte",
-          "chapterId": null
-        },
-        {
-          "id": "jaffna",
-          "title": "The Jaffna kingdom",
-          "chapterId": null
+          "title": "Ruler not chosen yet",
+          "chapterId": null,
+          "kingdom": "Kotte"
         },
         {
           "id": "sitawaka",
-          "title": "Sitawaka",
-          "chapterId": null
+          "title": "Ruler not chosen yet",
+          "chapterId": null,
+          "kingdom": "Sitawaka"
         },
         {
-          "id": "early-kandy",
-          "title": "The early Kandyan kingdom",
-          "chapterId": null
-        }
-      ]
-    },
-    {
-      "id": "colonial-encounters",
-      "title": "Colonial encounters",
-      "theme": "Colonial records, and economic and social change",
-      "missions": [
-        {
-          "id": "portuguese",
-          "title": "The Portuguese period",
-          "chapterId": null
-        },
-        {
-          "id": "kandyan-resistance",
-          "title": "Kandyan resistance and diplomacy",
-          "chapterId": null
-        },
-        {
-          "id": "dutch",
-          "title": "The Dutch period",
-          "chapterId": null
-        },
-        {
-          "id": "maritime-trade",
-          "title": "Maritime trade",
-          "chapterId": null
-        },
-        {
-          "id": "british",
-          "title": "British consolidation",
-          "chapterId": null
-        }
-      ]
-    },
-    {
-      "id": "modern",
-      "title": "Independence and modern Sri Lanka",
-      "theme": "Documented history, civic life and memory",
-      "missions": [
-        {
-          "id": "constitutional-reform",
-          "title": "Constitutional reform",
-          "chapterId": null
-        },
-        {
-          "id": "independence",
-          "title": "Independence",
-          "chapterId": null
-        },
-        {
-          "id": "after-independence",
-          "title": "After independence",
-          "chapterId": null
-        },
-        {
-          "id": "conflict-reconciliation",
-          "title": "Conflict and reconciliation",
-          "chapterId": null
-        },
-        {
-          "id": "contemporary",
-          "title": "Contemporary society",
-          "chapterId": null
+          "id": "kandy",
+          "title": "Ruler not chosen yet",
+          "chapterId": null,
+          "kingdom": "Kandy"
         }
       ]
     }

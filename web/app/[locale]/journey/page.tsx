@@ -22,12 +22,6 @@ export default async function Journey({ params }: PageProps<"/[locale]/journey">
       <p className="lead">{t.journey.intro}</p>
       <p>{t.home.seasonsIntro}</p>
       <FallbackNotice t={t} />
-      {play.archive && (
-        <p className="actions">
-          <a className="button" href={play.archive}>{t.journey.playArchive}</a>
-          <span className="hint">{t.journey.playNote}</span>
-        </p>
-      )}
       <CampaignMap play={play} campaign={campaign} refs={missionRefs(campaign, chapters)} briefings={briefings} />
     </div>
   );

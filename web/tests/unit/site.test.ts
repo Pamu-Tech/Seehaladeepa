@@ -22,25 +22,34 @@ describe("translations", () => {
 
 describe("campaign", () => {
   const refs = missionRefs(campaign, chapters);
-  const [first, second] = refs;
+  const [intro, vijaya] = refs;
+  // More main missions will follow. These stand in for them.
+  const kings = [vijaya, { id: "next-king", version: 1, optional: false }];
+  const [first, second] = kings;
   const ids = chapters.map((c) => c.id);
   it("matches the released chapters", () => {
     expect(campaignErrors(campaign, ids)).toEqual([]);
     expect(campaignErrors(campaign, ["other"]).length).toBeGreaterThan(0);
     expect(refs.map((r) => r.id)).toEqual(ids);
   });
-  it("opens missions in order", () => {
-    expect(missionStates(refs, {})).toEqual({ [first.id]: "ready", [second.id]: "locked" });
-    expect(missionStates(refs, { [first.id]: { version: first.version, visited: ["a", "b"] } })).toEqual({ [first.id]: "in-progress", [second.id]: "locked" });
-    expect(missionStates(refs, { [first.id]: { completed: true } })).toEqual({ [first.id]: "done", [second.id]: "ready" });
+  it("lets a new player start with Vijaya, and never waits for the intro", () => {
+    expect([intro.optional, vijaya.id, vijaya.optional]).toEqual([true, "vijaya-kuveni", false]);
+    expect(missionStates(refs, {})).toEqual({ [intro.id]: "ready", [vijaya.id]: "ready" });
+    expect(missionStates([kings[0], intro, kings[1]], { [first.id]: { completed: true } })[second.id]).toBe("ready");
+    expect(missionStates([kings[0], intro, kings[1]], { [intro.id]: { completed: true } })).toMatchObject({ [intro.id]: "done", [second.id]: "locked" });
+  });
+  it("opens main missions in order", () => {
+    expect(missionStates(kings, {})).toEqual({ [first.id]: "ready", [second.id]: "locked" });
+    expect(missionStates(kings, { [first.id]: { version: first.version, visited: ["a", "b"] } })).toEqual({ [first.id]: "in-progress", [second.id]: "locked" });
+    expect(missionStates(kings, { [first.id]: { completed: true } })).toEqual({ [first.id]: "done", [second.id]: "ready" });
   });
   it("opens everything in free explore and survives damaged data", () => {
-    expect(missionStates(refs, {}, true)[second.id]).toBe("ready");
-    expect(missionStates(refs, { [first.id]: "rubbish", [second.id]: null })).toEqual({ [first.id]: "ready", [second.id]: "locked" });
+    expect(missionStates(kings, {}, true)[second.id]).toBe("ready");
+    expect(missionStates(kings, { [first.id]: "rubbish", [second.id]: null })).toEqual({ [first.id]: "ready", [second.id]: "locked" });
   });
   it("knows the next mission", () => {
-    expect(nextMission(campaign, first.id)?.id).toBe(second.id);
-    expect(nextMission(campaign, second.id)).toBeNull();
+    expect(nextMission(campaign, intro.id)?.id).toBe(vijaya.id);
+    expect(nextMission(campaign, vijaya.id)).toBeNull();
   });
 });
 
