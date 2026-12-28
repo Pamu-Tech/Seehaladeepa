@@ -1,5 +1,33 @@
 # Progress
 
+## 29 December 2026: the work joined to `dev`, and tested on Windows
+**Branch:** `feature/3d-game`, started from `dev`. Not pushed yet.
+
+**Completed**
+- `dev` held only `README.md` and `.gitignore`. Its history has no link to the imported work, so the files were copied in as new commits. For those two files the owner chose to combine both versions. All other files are the same as in the import.
+- Tests on Windows 11, with four fixes:
+  - The game could not be tested or built when its folder is on a Windows drive or has a space in its path. The asset packer had the same mistake.
+  - The speed test could end with empty results on a very slow computer. It now always measures at least three frames.
+  - A key pressed just as a panel closed was lost. A new test failed before the fix and passes after it.
+  - The page weight test counted unpacked files, because a web filter on this computer (most likely ESET Security, the only one installed) unpacks them before the browser gets them. For those files the test now counts the bytes that the server sends. The limits did not change.
+
+**Checks**
+| Command | Result |
+|---|---|
+| `game`: `npm test`, `npm run build` | Passed, 17 tests |
+| `game`: `npm run test:play`, under `/games/seehaladeepa/`, run in parts | 10 of 10 passed |
+| `web`: lint, types, 60 unit tests | Passed |
+| `web`: build and `npm run test:e2e`, no base path | 56 of 56 passed |
+| `web`: build and `npm run test:e2e`, under `/games/seehaladeepa` | Build passed. 49 of 56 passed at first. The six weight checks pass since the fix. The slow-phone tap check **failed** |
+
+**Known problem:** the slow-phone tap check is unsteady on this computer. Its limit is 200 ms. It measured 192 ms in the run that passed, 200 ms in the full run under the path, and 216 to 456 ms in six runs alone, while other programs were using about half of the processor. Without the slowdown that imitates a phone, the slowest tap took 24 ms.
+
+**Not checked:** `tools/` and the asset packer (no Blender run), real frame rate, Firefox, Safari, Edge, long sessions, screen readers in the 3D scene, and the GitHub checks.
+
+**Historical review:** none. Models are stand-ins. Sinhala and Tamil are unreviewed drafts.
+
+**Next:** the owner's speed test on this computer (Windows lists an NVIDIA GeForce RTX 3050 6GB Laptop GPU and Intel UHD Graphics; the result will show which one the browser used), then the pull request to `dev`.
+
 ## 28 December 2026: M2, the game itself
 **Branch:** local `main`. `Pamu-Tech/Seehaladeepa` (`dev`) still could not be opened, so what is on it has not been compared.
 
