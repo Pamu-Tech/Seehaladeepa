@@ -58,3 +58,12 @@ The order is a draft from the owner. It has **not** been checked against the sou
 Accepted by the owner, 29 December 2026. The character and the camera turn together. W and S walk forwards and back, and A and D step sideways. A click captures the mouse, and Escape lets go and opens the pause menu. Where the browser refuses, holding a button and dragging turns. Q and R turn without a mouse.
 
 One pixel is 0.126 degrees at sensitivity 1.0. The range is 0.2 to 3.0. The turn depends on distance, not on time, and 18 ms of smoothing hides coarse steps. In the first 0.2 seconds after capture, movements over 60 pixels are ignored. The code is in `game/src/look.ts` and `game/src/mouse.ts`, so every mission uses it. There are no sideways walking animations yet, so the feet slide in a sidestep.
+
+## G11. One place, shown as two sources tell it
+Accepted with the Vijaya plan, 29 December 2026. A mission can name several tellings. People, objects and evidence can belong to one of them, and the player changes the whole place at a stand. The choice is kept in the save, and the build stops if a step needs something that is not there. The mission starts in the Mahāvaṃsa and asks for the Dīpavaṃsa later. After that the player can change it freely.
+
+- What differs is only what the library says about each text. Nothing was added to make the two look more different.
+- The reddened hands belong to both chronicles (`dipavamsa-first-town`, `mahavamsa-red-hands`). The passage in Mahāvaṃsa VII was read online on 29 December 2026 and still needs a check in the printed edition.
+- Vijaya, Kuvaṇṇā and the followers share one stand-in face and wear plain wrapped cloth. Captions say "a figure from the story". Kuvaṇṇā is not matched with any community.
+- The seal is an empty frame with the reason in it.
+- The shore is made by formula, not from map data, because a real coast would suggest a known landing place.
