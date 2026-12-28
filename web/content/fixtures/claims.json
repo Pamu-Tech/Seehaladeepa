@@ -540,6 +540,28 @@
     }
   },
   {
+    "id": "mahavamsa-red-hands",
+    "revision": 1,
+    "statement": "The Mahāvaṃsa also says that red earth coloured the men's hands, and that Tambapaṇṇi was named for it.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "A story that explains a place name may have been made to fit the name. The two chronicles share older material.",
+    "evidence": [
+      {
+        "passageId": "mhv-7-naming",
+        "relation": "supports"
+      },
+      {
+        "passageId": "geiger-sources",
+        "relation": "contextualises"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
     "id": "dipavamsa-first-town",
     "revision": 1,
     "statement": "In the Dīpavaṃsa, Vijaya's men crawl ashore, their hands turn copper-coloured, and Tambapaṇṇi becomes the first town.",
