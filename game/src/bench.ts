@@ -11,6 +11,8 @@ export type BenchResult = {
   runs: (ReturnType<typeof summary> & { quality: Quality; prepareMs: number; scriptP95Ms: number; maxTriangles: number; maxDrawCalls: number; hidden: boolean })[];
 };
 
+const minFrames = 3;
+
 /** The same flight every time, so that results from different computers and versions can be compared. */
 const path = {
   warmUpSeconds: 2, seconds: 20, width: 1280, height: 720,
@@ -54,7 +56,8 @@ export async function benchmark(box: HTMLElement, mission: MissionFile, a: Asset
           if (signal.aborted) return fail(signal.reason);
           const now = performance.now();
           const t = (now - begun) / 1000 - b.warmUpSeconds;
-          if (t > length) return done();
+          // One frame can outlast the whole run on a very slow machine, so always measure a few.
+          if (t > length && frames.length >= minFrames) return done();
           hidden ||= document.hidden;
           const k = Math.min(1, Math.max(0, t / length));
           view.camera.position.copy(eye.getPoint(k));
