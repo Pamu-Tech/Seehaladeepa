@@ -1,0 +1,138 @@
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { answer, cueAt, cuesOf, current, END, finish, nextCue, restore, see, sort, start, type State } from "../src/mission";
+import { percentile, summary } from "../src/stats";
+import { makeHeight } from "../src/terrain";
+import type { MissionFile, TerrainFile } from "../src/types";
+import { checkOrder, join, library } from "../scripts/build-content.mjs";
+
+const file = (n: string) => readFileSync(new URL(n, import.meta.url));
+const mission = (id: string): MissionFile => JSON.parse(file(`../public/data/${id}.json`).toString());
+const archive = mission("archive-tutorial");
+const cave = mission("fa-hien-lena");
+const terrain: TerrainFile = JSON.parse(file("../public/assets/terrain.json").toString());
+const bin = file("../public/assets/terrain.bin");
+const land = makeHeight(terrain, new Uint16Array(bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.length)));
+const source = (id: string) => JSON.parse(file(`../missions/${id}.json`).toString());
+
+/** Plays to a step the short way. */
+function until(m: MissionFile, id: string): State {
+  let s = start(m);
+  for (let i = 0; i < 20 && s.step !== id; i++) {
+    const step = current(m, s)!;
+    if (step.kind === "inspect") for (const e of step.items) s = see(m, s, e);
+    else if (step.kind === "sort") s = sort(m, s, Object.fromEntries(step.items.map((x) => [x.evidence, x.label]))).state;
+    else if (step.kind === "question") s = answer(m, s, step.question.options.find((o) => o.correct)!.id).state;
+    else s = finish(m, s, step.id);
+  }
+  return s;
+}
+
+describe("mission", () => {
+  it("can be finished, one step at a time", () => {
+    for (const m of [archive, cave]) expect(until(m, END).step).toBe(END);
+  });
+  it("only finishes the current step", () => {
+    const s = start(cave);
+    expect(finish(cave, s, "welcome")).toBe(s);
+    expect(finish(cave, until(cave, END), END).step).toBe(END);
+  });
+  it("needs every piece of evidence, and counts each once", () => {
+    let s = until(cave, "finds");
+    s = see(cave, s, "charcoal");
+    expect(see(cave, s, "charcoal")).toBe(s);
+    expect(see(cave, s, "nothing")).toBe(s);
+    s = see(cave, s, "bones");
+    expect(s.step).toBe("finds");
+    expect(see(cave, s, "tools").step).toBe("doubt");
+  });
+  it("lets a wrong answer be tried again", () => {
+    const s = answer(cave, until(cave, "entry"), "names").state;
+    expect(s).toMatchObject({ step: "entry", attempts: { entry: 1 } });
+    expect(answer(cave, s, "hunters").state).toMatchObject({ step: END, attempts: { entry: 2 } });
+  });
+  it("says which objects are sorted wrongly, and counts an empty place as wrong", () => {
+    const s = until(archive, "sort");
+    expect(sort(archive, s, { leaf: "text", drawing: "text" }).wrong).toEqual(["drawing", "map"]);
+    expect(sort(archive, s, { leaf: "text", drawing: "ground", map: "open" })).toMatchObject({ wrong: [], state: { step: "send" } });
+  });
+  it("keeps a good save and starts again from a broken or older one", () => {
+    const s: State = { ...until(cave, "doubt"), at: [1, 2, 90] };
+    expect(restore(cave, JSON.parse(JSON.stringify(s)))).toEqual(s);
+    for (const bad of [null, 3, {}, { ...s, version: 1 }, { ...s, revision: 99 }, { ...s, step: "gone" }, { ...s, seen: ["gone"] }, { ...s, at: [1, 2] }, { ...s, at: [1, null, 3] }, { ...s, attempts: { a: "x" } }]) expect(restore(cave, bad)).toEqual(start(cave));
+  });
+});
+
+describe("captions", () => {
+  const talk = cave.steps.find((s) => s.id === "welcome")!;
+  const cues = cuesOf(talk.kind === "talk" ? talk.lines : []);
+  it("follow the recording's times, with gaps between lines", () => {
+    expect(cueAt(cues, 0)).toBeNull();
+    expect(cueAt(cues, 200)).toBe(cues[0]);
+    expect(cueAt(cues, 3800)).toBeNull();
+    expect(cueAt(cues, 13799)).toBe(cues[2]);
+  });
+  it("jump to the next line, and to the end after the last", () => {
+    expect(nextCue(cues, 300)).toBe(cues[1].startMs);
+    expect(nextCue(cues, 10000)).toBe(cues[2].endMs);
+  });
+  it("give unrecorded lines enough time, longer for longer lines", () => {
+    const made = cuesOf([{ en: "Yes.", si: "", claimIds: [] }, { en: "x".repeat(100), si: "", claimIds: [] }]);
+    expect(made[0].endMs - made[0].startMs).toBeGreaterThanOrEqual(2600);
+    expect(made[1].endMs - made[1].startMs).toBeGreaterThan(7000);
+    expect(made[1].startMs).toBeGreaterThan(made[0].endMs);
+  });
+});
+
+describe("mission files", () => {
+  it("carry the website's claims word for word", () => {
+    for (const m of [archive, cave]) for (const [id, c] of Object.entries(m.claims)) expect(library.claims.find((x: { id: string }) => x.id === id)).toMatchObject({ statement: c.statement, assessment: c.assessment, limitations: c.limitations });
+  });
+  it("are refused when something is wrong", () => {
+    const broken = (change: (m: ReturnType<typeof source>) => void) => () => { const m = source("fa-hien-lena"); change(m); join(m); };
+    expect(broken(() => {})).not.toThrow();
+    expect(broken((m) => { m.evidence[0].claimIds = ["made-up"]; })).toThrow("unknown claim made-up");
+    expect(broken((m) => { m.evidence[0].claimIds = []; })).toThrow("has no claim");
+    expect(broken((m) => { m.steps[2].items.push("ghost"); })).toThrow("unknown evidence ghost");
+    expect(broken((m) => { m.steps[1].person = "king"; })).toThrow("unknown person king");
+    expect(broken((m) => { m.steps[1].id = m.steps[0].id; })).toThrow("share an id");
+    expect(broken((m) => { m.steps[1].lines[1].startMs = 0; })).toThrow("wrong times");
+  });
+  it("may not lead in a circle", () => {
+    expect(() => checkOrder([{ id: "a", next: "b" }, { id: "b", next: "a" }])).toThrow("leads back");
+    expect(() => checkOrder([{ id: "a", next: "b" }])).toThrow("unknown b");
+  });
+});
+
+describe("land", () => {
+  it("is level where people walk in the shelter", () => {
+    for (const p of [...cave.people, ...cave.props, ...cave.evidence]) expect(Math.abs(land.height(p.x, p.z))).toBeLessThan(0.3);
+  });
+  it("matches the survey away from the shelter", () => {
+    for (const [x, z] of [[300, 200], [-400, 300], [100, -500]]) expect(Math.abs(land.height(x, z) - (land.survey(x, z) - land.floor))).toBeLessThan(0.25);
+  });
+  it("rises behind the cliff", () => expect(land.height(-30, 0)).toBeGreaterThan(20));
+});
+
+describe("speed numbers", () => {
+  it("are right for a known set", () => {
+    const list = Array.from({ length: 100 }, (_, i) => i + 1);
+    expect(percentile(list, 0.95)).toBe(95);
+    expect(percentile([5], 0.5)).toBe(5);
+    expect(percentile([], 0.5)).toBeNaN();
+    expect(summary([10, 10, 20])).toMatchObject({ frames: 3, averageFps: 75, medianMs: 10, worstMs: 20 });
+  });
+});
+
+describe("asset list", () => {
+  it("covers every shipped asset, with its source, rights and exact contents", () => {
+    const root = new URL("../../", import.meta.url);
+    const { assets } = JSON.parse(readFileSync(new URL("assets-source/manifest.json", root), "utf8"));
+    const listed = assets.flatMap((a: { files: { path: string }[] }) => a.files) as { path: string; sha256: string }[];
+    const shipped = readdirSync(new URL("../public/assets/", import.meta.url)).filter((f) => f !== "assets.json");
+    expect(listed.map((f) => f.path.split("/").pop()).sort()).toEqual(shipped.sort());
+    for (const f of listed) expect(createHash("sha256").update(readFileSync(new URL(f.path, root))).digest("hex"), f.path).toBe(f.sha256);
+    for (const a of assets) for (const k of ["rights", "source", "reconstruction", "approval"]) expect(a[k], a.id + k).toBeTruthy();
+  });
+});

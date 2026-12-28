@@ -1,0 +1,286 @@
+{
+  "blender": "5.3.1",
+  "files": {
+    "shelter.glb": "fe2fbe3d1413b2dedff426ded86b5e2e1a7b00ee162c0b7943fcedfadf51abf4",
+    "forest.glb": "c1419ffce602f5ddff7674b9c3f58bb9963ffc626c596b51c490bdcef6e49d78",
+    "dig.glb": "cfca886253c85ac3ca8f4483050196ef5dadd2b7db1455aa3516516e92dd65c0",
+    "explorer.glb": "5d8fcb30f88926d6293a3bb4cce7e23065e8475b35571a37e397950a8fced9d7",
+    "guide.glb": "dcd361904e828185e99aa912b1cb42fcd7b5222f3565cc26126f2647e0ed09a7",
+    "archive.glb": "d3067abee6cf1f2230aee4ab06324942dc9865b3ace641b6684918d053eba261"
+  },
+  "assets": [
+    {
+      "id": "shelter_LOD0",
+      "file": "shelter.glb",
+      "triangles": 27118,
+      "sizeMetres": [
+        50.68,
+        92.0,
+        46.0
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "shelter_LOD1",
+      "file": "shelter.glb",
+      "triangles": 6779,
+      "sizeMetres": [
+        50.68,
+        92.01,
+        46.02
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "tree_a_LOD0",
+      "file": "forest.glb",
+      "triangles": 820,
+      "sizeMetres": [
+        10.27,
+        10.73,
+        19.14
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "tree_a_LOD1",
+      "file": "forest.glb",
+      "triangles": 228,
+      "sizeMetres": [
+        9.7,
+        11.8,
+        19.73
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "tree_a_LOD2",
+      "file": "forest.glb",
+      "triangles": 64,
+      "sizeMetres": [
+        11.18,
+        14.5,
+        19.75
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "tree_b_LOD0",
+      "file": "forest.glb",
+      "triangles": 820,
+      "sizeMetres": [
+        16.83,
+        11.7,
+        26.04
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "tree_b_LOD1",
+      "file": "forest.glb",
+      "triangles": 228,
+      "sizeMetres": [
+        14.57,
+        11.38,
+        25.41
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "tree_b_LOD2",
+      "file": "forest.glb",
+      "triangles": 64,
+      "sizeMetres": [
+        18.46,
+        16.34,
+        26.32
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "tree_c_LOD0",
+      "file": "forest.glb",
+      "triangles": 820,
+      "sizeMetres": [
+        7.0,
+        8.42,
+        12.71
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "tree_c_LOD1",
+      "file": "forest.glb",
+      "triangles": 228,
+      "sizeMetres": [
+        7.29,
+        6.78,
+        12.06
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "tree_c_LOD2",
+      "file": "forest.glb",
+      "triangles": 64,
+      "sizeMetres": [
+        8.13,
+        8.08,
+        12.77
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "fern",
+      "file": "forest.glb",
+      "triangles": 88,
+      "sizeMetres": [
+        2.08,
+        2.05,
+        0.58
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "shrub",
+      "file": "forest.glb",
+      "triangles": 64,
+      "sizeMetres": [
+        2.12,
+        2.07,
+        1.46
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "boulder",
+      "file": "forest.glb",
+      "triangles": 320,
+      "sizeMetres": [
+        2.2,
+        1.72,
+        1.42
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "dig_trench",
+      "file": "dig.glb",
+      "triangles": 1148,
+      "sizeMetres": [
+        2.69,
+        3.54,
+        1.3
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "dig_table",
+      "file": "dig.glb",
+      "triangles": 512,
+      "sizeMetres": [
+        0.8,
+        1.7,
+        0.95
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "dig_lamp",
+      "file": "dig.glb",
+      "triangles": 188,
+      "sizeMetres": [
+        0.7,
+        0.81,
+        2.1
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "explorer_body",
+      "file": "explorer.glb",
+      "triangles": 6372,
+      "sizeMetres": [
+        0.61,
+        0.43,
+        1.86
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "guide_body",
+      "file": "guide.glb",
+      "triangles": 5644,
+      "sizeMetres": [
+        0.61,
+        0.3,
+        1.83
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "archive_room",
+      "file": "archive.glb",
+      "triangles": 12853,
+      "sizeMetres": [
+        12.4,
+        9.4,
+        4.1
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    },
+    {
+      "id": "archive_solid",
+      "file": "archive.glb",
+      "triangles": 180,
+      "sizeMetres": [
+        12.8,
+        9.8,
+        4.2
+      ],
+      "status": "placeholder",
+      "rights": "Original work, made by script for this project",
+      "reviewer": null
+    }
+  ]
+}
