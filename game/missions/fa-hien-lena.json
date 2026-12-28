@@ -13,7 +13,7 @@
   5,
   8
  ],
- "reconstruction": "Illustrative. The hill comes from modern elevation data at about 30 m. The cliff follows the proportions in the 2019 paper. Trees, people and the dig are invented. The guide is a fictional modern person.",
+ "reconstruction": "Illustrative. The hill comes from modern elevation data at about 30 m. The cliff follows the proportions in the 2019 paper. Trees, people and the dig are invented. The guide is a fictional modern person. The Sinhala voices are computer-made drafts and have not been reviewed.",
  "spawn": {
   "x": 44,
   "z": 6,
@@ -118,7 +118,7 @@
    "kind": "talk",
    "person": "guide",
    "goal": "Find the guide by the table.",
-   "audio": "guide-placeholder.m4a",
+   "audio": "voice-cave-welcome.m4a",
    "lines": [
     {
      "en": "Welcome. This is Fa-Hien Lena.",
@@ -126,8 +126,8 @@
      "claimIds": [
       "cave-location"
      ],
-     "startMs": 200,
-     "endMs": 3800
+     "startMs": 0,
+     "endMs": 2880
     },
     {
      "en": "People were already using this cave about 48,000 years ago.",
@@ -135,15 +135,15 @@
      "claimIds": [
       "early-occupation"
      ],
-     "startMs": 4200,
-     "endMs": 9400
+     "startMs": 2880,
+     "endMs": 8080
     },
     {
      "en": "Look at the three markers. Then come back to me.",
      "si": "සලකුණු තුන බලන්න. ඊට පස්සේ මා ළඟට එන්න.",
      "claimIds": [],
-     "startMs": 9800,
-     "endMs": 13800
+     "startMs": 8080,
+     "endMs": 12360
     }
    ]
   },
@@ -162,6 +162,7 @@
    "kind": "talk",
    "person": "guide",
    "goal": "Tell the guide what you found.",
+   "audio": "voice-cave-doubt.m4a",
    "lines": [
     {
      "en": "So people hunted here, and shaped bone, very long ago.",
@@ -169,12 +170,16 @@
      "claimIds": [
       "rainforest-hunting",
       "bone-tools"
-     ]
+     ],
+     "startMs": 0,
+     "endMs": 4480
     },
     {
      "en": "But did they stay the whole time? Look at the upper layers before you decide.",
      "si": "හැබැයි එයාලා දිගටම මෙහේ හිටියද? තීරණය කරන්න කලින් උඩ ස්ථර බලන්න.",
-     "claimIds": []
+     "claimIds": [],
+     "startMs": 4480,
+     "endMs": 10200
     }
    ]
   },

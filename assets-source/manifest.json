@@ -158,7 +158,7 @@
   },
   {
    "id": "sound",
-   "version": 1,
+   "version": 2,
    "type": "audio",
    "region": "fa-hien-lena",
    "files": [
@@ -166,20 +166,55 @@
      "path": "game/public/assets/forest.m4a",
      "bytes": 196821,
      "sha256": "61bec75f5e9bf69adccfe3e02293c1949b7fb6cc5d71fad4a7c540a2925db229"
-    },
-    {
-     "path": "game/public/assets/guide-placeholder.m4a",
-     "bytes": 82968,
-     "sha256": "0bbae19423641f22737d0cd55f6646c4bc9189c7a83637a3607587481c04efcd"
     }
    ],
    "source": "tools/audio/build_audio.py",
    "rights": "Made for this project. No outside material.",
    "claimIds": [],
-   "reconstruction": "Synthetic forest sound and a wordless voice stand-in. No person was recorded or copied.",
+   "reconstruction": "Synthetic forest sound. No recording was used.",
    "author": "Made by script for this project",
    "reviewer": null,
    "approval": "placeholder, not for public release"
+  },
+  {
+   "id": "voices",
+   "version": 1,
+   "type": "audio",
+   "region": "archive, fa-hien-lena",
+   "files": [
+    {
+     "path": "game/public/assets/voice-archive-welcome.m4a",
+     "bytes": 139512,
+     "sha256": "e117d9f4029bcd6940ff55c1744d1d1b52fd5d4bb7d8d6714dd979faaf31470d"
+    },
+    {
+     "path": "game/public/assets/voice-archive-send.m4a",
+     "bytes": 77713,
+     "sha256": "37af6a272d7907a57f05307cb9f6d31cd5c4ce05df4c6a8749bfbb388c205cb2"
+    },
+    {
+     "path": "game/public/assets/voice-cave-welcome.m4a",
+     "bytes": 93059,
+     "sha256": "0d9a82ca232f3edd1747e34d58019d588c021876dc9b2511599ac932e382c755"
+    },
+    {
+     "path": "game/public/assets/voice-cave-doubt.m4a",
+     "bytes": 75787,
+     "sha256": "2ad28b6526afd50753bf7b949736ae5a74ceb3483f489d02265a97edbe00705e"
+    }
+   ],
+   "source": "assets-source/voice, tools/audio/build_voice.py",
+   "rights": "Computer-made speech from ElevenLabs, model eleven_v4, on the owner's Pro plan, 29 December 2026. Voices: Natraj (Cgwq6eFJ3x2WzAvRye51) for the guide, Anya (fBJDfBxPazPKo9oZ1P8t) for the archivist. The terms for public use are not checked yet.",
+   "claimIds": [
+    "cave-location",
+    "early-occupation",
+    "rainforest-hunting",
+    "bone-tools"
+   ],
+   "reconstruction": "Computer-made modern Sinhala, read by voices that were not made for Sinhala. The people are invented. It does not show how anyone spoke in the past.",
+   "author": "Made with ElevenLabs for this project",
+   "reviewer": null,
+   "approval": "draft, not for public release. A Sinhala speaker must review the words and the pronunciation."
   },
   {
    "id": "archive-room",

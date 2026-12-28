@@ -13,7 +13,7 @@
   3,
   5
  ],
- "reconstruction": "The archive, its archivist and every object in it are invented stand-ins. The outline on the wall is the modern coastline.",
+ "reconstruction": "The archive, its archivist and every object in it are invented stand-ins. The outline on the wall is the modern coastline. The Sinhala voices are computer-made drafts and have not been reviewed.",
  "spawn": {
   "x": 0,
   "z": 2.3,
@@ -86,21 +86,28 @@
    "kind": "talk",
    "person": "archivist",
    "goal": "Walk to the archivist and press E.",
+   "audio": "voice-archive-welcome.m4a",
    "lines": [
     {
      "en": "Welcome. The record on this island's past is unfinished.",
      "si": "සාදරයෙන් පිළිගන්නවා. මේ දිවයිනේ අතීත වාර්තාව තවම අසම්පූර්ණයි.",
-     "claimIds": []
+     "claimIds": [],
+     "startMs": 0,
+     "endMs": 6160
     },
     {
      "en": "Some of it was told and written down. Some of it was left in the ground.",
      "si": "සමහර දේ කියැවුණා, ලියැවුණා. සමහර දේ පොළොවේ ඉතිරි වුණා.",
-     "claimIds": []
+     "claimIds": [],
+     "startMs": 6160,
+     "endMs": 11920
     },
     {
      "en": "Look at three things in this room. Each one knows something different.",
      "si": "මේ කාමරයේ දේවල් තුනක් බලන්න. එක එක දේ කියන්නේ වෙනස් දෙයක්.",
-     "claimIds": []
+     "claimIds": [],
+     "startMs": 11920,
+     "endMs": 17880
     }
    ]
   },
@@ -160,16 +167,21 @@
    "kind": "talk",
    "person": "archivist",
    "goal": "Ask the archivist where to begin.",
+   "audio": "voice-archive-send.m4a",
    "lines": [
     {
      "en": "Good. Keep those three apart, and the record will stay honest.",
      "si": "හොඳයි. ඒ තුන වෙන් කරලා තියාගන්න. එතකොට වාර්තාව අවංකව තියෙයි.",
-     "claimIds": []
+     "claimIds": [],
+     "startMs": 0,
+     "endMs": 5760
     },
     {
      "en": "The first pages are missing. You will have to look for them in the floor of a cave.",
      "si": "මුල් පිටු නැහැ. ඒවා හොයන්න වෙන්නේ ලෙනක පොළොවෙන්.",
-     "claimIds": []
+     "claimIds": [],
+     "startMs": 5760,
+     "endMs": 10360
     }
    ]
   }

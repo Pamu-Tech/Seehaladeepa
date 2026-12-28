@@ -1,7 +1,7 @@
-"""Makes the two test sounds: a forest background and a wordless stand-in for the guide's voice.
+"""Makes the forest background sound. The voices come from build_voice.py.
 
 Usage: python build_audio.py OUT_DIR   (needs numpy and ffmpeg)
-No recording is used. The voice track carries no words: real Sinhala speech waits for a reviewed script.
+No recording is used.
 """
 import subprocess
 import sys
@@ -52,17 +52,3 @@ for _ in range(16):
         call = np.sin(2 * np.pi * np.cumsum(base * (1 + 0.25 * np.sin(np.pi * u))) / R) * np.sin(np.pi * u) ** 2 * 0.06
         bed[s : s + m] += call[:, None] * [1 - pan, pan]
 save("forest", bed, "64k")
-
-M = 14 * R
-v = np.zeros(M)
-for a, b in ((0.2, 3.6), (4.2, 9.2), (9.8, 13.6)):
-    s = a
-    while s < b:
-        d = rng.uniform(0.11, 0.24)
-        m = int(d * R)
-        i = int(s * R)
-        u = np.arange(m) / m
-        f0 = 118 * rng.uniform(0.92, 1.12)
-        v[i : i + m] += sum(np.sin(2 * np.pi * f0 * h * np.arange(m) / R) / h**1.4 for h in range(1, 7)) * np.sin(np.pi * u) * 0.16
-        s += d + rng.uniform(0.01, 0.06)
-save("guide-placeholder", v, "48k")
