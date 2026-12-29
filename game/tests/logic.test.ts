@@ -65,8 +65,7 @@ describe("mission", () => {
 });
 
 describe("captions", () => {
-  const talk = cave.steps.find((s) => s.id === "welcome")!;
-  const cues = cuesOf(talk.kind === "talk" ? talk.lines : []);
+  const cues = cuesOf([[200, 3800], [4200, 9400], [9800, 13800]].map(([startMs, endMs], i) => ({ en: `Line ${i + 1}`, si: "", claimIds: [], startMs, endMs })));
   it("follow the recording's times, with gaps between lines", () => {
     expect(cueAt(cues, 0)).toBeNull();
     expect(cueAt(cues, 200)).toBe(cues[0]);
@@ -122,6 +121,18 @@ describe("speed numbers", () => {
     expect(percentile([5], 0.5)).toBe(5);
     expect(percentile([], 0.5)).toBeNaN();
     expect(summary([10, 10, 20])).toMatchObject({ frames: 3, averageFps: 75, medianMs: 10, worstMs: 20 });
+  });
+});
+
+describe("voices", () => {
+  it("every talk has a recording that ships, and a caption from start to end", () => {
+    const shipped = readdirSync(new URL("../public/assets/", import.meta.url));
+    for (const m of [archive, cave]) for (const s of m.steps) {
+      if (s.kind !== "talk") continue;
+      expect(shipped, `${m.id} ${s.id}`).toContain(s.audio);
+      expect(s.lines[0].startMs).toBe(0);
+      s.lines.forEach((l, i) => { expect(l.si).toBeTruthy(); if (i) expect(l.startMs).toBe(s.lines[i - 1].endMs); });
+    }
   });
 });
 

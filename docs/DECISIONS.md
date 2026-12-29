@@ -27,8 +27,10 @@ Accepted for the test. The hill comes from SRTM-based Terrain Tiles at about 30 
 ## G4. No plant species named
 Accepted. The part of the 2019 cave paper that was read describes lowland rainforest and names no trees. The models are general shapes.
 
-## G5. Voice is a wordless stand-in
-Accepted. No voice is generated, cloned or bought before the owner approves the cost and a Sinhala speaker reviews the lines.
+## G5. Voices are computer-made Sinhala drafts
+Changed, 29 December 2026. Before, the only voice was a wordless stand-in. The owner listened to two samples, chose the first one and asked for the other lines. The four talks now use ElevenLabs, model eleven_v4: the voice "Natraj" for the guide and "Anya" for the archivist. A search found no voice made for Sinhala, so these are voices made for Indian English.
+
+The Sinhala text and the pronunciation have not been formally reviewed, and the terms for public use have not been checked. Both must happen before a release. The game says that the voices are computer-made drafts. Recordings of a real speaker can replace them: put the new files in `assets-source/voice/` under the same names, run `tools/audio/build_voice.py`, and update the caption times and the asset list. No real person's voice is cloned without permission.
 
 ## G6. A mission is a data file, checked against the library
 Accepted, 28 December 2026. One JSON file holds the steps, people, evidence, subtitles and sort or question tasks. The build joins it with the claims, passages and sources of the website and stops if an id is missing or a mission loops. A new mission in an existing place needs no new code.
