@@ -59,7 +59,11 @@ export abstract class Region {
   /** How far from the centre the player can walk. */
   readonly edge: number = 95;
   /** Trunks, tables and people, as circles. */
-  readonly solid: { x: number; z: number; r: number }[] = [];
+  readonly solid: { x: number; z: number; r: number; off?: boolean }[] = [];
+  /** Water that is too deep to walk in. */
+  deep(_x: number, _z: number) { return false; }
+  /** Things that are there in only one telling. */
+  private readonly told: { telling: string; object: THREE.Object3D; solid: { off?: boolean } }[] = [];
   readonly markers = new Map<string, THREE.Object3D>();
   protected preset: Preset = presets.medium;
   /** For people who ask their computer for less movement. */
@@ -84,23 +88,36 @@ export abstract class Region {
     ground.material.dispose();
   }
 
-  protected props(mission: MissionFile) {
+  /** Adds a person or a thing that stops the player. With a telling, it is only there in that telling. */
+  place(object: THREE.Object3D, r: number, telling?: string) {
+    const solid = { x: object.position.x, z: object.position.z, r, off: false };
+    this.solid.push(solid);
+    this.scene.add(object);
+    if (telling) this.told.push({ telling, object, solid });
+  }
+  tell(telling: string | undefined) {
+    for (const t of this.told) { t.object.visible = t.telling === telling; t.solid.off = !t.object.visible; }
+  }
+
+  protected glow(x: number, z: number): THREE.Object3D[] {
+    const lamp = new THREE.PointLight(0xffc27a, 60, 24, 1.8);
+    lamp.position.set(x - 0.3, 2.1, z);
+    const glow = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.28, 0.15), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 3.6, 2) }));
+    glow.position.set(x - 0.04, 2.0, z);
+    return [lamp, glow];
+  }
+
+  protected props(mission: MissionFile, kit = this.a.models.dig) {
     for (const p of mission.props) {
-      const o = this.a.models.dig.scene.getObjectByName(p.asset);
+      const o = kit.scene.getObjectByName(p.asset);
       if (!o) throw new Error(`No model "${p.asset}"`);
       const holder = new THREE.Group();
       holder.add(o.clone());
       holder.position.set(p.x, this.height(p.x, p.z), p.z);
       holder.rotation.y = THREE.MathUtils.degToRad(p.heading);
       holder.traverse((m) => { m.castShadow = m.receiveShadow = true; });
-      this.scene.add(holder);
-      this.solid.push({ x: p.x, z: p.z, r: p.radius });
-      if (!p.light) continue;
-      const lamp = new THREE.PointLight(0xffc27a, 60, 24, 1.8);
-      lamp.position.set(p.x - 0.3, 2.1, p.z);
-      const glow = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.28, 0.15), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 3.6, 2) }));
-      glow.position.set(p.x - 0.04, 2.0, p.z);
-      this.scene.add(lamp, glow);
+      this.place(holder, p.radius, p.telling);
+      if (p.light) this.scene.add(...this.glow(p.x, p.z));
     }
   }
 
@@ -116,7 +133,8 @@ export abstract class Region {
       this.markers.set(id, m);
     };
     for (const e of mission.evidence) add(e.id, e.x, e.y + 0.4, e.z);
-    for (const p of mission.people) add(p.id, p.x, this.height(p.x, p.z) + 2.15, p.z);
+    if (mission.tellings) { const { id, x, y, z } = mission.tellings.stand; add(id, x, y + 0.4, z); }
+    for (const p of mission.people) if (!p.silent) add(p.id, p.x, this.height(p.x, p.z) + 2.15, p.z);
     for (const s of mission.steps) if (s.kind === "reach") add(s.id, s.x, this.height(s.x, s.z) + 2.2, s.z);
   }
 

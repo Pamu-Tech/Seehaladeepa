@@ -160,6 +160,115 @@ const tests = {
     assert.equal(web["forgotten-island"].completed, true);
     await p.end();
   },
+  async "heavy: Vijaya can be played from start to end, in both tellings"() {
+    const p = await page();
+    await p.goto(home);
+    // A new player gets this mission first, with nothing else played.
+    assert.equal(await p.locator("#title").textContent(), "Vijaya");
+    await enter(p, "vijaya");
+    await step(p, "turn");
+    await p.keyboard.down("q");
+    await step(p, "walk");
+    await p.keyboard.up("q");
+    await go(p, 11, 27, 195);
+    await p.keyboard.down("w");
+    await step(p, "run");
+    await p.keyboard.down("Shift");
+    await step(p, "brief");
+    await p.keyboard.up("w");
+    await p.keyboard.up("Shift");
+    const find = async (x, z, d, name) => { await go(p, x, z, d); await act(p, name); await button(p, "Add to notebook"); };
+    await go(p, 16, 8, 100);
+    await act(p, "talk to the guide");
+    await p.getByText("This shore is invented.").waitFor();
+    await listen(p, "landing");
+    await p.getByText("Shown as told in the Mahāvaṃsa").waitFor();
+    await find(8.4, -8.6, -90, "study the ship");
+    await find(16, -2.6, 120, "read the harbour post");
+    await find(10, 2.5, -90, "study the blank sign");
+    await find(12.8, 12.6, -120, "study the lamp");
+    await step(p, "men");
+    await go(p, 11.4, -12.6, -110);
+    await act(p, "talk to the follower");
+    await p.getByText("The follower, a figure from the story:").waitFor();
+    await listen(p, "leader");
+    await go(p, 26.4, -8.4, 110);
+    await act(p, "talk to Vijaya");
+    await listen(p, "meeting");
+    await go(p, 36.2, -13.4, 100);
+    await act(p, "talk to Kuvaṇṇā");
+    await listen(p, "story");
+    await find(36.4, -15.8, 90, "study the spindle");
+    await find(38.4, -21.4, 135, "study the drum");
+    await find(50, -8.8, 120, "study the stone by the hill path");
+    await step(p, "switch");
+    // The table is in the way of standing at the exact place, as for a real player.
+    await go(p, 26, 6.4, 180);
+    await act(p, "use the reading place");
+    await button(p, "Show the Dīpavaṃsa");
+    await step(p, "changes");
+    await p.getByText("Shown as told in the Dīpavaṃsa").waitFor();
+    // Leave and come back. The telling is kept.
+    await p.keyboard.press("Escape");
+    await button(p, "Leave");
+    await p.getByRole("button", { name: "Enter in 3D" }).click();
+    await step(p, "changes");
+    await p.getByText("Shown as told in the Dīpavaṃsa").waitFor();
+    await p.waitForFunction(() => window.__go);
+    await find(36.2, -13.4, 100, "study the empty bank");
+    assert.equal(await p.getByRole("button", { name: /talk to Kuvaṇṇā/ }).count(), 0);
+    await find(19.8, -5.8, -50, "read the second harbour post");
+    await find(7.8, -14.2, -110, "study the reddened hands");
+    await step(p, "sort");
+    await go(p, 16, 8, 100);
+    await act(p, "talk to the guide");
+    const choose = (item, label) => p.getByRole("group", { name: item }).getByLabel(label, { exact: true }).check();
+    await choose("Vijaya meets Kuvaṇṇā by a pond.", "Mahāvaṃsa only");
+    await choose("The ship stays for three months at Bharukaccha.", "Dīpavaṃsa only");
+    await choose("The earth reddens the men's hands, and the place is named for it.", "Dīpavaṃsa only");
+    await choose("Vijaya and his followers are sent away by ship.", "Both");
+    await choose("The exact place of the landing on today's map.", "Neither");
+    await button(p, "Check");
+    await p.getByText("4 of 5 fit").waitFor();
+    await choose("The earth reddens the men's hands, and the place is named for it.", "Both");
+    await button(p, "Check");
+    await button(p, "Continue");
+    await step(p, "file");
+    await go(p, 29.6, 9, 40);
+    await act(p, "open the case file");
+    await p.getByText("The original publications have not been obtained").waitFor();
+    await button(p, "Add to notebook");
+    await step(p, "last");
+    await go(p, 16, 8, 100);
+    await act(p, "talk to the guide");
+    await p.getByRole("button", { name: "The later writer must have invented her." }).click();
+    await p.getByText("That goes further than the evidence.").waitFor();
+    await p.getByRole("button", { name: /It does not settle the matter/ }).click();
+    await button(p, "See what you know now");
+    await p.getByText("Next king: Panduvasudeva. Coming soon.").waitFor();
+    const web = await p.evaluate(() => JSON.parse(localStorage.getItem("seehaladeepa:progress")));
+    assert.equal(web["vijaya-kuveni"].completed, true);
+    await p.end();
+  },
+  async "heavy: the sea stops the player, who can walk along it"() {
+    const p = await page();
+    await enter(p, "vijaya");
+    await go(p, 4, 8, -90);
+    await p.keyboard.down("Shift");
+    await p.keyboard.down("w");
+    await p.waitForTimeout(6000);
+    const [x] = await p.evaluate(() => window.__at());
+    assert.ok(x < 3 && x > -6, `ended at ${x}`);
+    await p.end();
+  },
+  async "the Vijaya reading version names both tellings and shows the empty frame"() {
+    const p = await page();
+    await p.goto(`${home}?mission=vijaya`);
+    await p.click("#read");
+    for (const t of ["Vijaya, a figure from the story", "The empty bank (in the Dīpavaṃsa)", "No picture. The original publications have not been obtained", "What can you conclude from that alone?", "Next king: Panduvasudeva. Coming soon."]) await p.getByText(t).first().waitFor();
+    assert.ok(!p.requests.some((u) => u.includes("glb")));
+    await p.end();
+  },
   async "heavy: rock and walls stop the player"() {
     const p = await page();
     await enter(p, "archive-tutorial");
@@ -318,7 +427,7 @@ const tests = {
   },
   async "heavy: the speed test gives results for each quality"() {
     const p = await page();
-    await p.goto(`${home}?seconds=3&width=320`);
+    await p.goto(`${home}?seconds=3&width=320&mission=fa-hien-lena`);
     await p.click("summary");
     await p.click("#bench");
     const area = p.locator("#results textarea");

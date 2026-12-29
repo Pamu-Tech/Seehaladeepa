@@ -1,4 +1,4 @@
-"""Makes the forest background sound. The voices come from build_voice.py.
+"""Makes the background sounds of the forest and the shore. The voices come from build_voice.py.
 
 Usage: python build_audio.py OUT_DIR   (needs numpy and ffmpeg)
 No recording is used.
@@ -52,3 +52,11 @@ for _ in range(16):
         call = np.sin(2 * np.pi * np.cumsum(base * (1 + 0.25 * np.sin(np.pi * u))) / R) * np.sin(np.pi * u) ** 2 * 0.06
         bed[s : s + m] += call[:, None] * [1 - pan, pan]
 save("forest", bed, "64k")
+
+# The shore: three slow waves that never quite line up, over a low rumble. Whole cycles in 24 s again.
+bed = np.stack([band(N, 40, 260) * 0.10 for _ in (0, 1)], 1)
+for cycles, start, lo, hi, loud in ((3, 0.0, 180, 1800, 0.20), (4, 1.9, 350, 3600, 0.12), (5, 4.1, 1200, 6500, 0.05)):
+    rise = np.clip(np.sin(turn * cycles + start), 0, 1) ** 1.6
+    for side in (0, 1):
+        bed[:, side] += band(N, lo, hi) * loud * (0.18 + np.roll(rise, side * R // 3))
+save("sea", bed, "64k")

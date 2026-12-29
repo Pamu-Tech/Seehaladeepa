@@ -20,7 +20,7 @@ What stops: the old M2 (database first). The database work is now M4.
 | M0 | Audit, documents, fixed tool versions, setup, reference game | Done, except that the GitHub repository could not be read yet |
 | M1 | Same small scene in Unity and Three.js, measured, one chosen | Done with the Three.js half only. The owner chose Three.js on 28 December 2026 |
 | M2 | Runtime, archive tutorial, Fa-Hien Lena | Built and tested with stand-in models and computer-made draft voices. Speed on real computers and people's reviews are open |
-| M3 | Vijaya, the first king mission, with Kuveni | Playable as a reading mission in `web/`. The 3D plan below waits for the owner's yes |
+| M3 | Vijaya, the first king mission, with Kuveni | Playable in 3D and as a reading mission. Final models, voices and historical review are still to come |
 | Then | One king at a time, in the order below | Not started |
 | M4 to M7 | Database and editors, pilot, release, later seasons | As in `10_ROADMAP_AND_TESTING.md` |
 
@@ -37,10 +37,10 @@ Draft order from the owner. Check it against the sources before building each mi
 
 Set aside, because they are not about one king: Sinhabahu, early settlements, early inscriptions, society and trade, the Chola period, colonial times and modern Sri Lanka. Dambadeniya, Yapahuwa, Kurunegala and Gampola were in the old list too. The owner has not said whether to keep them.
 
-## Vijaya in 3D: proposal, not approved
+## Vijaya in 3D: approved on 29 December 2026, first version built
 **Place:** an invented shore at dusk with a lagoon, a pond and a covered reading place. The real landing place is unknown.
 **Goal:** find out which parts of Vijaya's story each chronicle tells.
-**Main challenge, "One shore, two tellings":** at the reading place the player switches the whole shore between the Mahāvaṃsa and the Dīpavaṃsa. In the first, Kuvaṇṇā sits by the pond. In the second, the pond is empty and the men's hands are copper-coloured. The player finds the differences by walking, then puts each scene under one chronicle, both or neither.
+**Main challenge, "One shore, two tellings":** at the reading place the player switches the whole shore between the Mahāvaṃsa and the Dīpavaṃsa. In the first, Kuvaṇṇā sits by the pond. In the second, the bank is empty and a second harbour post appears. The men's hands are reddened in **both**: the first plan gave this scene to the Dīpavaṃsa alone, but Mahāvaṃsa chapter VII tells it too, so the plan and the library were corrected. The player finds the differences by walking, then puts each scene under one chronicle, both or neither.
 
 1. Briefing on the beach. The first steps teach mouse, walking, running and acting.
 2. Explore the landing. Evidence: the two routes, the landing place and the traditional date.
@@ -49,6 +49,8 @@ Set aside, because they are not about one king: Sinhabahu, early settlements, ea
 5. Switch the telling, find what is missing, and sort the scenes.
 6. The case file on the Chandraketugarh seal: an empty frame, marked as disputed, with the original publications not obtained.
 7. One question with unlimited retries, the debrief, and then "Panduvasudeva, coming soon".
+
+**Voices:** none yet. The Sinhala lines are written as drafts and shown as subtitles.
 
 **Limits:** all statements come from `claims.json`. Kuvaṇṇā is not matched with any modern community. The area is its own download, with a target below 10 MB and at most about 212,000 triangles on Low, as in the cave today.
 

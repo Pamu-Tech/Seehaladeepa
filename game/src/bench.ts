@@ -1,9 +1,9 @@
 import * as THREE from "three";
-import { Forest } from "./forest";
+import { places } from "./places";
 import { Person } from "./player";
 import type { Assets } from "./region";
 import { percentile, summary } from "./stats";
-import type { MissionFile, Quality } from "./types";
+import type { MissionFile, Quality, RegionId } from "./types";
 import { View } from "./view";
 
 export type BenchResult = {
@@ -14,24 +14,37 @@ export type BenchResult = {
 const minFrames = 3;
 
 /** The same flight every time, so that results from different computers and versions can be compared. */
-const path = {
-  warmUpSeconds: 2, seconds: 20, width: 1280, height: 720,
+type Flight = { people: [string, string, number, number][]; path: { eye: [number, number, number]; look: [number, number, number] }[] };
+const size = { warmUpSeconds: 2, seconds: 20, width: 1280, height: 720 };
+const cave: Flight = {
+  people: [["explorer", "walk", 9, 4], ["guide", "talk", 3.2, -4.6]],
   path: [
     { eye: [46, 9, 26], look: [0, 7, 0] }, { eye: [26, 3, 10], look: [-4, 5, 0] }, { eye: [8, 2.2, 3], look: [-8, 3, 1] },
     { eye: [-3, 2, -5], look: [20, 4, 8] }, { eye: [16, 2.4, -14], look: [60, 6, -30] }, { eye: [38, 26, -34], look: [160, -20, 60] },
-  ] as { eye: [number, number, number]; look: [number, number, number] }[],
+  ],
+};
+const flights: Partial<Record<RegionId, Flight>> = {
+  "fa-hien-lena": cave,
+  shore: {
+    people: [["explorer", "walk", 14, 4], ["guide", "talk", 18, 7], ["follower", "talk", 9.5, -13.5], ["follower", "crawl", 5.6, -14.6], ["follower", "crawl", 6.8, -16.4], ["vijaya", "talk", 28, -11], ["kuvanna", "spin", 38.2, -14]],
+    path: [
+      { eye: [9, 3, 26], look: [4, 2, -8] }, { eye: [16, 3, 13], look: [2, 2, -10] }, { eye: [20, 3, -2], look: [28, 2.4, 6] },
+      { eye: [31, 3, -9], look: [44, 1, -15] }, { eye: [50, 4, -8], look: [30, 2, -12] }, { eye: [40, 18, 22], look: [10, 0, -30] },
+    ],
+  },
 };
 
 export async function benchmark(box: HTMLElement, mission: MissionFile, a: Assets, list: Quality[], loadMs: number, signal: AbortSignal, seconds?: number, width?: number): Promise<BenchResult> {
   // The results name the size, so a smaller picture is never mistaken for the usual one.
-  const b = width ? { ...path, width, height: Math.round((width * 9) / 16) } : path;
+  const b = { ...size, ...(width && { width, height: Math.round((width * 9) / 16) }), ...(flights[mission.region] ?? cave) };
   const length = seconds ?? b.seconds;
   const view = new View(box, true);
-  const world = new Forest(view.renderer, a, mission);
-  const people = [a.models.explorer, a.models.guide].map((m) => new Person(m));
-  [[9, 4], [3.2, -4.6]].forEach(([x, z], i) => people[i].body.position.set(x, world.height(x, z), z));
-  people[0].play("walk");
-  people[1].play("talk");
+  const world = new places[mission.region].make(view.renderer, a, mission);
+  const people = b.people.map(([model, clip, x, z]) => {
+    const p = new Person(a.models[model], clip);
+    p.body.position.set(x, world.height(x, z), z);
+    return p;
+  });
   world.scene.add(...people.map((p) => p.body));
   const eye = new THREE.CatmullRomCurve3(b.path.map((p) => new THREE.Vector3(...p.eye)));
   const look = new THREE.CatmullRomCurve3(b.path.map((p) => new THREE.Vector3(...p.look)));

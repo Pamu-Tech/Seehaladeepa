@@ -9,7 +9,10 @@ test("the 3D game opens from the journey page and starts under the site's securi
   const loaded: string[] = [];
   page.on("request", (r) => loaded.push(r.url()));
   await page.goto("en/journey");
-  await expect(page.getByRole("link", { name: /^Play in 3D/ })).toBeVisible();
+  // The first king and the optional cave. Vijaya can be played without the cave.
+  await expect(page.getByRole("link", { name: /^Play in 3D/ })).toHaveCount(2);
+  await expect(page.getByRole("link", { name: /^Play in 3D\s*: Vijaya/ })).toHaveAttribute("href", /play\/index\.html\?mission=vijaya$/);
+  await expect(page.getByText("3D version coming soon")).toHaveCount(0);
   await page.getByRole("link", { name: "Learn the controls in the 3D archive" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "The archive" })).toBeVisible();
   expect(loaded.filter((u) => /\.glb|region|view-/.test(u))).toEqual([]);

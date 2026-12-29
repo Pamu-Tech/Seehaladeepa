@@ -47,4 +47,6 @@ python tools/blender/build_assets.py OUT_DIR
 node game/scripts/pack-assets.mjs OUT_DIR
 ```
 
+Or use the Blender program itself, for single groups: make the textures first with `textures.py`, then run `blender --background --python tools/blender/build_assets.py -- OUT_DIR shore`, and pack with `node game/scripts/pack-assets.mjs OUT_DIR shore`. `OUT_DIR` needs the current `game/public/assets/assets.json`.
+
 Then update the hashes in `assets-source/manifest.json`. A test checks them.

@@ -1,7 +1,41 @@
 # Progress
 
+## 29 December 2026: M3, Vijaya in 3D, first version
+**Branch:** `feature/vijaya-kuveni-3d`, from `feature/king-campaign`. Not pushed yet.
+
+**Completed**
+- The Vijaya mission: 14 steps, about 10 to 15 minutes. It teaches looking, walking, running and acting, and needs no other mission.
+- An invented shore at dusk with a ship, reading place, pond and lagoon. The player changes it between the Mahāvaṃsa and the Dīpavaṃsa, finds the differences, and sorts five scenes under one chronicle, both or neither.
+- 11 pieces of evidence, the disputed seal as an empty frame, one question with unlimited retries, debrief, checkpoints, English and draft Sinhala subtitles, and the reading version.
+- Library correction: the Mahāvaṃsa also tells of the reddened hands. The first plan was wrong about this.
+- The website now offers "Play in 3D" for Vijaya. The speed test measures the chosen outdoor mission.
+
+**Placeholder or missing:** all models, the shared face and the clothes, the sea sound, and recorded voices (none in this mission). Sinhala is an unreviewed draft. No historian has checked the mission. The 10 to 15 minutes are an estimate, because no person has played it yet.
+
+**Checks**
+| Check | Result |
+|---|---|
+| Game: unit tests | 35 of 35 passed |
+| Game: play tests in Chromium, on the final build | 15 of 15 passed, run in groups. One plays Vijaya from start to end by jumping between places |
+| Website: lint, types, build, unit tests | Passed, 61 unit tests |
+| Website: browser tests, no base path | 56 of 56 passed |
+
+**Speed** on the owner's computer, Intel UHD Graphics, Chromium 1280 by 720, 14 seconds each
+| Scene | Quality | Average fps | Slowest 5% over | Most triangles |
+|---|---|---|---|---|
+| Vijaya | Low | 60 | 17.4 ms | 203,000 |
+| Vijaya | Medium | 60 | 17.1 ms | 442,000 |
+| Vijaya | High | 39 | 31.4 ms | 699,000 |
+| Fa-Hien Lena | Low | 60 | 17.2 ms | 212,000 |
+| Fa-Hien Lena | Medium | 52 | 22.7 ms | 490,000 |
+| Fa-Hien Lena | High | 26 | 43.5 ms | 862,000 |
+
+60 is the screen's own limit. The Vijaya area is a 1.7 MB download, of which some files are shared with the cave.
+
+**Not checked:** walking the whole way by hand, Firefox, Safari, the NVIDIA card, and the website under its base path with these changes.
+
 ## 29 December 2026: king by king, and mouse control
-**Branch:** `feature/king-campaign`, started from `feature/sinhala-voice`. Not pushed yet.
+**Branch:** `feature/king-campaign`, started from `feature/sinhala-voice`. Pushed.
 
 **Completed:** the missions page is grouped by kingdom and named after kings. Vijaya is open from the start. Fa-Hien Lena and the archive are optional. The mouse turns the character and the camera, with sensitivity, reset and invert settings on the front page and in the pause menu. The Vijaya mission in 3D is only planned (`docs/PLAN.md`).
 
@@ -16,7 +50,7 @@
 **Not checked:** how the mouse feels to a person, a real mouse in Firefox or Safari, and the website under a base path with these changes. The new Sinhala and Tamil text is an unreviewed draft.
 
 ## 29 December 2026: draft Sinhala voices
-**Branch:** `feature/sinhala-voice`, started from `feature/3d-game`. Not pushed yet.
+**Branch:** `feature/sinhala-voice`, started from `feature/3d-game`. Pushed.
 
 **Completed:** the four talks (10 lines) have computer-made Sinhala speech, made with ElevenLabs. The owner chose the guide's voice from two samples. Captions follow the speech. The files are 386 KB together, and each one is downloaded only when that person speaks. The wordless stand-in is gone. The game says that the voices are computer-made drafts.
 

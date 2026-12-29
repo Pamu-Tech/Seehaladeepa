@@ -1,6 +1,8 @@
 """Builds every model for the game in Blender, the same way each time.
 
 Usage: python build_assets.py OUT_DIR [GROUP ...]   (Python with the `bpy` module, Blender 5.3)
+   or: blender --background --python build_assets.py -- OUT_DIR GROUP ...
+Blender's own Python has no Pillow, so with the second form OUT_DIR/textures must be there already (textures.py makes it).
 Writes GLB for the game, the .blend source and an asset list with triangle counts.
 Units are metres. In Blender: x east, y north, z up.
 """
@@ -14,12 +16,13 @@ import bpy
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-import textures  # noqa: E402
-
-OUT = Path(sys.argv[1]).resolve()
+ARGS = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else sys.argv[1:]
+OUT = Path(ARGS[0]).resolve()
 TEX = OUT / "textures"
 TEX.mkdir(parents=True, exist_ok=True)
-if len(sys.argv) == 2 or not (TEX / "wood_normal.png").exists():
+if len(ARGS) == 1 or not (TEX / "wood_normal.png").exists():
+    import textures
+
     textures.build(TEX)  # slow, so remaking single groups uses the last set
 rng = np.random.default_rng(11)
 
@@ -80,6 +83,14 @@ PALM = material("palm-leaf", rgb=(0.42, 0.29, 0.13), rough=0.7)
 SEA = material("sea", rgb=(0.035, 0.11, 0.13), rough=0.8)
 BRASS = material("brass", rgb=(0.55, 0.36, 0.1), rough=0.35)
 SPINES = [material(f"box-{i}", rgb=c, rough=0.9) for i, c in enumerate([(0.2, 0.05, 0.035), (0.05, 0.12, 0.1), (0.3, 0.22, 0.11), (0.06, 0.075, 0.13)])]
+CLOTH = material("undyed-cloth", rgb=(0.5, 0.43, 0.31), rough=0.95)
+CLOTH_RED = material("red-cloth", rgb=(0.27, 0.07, 0.035), rough=0.95)
+CLOTH_OCHRE = material("ochre-cloth", rgb=(0.36, 0.2, 0.055), rough=0.95)
+RED_EARTH = material("red-earth", rgb=(0.4, 0.095, 0.03), rough=0.95)
+THATCH = material("thatch", rgb=(0.22, 0.15, 0.07), rough=1)
+PALM_GREEN = material("palm-green", rgb=(0.13, 0.19, 0.05), rough=0.75)
+CLAY = material("clay", rgb=(0.3, 0.13, 0.065), rough=0.95)
+FLAX = material("spun-thread", rgb=(0.62, 0.56, 0.44), rough=0.95)
 HAT = material("hat", rgb=(0.3, 0.22, 0.12), rough=0.95)
 
 
@@ -118,8 +129,11 @@ def only(*obs):
     bpy.context.view_layer.objects.active = obs[0]
 
 
-def shade_corners(ob):
-    """Soft contact shadows stored in the corners of the mesh, so they cost no texture."""
+def shade_corners(ob, alone=False):
+    """Soft contact shadows stored in the corners of the mesh, so they cost no texture.
+    alone: leave out everything else that stands on the same spot."""
+    for o in scene.objects if alone else ():
+        o.hide_render = o is not ob
     ob.data.color_attributes.new("Color", "BYTE_COLOR", "CORNER")
     only(ob)
     scene.render.bake.target = "VERTEX_COLORS"
@@ -174,7 +188,7 @@ def shelter():
     return [ob, lod(ob, "shelter_LOD1", 0.25)]
 
 
-def boulder(name, seed, detail=4):
+def boulder(name, seed, detail=4, alone=False):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=detail, radius=1, calc_uvs=True)
     ob = bpy.context.object
     ob.name = name
@@ -191,7 +205,7 @@ def boulder(name, seed, detail=4):
     ob.data.materials.append(ROCK)
     for p in ob.data.polygons:
         p.use_smooth = True
-    shade_corners(ob)
+    shade_corners(ob, alone)
     return ob
 
 
@@ -532,6 +546,8 @@ def garment(name, obs, triangles, bones, puff=0.0):
         a, e = np.array(J[b], float), np.array(J[next(t for n, t, _ in BONES if n == b)], float)
         t = np.clip(((co - a) @ (e - a)) / ((e - a) @ (e - a)), 0, 1)[:, None]
         w.append(1 / (np.linalg.norm(co - (a + t * (e - a)), axis=1) + 0.012) ** 5)
+        if "spine" in bones and b[:4] in ("fore", "hand"):
+            w[-1][np.abs(co[:, 0]) < 0.195] = 0  # a hanging forearm is close to the belly, but must not pull it
     w = np.array(w) / np.sum(w, axis=0)
     w[w < 0.04] = 0
     w /= w.sum(0)
@@ -569,6 +585,11 @@ def person(name, shirt, hat):
     for s in (".L", ".R"):
         x, y, z = J["foot" + s]
         parts.append((garment("shoe", [ball((x, y - 0.075, 0.05), (0.047, 0.13, 0.048), HAT, 14), ball((x, y, 0.075), (0.045, 0.055, 0.065), HAT, 12)], 220, ["foot" + s]), None))
+    return rigged(name, parts)
+
+
+def rigged(name, parts, clips=("idle", "walk", "run", "talk")):
+    """Joins the parts, adds the skeleton and the wanted movements."""
     for ob, bone in parts:
         if bone:
             ob.vertex_groups.new(name=bone).add(range(len(ob.data.vertices)), 1, "REPLACE")
@@ -606,6 +627,8 @@ def person(name, shirt, hat):
         hips.keyframe_insert("location", frame=frame)
 
     def clip(label, frames, make):
+        if label not in clips:
+            return
         rig.animation_data_create()
         act = bpy.data.actions.new(f"{label}")
         rig.animation_data.action = act
@@ -632,8 +655,191 @@ def person(name, shirt, hat):
     clip("walk", 30, stride(27, 48, 22, 3, 0.03))
     clip("run", 21, stride(42, 85, 42, 11, 0.06))
     clip("talk", 90, lambda p: ({"head": (2 * math.sin(2 * p), 6 * math.sin(p)), "arm.R": (-22 - 6 * math.sin(p), 0), "fore.R": (-58 - 14 * math.sin(2 * p), 0), "fore.L": (-14, 0), "chest": (1.5 * math.sin(p), 0)}, 0))
+    seat = {f"{b}.{s}": (a, 0) for s in "LR" for b, a in (("leg", -84), ("shin", 84))}
+    # Seated and spinning: one hand draws the thread up, the other turns the spindle.
+    clip("spin", 90, lambda p: ({**seat, "spine": (5, 0), "head": (13, 0), "arm.R": (-26 - 12 * math.sin(p), 0), "fore.R": (-74 - 14 * math.sin(p), 0), "arm.L": (-14, 0), "fore.L": (-62 + 3 * math.sin(4 * p), 0)}, -0.5))
+    clip("spin-talk", 90, lambda p: ({**seat, "spine": (1, 0), "head": (-3 + 2 * math.sin(2 * p), 6 * math.sin(p)), "arm.R": (-22 - 6 * math.sin(p), 0), "fore.R": (-58 - 14 * math.sin(2 * p), 0), "arm.L": (-12, 0), "fore.L": (-55, 0)}, -0.5))
+    # On hands and knees, as both arms carry some weight.
+    clip("crawl", 90, lambda p: ({"spine": (66, 0), "chest": (1.5 * math.sin(p), 0), "head": (-34 + 4 * math.sin(p), 5 * math.sin(p)), **{f"arm.{s}": (-82, 0) for s in "LR"}, **{f"fore.{s}": (-4, 0) for s in "LR"}, **{f"leg.{s}": (-6, 0) for s in "LR"}, **{f"shin.{s}": (94, 0) for s in "LR"}, **{f"foot.{s}": (35, 0) for s in "LR"}}, -0.46))
     bpy.ops.object.mode_set(mode="OBJECT")
     return [rig, body]
+
+
+def figure(name, cloth, robe=False, sash=None, bun=(0, 0.075, 1.8), red_hands=False, clips=("idle", "talk")):
+    """A figure from the chronicles' story. No portrait or description of clothing exists, so the face is
+    the same plain stand-in for everyone and the clothes are simple wrapped cloth. Not a model of any community."""
+    parts = []
+    torso = [(0, 0, 0.93), (0, 0, 1.02), (0, 0, 1.16), (0, 0, 1.32), (0, 0, 1.44), (0, 0, 1.51)]
+    top = [limb(torso, [0.146, 0.148, 0.138, 0.165, 0.142, 0.066], cloth if robe else SKIN, 18, 0.62)]
+    carried = ["spine", "chest", "neck", "arm.L", "arm.R"]
+    hem = 0.12 if robe else 0.46
+    wrap = [limb([(0, 0, 1.06), (0, 0, 0.94), (0, 0, 0.5), (0, 0, hem)] if robe else [(0, 0, 1.05), (0, 0, 0.94), (0, 0, hem)], [0.158, 0.172, 0.18, 0.19] if robe else [0.158, 0.172, 0.19], cloth, 22, 0.78)]
+    for s in (".L", ".R"):
+        side = np.sign(J["arm" + s][0])
+        elbow = np.array(J["arm" + s]) * 0.45 + np.array(J["fore" + s]) * 0.55
+        top += [ball(np.array(J["arm" + s]) + (-0.02 * side, 0, -0.012), (0.056, 0.052, 0.052), cloth if robe else SKIN, 14)]
+        if robe:
+            top += [limb([J["arm" + s], elbow], [0.056, 0.055], cloth, 14)]
+        arm = limb([J["arm" + s], J["fore" + s], np.array(J["hand" + s]) + (0, 0, -0.012)], [0.05, 0.043, 0.03], SKIN, 12)
+        if robe:
+            parts.append((garment("arm", [arm], 340, ["arm" + s, "fore" + s, "hand" + s]), None))
+        else:
+            top.append(arm)
+            carried += ["fore" + s, "hand" + s]
+        hand, tip = np.array(J["hand" + s]), np.array(J["tip" + s])
+        parts.append((garment("hand", [ball(hand * 0.5 + tip * 0.5, (0.025, 0.041, 0.074), RED_EARTH if red_hands else SKIN, 12), ball(hand, (0.031, 0.033, 0.045), RED_EARTH if red_hands else SKIN, 12), limb([hand + (0, -0.02, -0.01), hand + (-0.012 * side, -0.052, -0.055)], [0.014, 0.01], RED_EARTH if red_hands else SKIN, 8)], 160, ["fore" + s, "hand" + s]), None))
+        x, y, z = J["foot" + s]
+        parts.append((garment("leg", [limb([J["leg" + s], J["shin" + s], (x, y, z)], [0.08, 0.056, 0.038], SKIN, 14, 1.05)], 340, ["leg" + s, "shin" + s, "foot" + s]), None))
+        parts.append((garment("foot", [ball((x, y - 0.075, 0.035), (0.042, 0.115, 0.034), SKIN, 14), ball((x, y, 0.06), (0.038, 0.045, 0.055), SKIN, 12)], 180, ["foot" + s]), None))
+    parts.append((garment("top", top, 1300 if robe else 1900, carried, 0.002 if robe else 0), None))
+    parts.append((garment("wrap", wrap, 1300, ["hips", "leg.L", "leg.R", "shin.L", "shin.R"] if robe else ["hips", "leg.L", "leg.R"], 0.003), None))
+    parts.append((limb([(0, -0.0, 1.05), (0, 0, 1.0)], [0.166, 0.168], sash or cloth, 20, 0.7), "hips"))
+    if sash:  # a cloth over one shoulder
+        front = [(x, -0.112 + 0.02 * x / 0.125, z) for x, z in zip(np.linspace(-0.08, 0.14, 13), np.linspace(1.08, 1.49, 13))]
+        back = [(x, 0.105, z) for x, _, z in front]
+        over = [front[-1], (0.145, -0.07, 1.512), (0.147, 0, 1.527), (0.145, 0.07, 1.512), back[-1]]
+        for line in (front, over, back):
+            strip = [(np.array(q) + (sx * 0.036, 0, sz * 0.012)) for q in line for sx, sz in ((-1, 1), (1, -1))]
+            g = grid_faces(len(line), 2)
+            parts.append((mesh("sash", strip + strip, g + [tuple(k + len(strip) for k in q[::-1]) for q in g], None, [sash]), "chest"))
+    parts.append((limb([(0, 0, 1.44), (0, -0.01, 1.62)], [0.058, 0.053], SKIN), "neck"))
+    head = "head"
+    parts += [(ball((0, -0.012, 1.69), (0.081, 0.098, 0.12), SKIN, 18), head), (ball((0, -0.11, 1.675), (0.013, 0.021, 0.021), SKIN, 8), head)]
+    parts += [(ball((x, -0.096, 1.708), (0.011, 0.008, 0.008), HAIR, 8), head) for x in (-0.034, 0.034)]
+    parts += [(ball((x, -0.005, 1.685), (0.014, 0.022, 0.032), SKIN, 8), head) for x in (-0.082, 0.082)]
+    parts += [(ball((0, 0.02, 1.724), (0.091, 0.104, 0.108), HAIR, 16), head), (ball(bun, (0.05, 0.05, 0.045), HAIR, 12), head)]
+    return rigged(name, parts, clips)
+
+
+# --- The shore ---------------------------------------------------------------------------------
+# The chronicles describe no ship, building or object well enough to copy, so all of these are invented.
+def palm(name, height, seed, fronds, folds, sides, rings):
+    """A plain feather palm without a leaf texture. Not an identified species."""
+    r = np.random.default_rng(seed)
+    v, f, uv, top = trunk(height, 0.17, seed, sides, rings, 0.5)
+    bark = len(f)
+    for i in range(fronds):
+        a = 2.4 * i + r.uniform(-0.2, 0.2)
+        lift, length = r.uniform(-0.15, 1.25), r.uniform(2.5, 3.3)
+        out, side = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0])
+        k = len(v)
+        for q in range(folds + 1):
+            t = q / folds
+            mid = top + out * length * t * (1 - 0.18 * t) + np.array([0, 0, lift * t * 1.7 - 2.6 * t * t])
+            w = 0.4 * math.sin(math.pi * min(1, t * 0.86 + 0.1)) ** 0.7
+            for e, d in ((-1, -0.32), (0, 0), (1, -0.32)):
+                v.append(mid + side * e * w + np.array([0, 0, d * w]))
+                uv.append((e, t))
+        f += [tuple(k + 3 * q + c for c in (e, e + 1, e + 4, e + 3)) for q in range(folds) for e in (0, 1)]
+        # The other face, with corners of its own, because plain materials are drawn from one side only.
+        b = len(v)
+        v += v[k:b]
+        uv += uv[k:b]
+        f += [tuple(b + 3 * q + c for c in (e + 3, e + 4, e + 1, e)) for q in range(folds) for e in (0, 1)]
+    ob = mesh(name, v, f, uv, [BARK, PALM_GREEN], slots=[0] * bark + [1] * (len(f) - bark))
+    return ob
+
+
+def shore():
+    # The ship: a plain open hull, bow towards +x, resting on its keel.
+    n, m = 26, 9
+    v, uv = [], []
+    for skin in (0, 0.09):  # outside, then inside
+        for i in range(n):
+            t = i / (n - 1) * 2 - 1
+            full = max(0.02, (1 - abs(t) ** 2.6)) ** 0.75
+            beam, keel = 1.35 * full, 0.10 + 1.05 * abs(t) ** 4
+            rail = 1.45 + 0.75 * abs(t) ** 2.4
+            for j in range(m * 2 - 1):
+                s = (j - (m - 1)) / (m - 1)
+                y = math.copysign(abs(s) ** 0.72, s) * max(0.03, beam - skin)
+                z = keel + skin * 1.2 + (rail - keel - skin * 1.2 * (1 - abs(s))) * abs(s) ** 2.1
+                v.append((t * (4.6 - skin), y, z))
+                uv.append((s * 0.9, t * 2.2))
+    w = m * 2 - 1
+    outer = grid_faces(n, w, True)
+    inner = [tuple(q + n * w for q in g[::-1]) for g in outer]
+    edge = []
+    for i in range(n - 1):
+        for j in (0, w - 1):
+            a, b = i * w + j, (i + 1) * w + j
+            g = (a, b, b + n * w, a + n * w)
+            edge.append(g if j else g[::-1])
+    hull = mesh("hull", v, outer + inner + edge, uv, [WOOD])
+    only(hull)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.normals_make_consistent(inside=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    parts = [hull] + [box("bench", (0.28, 2.2, 0.06), (x, 0, 1.12), DARK, 0.01) for x in (-2.2, -0.9, 1.6)]
+    parts += [rod("mast", (0.4, 0, 0.3), (0.4, 0, 5.6), 0.075, DARK, 10), rod("yard", (0.4, -2.3, 4.7), (0.4, 2.3, 4.7), 0.045, DARK, 8)]
+    sail = limb([(x, 0, 4.52 - 0.10 * math.cos(x * 3)) for x in np.linspace(-2.1, 2.1, 9)], [0.05, 0.13, 0.17, 0.14, 0.18, 0.14, 0.17, 0.13, 0.05], CANVAS, 10)
+    sail.rotation_euler = (0, 0, math.pi / 2)
+    sail.location = (0.4, 0, 0)
+    only(sail)
+    bpy.ops.object.transform_apply(location=True, rotation=True)
+    parts.append(sail)
+    parts += [rod("stay", (0.4, 0, 5.5), (x, 0, 2.1), 0.012, PALM, 5) for x in (-4.4, 4.4)]
+    parts += [rod("oar", (-2.6, y, 1.35), (2.0, y * 0.8, 1.5), 0.03, DARK, 6) for y in (-0.8, 0.75)]
+    ship = join("shore_ship", parts)
+    shade_corners(ship, True)
+
+    # The reading place: four posts, a thatched roof, a low table with two bundles of blank leaves.
+    parts = [box("floor", (5.6, 4.6, 0.16), (0, 0, 0.08), CLAY, 0.05)]
+    parts += [rod("post", (x, y, 0.1), (x, y, 2.6), 0.085, DARK, 10) for x in (-2.3, 2.3) for y in (-1.8, 1.8)]
+    parts += [rod("beam", (-2.7, y, 2.58), (2.7, y, 2.58), 0.07, DARK, 8) for y in (-1.8, 1.8)] + [rod("beam", (x, -2.1, 2.5), (x, 2.1, 2.5), 0.06, DARK, 8) for x in (-2.3, 2.3)]
+    roof, faces = [], []
+    r = np.random.default_rng(5)
+    for thick in (0, 0.2):
+        for (x, y, z) in ((-3.3, -2.7, 2.25), (3.3, -2.7, 2.25), (3.3, 2.7, 2.25), (-3.3, 2.7, 2.25), (-1.7, 0, 4.0), (1.7, 0, 4.0)):
+            roof.append((x, y, z + thick))
+    faces = [(6, 7, 11, 10), (7, 8, 11), (8, 9, 10, 11), (9, 6, 10), (0, 4, 5, 1), (1, 5, 2), (2, 5, 4, 3), (3, 4, 0), (0, 1, 7, 6), (1, 2, 8, 7), (2, 3, 9, 8), (3, 0, 6, 9)]
+    parts.append(mesh("roof", roof, faces, None, [THATCH], smooth=False))
+    for k in range(5):  # courses of thatch
+        t = k / 5
+        a, b, z = 3.36 - 1.6 * t, 2.76 - 2.7 * t, 2.47 + 1.75 * t
+        for x0, y0, x1, y1 in ((-a, -b, a, -b), (a, -b, a, b), (a, b, -a, b), (-a, b, -a, -b)):
+            parts.append(rod("course", (x0, y0, z), (x1, y1, z), 0.055, THATCH, 6))
+    parts += [box("table", (1.5, 0.75, 0.07), (0, 0, 0.8), DARK, 0.015)] + [box("leg", (0.08, 0.6, 0.62), (x, 0, 0.46), DARK, 0.01) for x in (-0.6, 0.6)]
+    for x, m_ in ((-0.38, SPINES[0]), (0.38, SPINES[3])):
+        parts += [box("leaf", (0.56, 0.075, 0.005), (x + r.uniform(-0.01, 0.01), r.uniform(-0.006, 0.006), 0.86 + i * 0.0065), PALM) for i in range(9)]
+        parts += [box("cover", (0.6, 0.085, 0.014), (x, 0, z), DARK, 0.004) for z in (0.847, 0.93)] + [box("cord", (0.03, 0.092, 0.1), (x, 0, 0.89), m_)]
+    hall = join("shore_hall", parts)
+    shade_corners(hall, True)
+
+    def post(name, cloth):
+        p = [rod("post", (0, 0, -0.3), (0, 0, 2.3), 0.055, DARK, 8), rod("arm", (0, 0, 2.15), (0.75, 0, 2.15), 0.025, DARK, 6)]
+        k = 7
+        sv = [(0.08 + 0.62 * i / (k - 1), 0.035 * math.sin(i * 1.7 + z * 4) * (2.13 - z), z) for z in (2.13, 1.8, 1.45) for i in range(k)]
+        g = grid_faces(3, k)
+        return join(name, p + [mesh("cloth", sv + sv, g + [tuple(q + 3 * k for q in c[::-1]) for c in g], None, [cloth])])
+
+    posts = [post("shore_post", CLOTH), post("shore_post_2", CLOTH_OCHRE)]
+    sign = join("shore_sign", [rod("post", (0, 0, -0.3), (0, 0, 1.25), 0.05, DARK, 8), box("board", (0.05, 0.85, 0.42), (0.06, 0, 1.25), WOOD, 0.012)])
+    lamp = join("shore_lamp", [limb([(0, 0, -0.1), (0, 0, 0.1), (0, 0, 0.62), (0, 0, 0.7)], [0.24, 0.2, 0.13, 0.2], CLAY, 14), limb([(0, 0, 0.7), (0, 0, 0.74)], [0.2, 0.22], CLAY, 14), limb([(0, 0, 0.735), (0, 0, 0.745)], [0.19, 0.19], BURNT, 14)])
+    seat = boulder("seat_stone", 21, 3, True)
+    seat.scale = (0.5, 0.52, 0.36)
+    seat.location = (0, 0, 0.16)
+    only(seat)
+    bpy.ops.object.transform_apply(location=True, scale=True)
+    seat.name = "shore_seat"
+    basket = [limb([(0, 0, 0), (0, 0, 0.14), (0, 0, 0.27)], [0.15, 0.2, 0.19], PALM, 14), ball((0, 0, 0.27), (0.17, 0.17, 0.09), FLAX, 12)]
+    basket += [rod("spindle", (0.03, -0.05, 0.28), (0.12, -0.12, 0.56), 0.008, DARK, 6), ball((0.09, -0.095, 0.46), (0.03, 0.03, 0.05), FLAX, 8), ball((0.045, -0.06, 0.33), (0.035, 0.035, 0.012), CLAY, 10)]
+    spindle = join("shore_spindle", basket)
+    drum = join("shore_drum", [limb([(-0.42, 0, 0.29), (0, 0, 0.29), (0.42, 0, 0.29)], [0.2, 0.27, 0.2], CLAY, 18)] + [rod("skin", (x, 0, 0.29), (x + 0.015 * s, 0, 0.29), 0.205, FLAX, 18) for x, s in ((-0.42, -1), (0.42, 1))] + [rod("cord", (-0.42, 0.2 * math.cos(a), 0.29 + 0.2 * math.sin(a)), (0, 0.275 * math.cos(a), 0.29 + 0.275 * math.sin(a)), 0.007, FLAX, 4) for a in np.linspace(0, 2 * math.pi, 10, endpoint=False)])
+    stone = boulder("way_stone", 33, 3, True)
+    stone.scale = (0.3, 0.42, 1.05)
+    stone.location = (0, 0, 0.55)
+    only(stone)
+    bpy.ops.object.transform_apply(location=True, scale=True)
+    stone.name = "shore_stone"
+    frame = [rod("leg", (x, y, 0), (0, 0.0, 1.75), 0.022, DARK, 6) for x, y in ((-0.05, -0.5), (-0.05, 0.5), (0.6, 0))]
+    frame += [box("back", (0.02, 0.86, 0.62), (-0.1, 0, 1.25), PAPER)]
+    frame += [box("edge", s, a, DARK, 0.008) for s, a in (((0.05, 0.98, 0.06), (-0.11, 0, 1.59)), ((0.05, 0.98, 0.06), (-0.11, 0, 0.91)), ((0.05, 0.06, 0.74), (-0.11, -0.46, 1.25)), ((0.05, 0.06, 0.74), (-0.11, 0.46, 1.25)))]
+    frame = join("shore_frame", frame)
+    for ob in (sign, lamp, spindle, drum, frame):
+        shade_corners(ob, True)
+    return [ship, hall, *posts, sign, lamp, seat, spindle, drum, stone, frame, palm("shore_palm_LOD0", 6.4, 4, 22, 7, 8, 9), palm("shore_palm_LOD1", 6.4, 4, 15, 4, 5, 4)]
 
 
 # Name some groups after OUT_DIR to remake only those. The rest of the list is kept.
@@ -644,9 +850,13 @@ groups = {
     "explorer": lambda: person("explorer", SHIRT, True),
     "guide": lambda: person("guide", SHIRT2, False),
     "archive": lambda: archive(),
+    "shore": lambda: shore(),
+    "follower": lambda: figure("follower", CLOTH, red_hands=True, clips=("idle", "talk", "crawl")),
+    "vijaya": lambda: figure("vijaya", CLOTH, sash=CLOTH_RED, bun=(0, 0.01, 1.845), red_hands=True),
+    "kuvanna": lambda: figure("kuvanna", CLOTH_OCHRE, robe=True, bun=(0, 0.115, 1.7), clips=("spin", "spin-talk")),
 }
-wanted = sys.argv[2:] or list(groups)
-old = json.loads((OUT / "assets.json").read_text()) if len(sys.argv) > 2 else {"assets": []}
+wanted = ARGS[1:] or list(groups)
+old = json.loads((OUT / "assets.json").read_text()) if len(ARGS) > 1 and (OUT / "assets.json").exists() else {"assets": [], "files": {}}
 
 listing = []
 for name in wanted:
@@ -663,6 +873,6 @@ for name in wanted:
         listing.append({"id": ob.name, "file": f"{name}.glb", "triangles": len(ob.data.loop_triangles), "sizeMetres": [round(float(s), 2) for s in np.ptp(co, axis=0)], "status": "placeholder", "rights": "Original work, made by script for this project", "reviewer": None})
 listing = [a for a in old["assets"] if a["file"][:-4] not in wanted] + listing
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT / "assets.blend"), compress=True)
-(OUT / "assets.json").write_text(json.dumps({"blender": bpy.app.version_string, "files": {f"{n}.glb": hashlib.sha256((OUT / f"{n}.glb").read_bytes()).hexdigest() for n in groups if (OUT / f"{n}.glb").exists()}, "assets": listing}, indent=2) + "\n")
+(OUT / "assets.json").write_text(json.dumps({"blender": bpy.app.version_string, "files": {**old["files"], **{f"{n}.glb": hashlib.sha256((OUT / f"{n}.glb").read_bytes()).hexdigest() for n in groups if (OUT / f"{n}.glb").exists()}}, "assets": listing}, indent=2) + "\n")
 for a in listing:
     print(a["id"], a["triangles"], a["sizeMetres"])
