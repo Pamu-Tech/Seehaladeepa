@@ -1,7 +1,9 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { answer, cueAt, cuesOf, current, END, finish, nextCue, restore, see, sort, start, type State } from "../src/mission";
+import { cleanSensitivity, isCaptureJump, Look, sensitivityRange, tilt } from "../src/look";
+import { loadSettings, saveSettings } from "../src/save";
 import { percentile, summary } from "../src/stats";
 import { makeHeight } from "../src/terrain";
 import type { MissionFile, TerrainFile } from "../src/types";
@@ -121,6 +123,54 @@ describe("speed numbers", () => {
     expect(percentile([5], 0.5)).toBe(5);
     expect(percentile([], 0.5)).toBeNaN();
     expect(summary([10, 10, 20])).toMatchObject({ frames: 3, averageFps: 75, medianMs: 10, worstMs: 20 });
+  });
+});
+
+describe("mouse", () => {
+  const after = (frames: number, sensitivity = 1, dx = 300, dy = 0, invert = false) => {
+    const v = new Look();
+    for (let i = 0; i < frames; i++) { v.mouse(dx / frames, dy / frames, sensitivity, invert); v.update(1 / frames); }
+    v.update(1);
+    return v;
+  };
+  it("turns by distance, the same on slow and fast computers", () => {
+    expect(after(10).yaw).toBeCloseTo(after(240).yaw, 6);
+    expect(after(30).yaw).toBeCloseTo(-0.66, 6);
+    expect(after(30, 2).yaw).toBeCloseTo(2 * after(30, 1).yaw, 6);
+  });
+  it("reaches nearly all of a turn within a twentieth of a second", () => {
+    const v = new Look();
+    v.mouse(300, 0, 1, false);
+    v.update(0.05);
+    expect(v.yaw / -0.66).toBeGreaterThan(0.9);
+  });
+  it("cannot tilt over, and can be inverted", () => {
+    expect(after(10, 3, 0, 1e6).pitch).toBeCloseTo(tilt.max);
+    expect(after(10, 3, 0, -1e6).pitch).toBeCloseTo(tilt.min);
+    expect(after(10, 3, 0, 1e6, true).pitch).toBeCloseTo(tilt.min);
+    expect(tilt.max).toBeLessThan(Math.PI / 2);
+    expect(tilt.min).toBeGreaterThan(-Math.PI / 2);
+  });
+  it("drops movement that is still on its way when something opens", () => {
+    const v = new Look();
+    v.mouse(300, 100, 1, false);
+    v.stop();
+    v.update(1);
+    expect([v.yaw, v.pitch]).toEqual([0, 0.12]);
+  });
+  it("ignores a jump only just after the mouse is captured", () => {
+    expect(isCaptureJump(800, 0, 20)).toBe(true);
+    expect(isCaptureJump(20, 5, 20)).toBe(false);
+    expect(isCaptureJump(800, 0, 1000)).toBe(false);
+  });
+  it("keeps the setting on this device, within its limits", () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal("localStorage", { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v) });
+    expect(loadSettings()).toMatchObject({ sensitivity: 1, invert: false });
+    saveSettings({ ...loadSettings(), sensitivity: 1.7, invert: true });
+    expect(loadSettings()).toMatchObject({ sensitivity: 1.7, invert: true });
+    for (const [bad, good] of [[99, sensitivityRange.max], [-1, sensitivityRange.min], ["2", 1], [null, 1], [NaN, 1]]) expect(cleanSensitivity(bad)).toBe(good);
+    vi.unstubAllGlobals();
   });
 });
 

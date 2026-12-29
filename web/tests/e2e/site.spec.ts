@@ -2,12 +2,16 @@ import { readFile } from "node:fs/promises";
 import AxeBuilder from "@axe-core/playwright";
 import { button, expect, test, toKuveni } from "./helpers";
 
-test("the second mission unlocks in order, and free explore opens it at once", async ({ page }) => {
+test("a new player can start with Vijaya, and the intro is optional", async ({ page }) => {
+  await page.goto("en");
+  await page.getByRole("link", { name: "Start the journey" }).click();
+  await expect(page).toHaveURL(/\/en\/journey\/vijaya-kuveni$/);
   await page.goto("en/journey");
-  const mission = page.getByRole("link", { name: /Vijaya, Kuveni/ });
-  const before = await mission.count();
-  await page.getByRole("checkbox", { name: /Free explore/ }).check();
-  await expect.poll(() => mission.count()).toBeGreaterThan(before);
+  await expect(page.locator('[data-state="locked"]')).toHaveCount(0);
+  await expect(page.locator("#first-kings").getByRole("link", { name: /^Open the mission\s*: Vijaya$/ })).toBeVisible();
+  await expect(page.locator("#before-the-kings")).toContainText("Optional");
+  await expect(page.locator("#anuradhapura [data-state=soon]")).toHaveCount(8);
+  await expect(page.locator("#later-kingdoms")).toContainText("side by side");
 });
 
 test("a wrong address is a real 404 with a way home", async ({ page }) => {

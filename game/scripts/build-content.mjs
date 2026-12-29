@@ -55,6 +55,7 @@ export function join(source, lib = library) {
   }
   for (const e of m.evidence) check(e.claimIds.length, `evidence ${e.id} has no claim`);
   m.chapter = m.chapterId ? { id: chapter.id, version: chapter.version, entry: chapter.entry } : null;
+  m.optional = m.optional === true;
   if (errors.length) throw new Error(`${m.id}:\n- ${errors.join("\n- ")}`);
   return m;
 }
@@ -77,6 +78,6 @@ if (process.argv[1]?.endsWith("build-content.mjs")) {
   const out = new URL("../public/data/", import.meta.url);
   mkdirSync(out, { recursive: true });
   for (const m of missions) writeFileSync(new URL(`${m.id}.json`, out), JSON.stringify(m));
-  writeFileSync(new URL("missions.json", out), JSON.stringify(missions.map(({ id, title, synopsis, place, minutes, region, next }) => ({ id, title, synopsis, place, minutes, region, next }))));
+  writeFileSync(new URL("missions.json", out), JSON.stringify(missions.map(({ id, title, synopsis, place, minutes, region, next, optional }) => ({ id, title, synopsis, place, minutes, region, next, optional }))));
   console.log(`${missions.length} missions checked`);
 }

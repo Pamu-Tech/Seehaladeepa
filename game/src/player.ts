@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
+import { Look } from "./look";
 import type { Region } from "./region";
 
 export class Person {
@@ -17,11 +18,13 @@ export class Person {
     for (const c of gltf.animations) this.clips.set(c.name, this.mixer.clipAction(c));
     this.play("idle");
   }
-  play(name: string) {
+  /** Speed 1 is normal, and -1 plays the steps backwards. */
+  play(name: string, speed = 1) {
+    this.clips.get(name)?.setEffectiveTimeScale(speed);
     if (name === this.now) return;
     const next = this.clips.get(name);
     if (!next) throw new Error(`No animation "${name}"`);
-    next.reset().play();
+    next.reset().setEffectiveTimeScale(speed).play();
     const before = this.clips.get(this.now);
     if (before) next.crossFadeFrom(before, 0.22, false);
     this.now = name;
@@ -37,8 +40,8 @@ export class Person {
 const RADIUS = 0.38;
 
 export class Player extends Person {
-  yaw = 0;
-  pitch = 0.12;
+  /** The character always faces where the player looks. */
+  readonly view = new Look();
   readonly keys = new Set<string>();
   private readonly ray = new THREE.Raycaster();
   private readonly eye = new THREE.Vector3();
@@ -51,9 +54,11 @@ export class Player extends Person {
     super(gltf);
     this.distance = world.cameraDistance;
     this.place(spawn.x, spawn.z);
-    this.body.rotation.y = this.yaw = THREE.MathUtils.degToRad(spawn.heading);
+    this.face(THREE.MathUtils.degToRad(spawn.heading));
   }
   get at() { return this.body.position; }
+  get yaw() { return this.view.yaw; }
+  face(yaw: number) { this.view.face(yaw); this.body.rotation.y = yaw; }
   place(x: number, z: number) { this.at.set(x, this.world.height(x, z), z); }
 
   private hits(from: THREE.Vector3, dir: THREE.Vector3, far: number) {
@@ -65,8 +70,10 @@ export class Player extends Person {
   move(dt: number, frozen: boolean) {
     const k = (...c: string[]) => (c.some((x) => this.keys.has(x)) ? 1 : 0);
     const turn = frozen ? 0 : (k("KeyQ") - k("KeyR")) * 1.8 * dt; // Looking around without a mouse
-    this.yaw += turn;
+    this.view.turn(turn);
     this.turned += Math.abs(turn);
+    this.view.update(dt);
+    this.body.rotation.y = this.yaw;
     const right = k("KeyD", "ArrowRight") - k("KeyA", "ArrowLeft");
     const ahead = k("KeyW", "ArrowUp") - k("KeyS", "ArrowDown");
     const moving = right !== 0 || ahead !== 0;
@@ -74,7 +81,7 @@ export class Player extends Person {
       this.play("idle");
       return this.update(dt);
     }
-    const run = k("ShiftLeft", "ShiftRight") > 0;
+    const run = ahead > 0 && k("ShiftLeft", "ShiftRight") > 0;
     const heading = Math.atan2(-right, ahead) + this.yaw;
     const dir = new THREE.Vector3(Math.sin(heading), 0, Math.cos(heading));
     // Models face +z in the engine, and yaw 0 looks along +z.
@@ -84,8 +91,7 @@ export class Player extends Person {
       left -= d;
       this.stepOnce(dir, d);
     }
-    this.turn(heading, 9 * dt);
-    this.play(run ? "run" : "walk");
+    this.play(run ? "run" : "walk", ahead < 0 ? -1 : 1);
     this.update(dt);
   }
 
@@ -120,16 +126,13 @@ export class Player extends Person {
     this.place(x, z);
   }
 
-  look(dx: number, dy: number) {
-    this.yaw -= dx * 0.0032;
-    this.turned += Math.abs(dx * 0.0032);
-    this.pitch = THREE.MathUtils.clamp(this.pitch + dy * 0.0026, -0.35, 0.95);
-  }
+  look(dx: number, dy: number, sensitivity: number, invert: boolean) { this.turned += this.view.mouse(dx, dy, sensitivity, invert); }
 
   /** The camera sits behind the shoulder and comes closer when rock or ground is in the way. */
   camera(camera: THREE.PerspectiveCamera, dt: number, still: boolean) {
     const head = new THREE.Vector3(this.at.x, this.at.y + 1.55, this.at.z);
-    const back = new THREE.Vector3(-Math.sin(this.yaw) * Math.cos(this.pitch), Math.sin(this.pitch), -Math.cos(this.yaw) * Math.cos(this.pitch));
+    const { yaw, pitch } = this.view;
+    const back = new THREE.Vector3(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
     const free = this.hits(head, back, this.world.cameraDistance + 0.4);
     const want = free === null ? this.world.cameraDistance : Math.max(0.7, free - 0.35);
     this.distance = want < this.distance || still ? want : Math.min(want, this.distance + dt * 3);

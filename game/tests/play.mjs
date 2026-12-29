@@ -45,6 +45,8 @@ const go = (p, x, z, d) => p.evaluate((a) => window.__go(...a), [x, z, d]);
 const act = (p, text) => p.getByRole("button", { name: `Press E to ${text}` }).click();
 const button = (p, name) => p.getByRole("button", { name, exact: true }).click();
 const saved = (p, id) => p.evaluate((k) => JSON.parse(localStorage.getItem(`seehaladeepa:3d:${k}`)), id);
+/** Waits for drawn frames, not for time, because a slow computer may draw only one in a second. */
+const frames = (p, n = 20) => p.evaluate((left) => new Promise((done) => { const next = () => (left-- ? requestAnimationFrame(next) : done()); next(); }), n);
 /** Lets the person finish, line by line, with the keyboard. */
 const listen = async (p, after) => {
   for (let i = 0; i < 6 && (await p.locator("#game").getAttribute("data-step")) !== after; i++) { await p.locator("canvas").press("e"); await p.waitForTimeout(700); }
@@ -219,6 +221,91 @@ const tests = {
     });
     await p.getByRole("heading", { name: "Notebook" }).waitFor({ timeout: 10_000 });
     assert.equal(await p.locator("dialog").count(), 1);
+    await p.end();
+  },
+  async "heavy: the mouse turns the character, and is let go when something opens"() {
+    const p = await page();
+    await enter(p, "archive-tutorial");
+    const view = () => p.evaluate(() => window.__view());
+    const held = (on) => p.waitForFunction((x) => (document.pointerLockElement === document.querySelector("canvas")) === x, on);
+    const near = (a, b) => assert.ok(Math.abs(a - b) < 0.02, `${a} is not ${b}`);
+    // The same event a real mouse gives, with an exact distance.
+    const mouse = async (dx, dy) => { await p.evaluate(([x, y]) => document.querySelector("canvas").dispatchEvent(new PointerEvent("pointermove", { movementX: x, movementY: y, bubbles: true })), [dx, dy]); await frames(p); };
+    await p.getByText("Click the scene to look").waitFor();
+    await p.mouse.click(400, 250);
+    await held(true);
+    await p.getByText("Click the scene to look").waitFor({ state: "hidden" });
+    await p.waitForTimeout(400);
+    const a = await view();
+    await mouse(200, 0);
+    const b = await view();
+    near(b.yaw - a.yaw, -0.44);
+    near(b.body, b.yaw);
+    near(b.pitch, a.pitch);
+    await mouse(0, 5000);
+    near((await view()).pitch, 0.95);
+    near((await view()).yaw, b.yaw);
+    // A step sideways keeps the character facing the same way.
+    const [x, z] = await p.evaluate(() => window.__at());
+    await p.keyboard.down("d");
+    await p.waitForFunction(([x, z]) => Math.hypot(window.__at()[0] - x, window.__at()[1] - z) > 0.4, [x, z]);
+    await p.keyboard.up("d");
+    near((await view()).body, b.yaw);
+    const [x2, z2] = await p.evaluate(() => window.__at());
+    const moved = [x2 - x, z2 - z];
+    near((moved[0] * Math.sin(b.yaw) + moved[1] * Math.cos(b.yaw)) / Math.hypot(...moved), 0);
+    // An open notebook frees the mouse and holds the view.
+    await p.keyboard.press("n");
+    await p.getByRole("heading", { name: "Notebook" }).waitFor();
+    await held(false);
+    const c = await view();
+    await mouse(300, -300);
+    assert.deepEqual(await view(), c);
+    await button(p, "Close");
+    await held(true);
+    // Losing the mouse, as Escape does, opens the pause menu with the settings.
+    await p.evaluate(() => document.exitPointerLock());
+    await p.getByRole("heading", { name: "Paused" }).waitFor();
+    await p.locator("dialog").getByLabel("Mouse sensitivity", { exact: true }).fill("2");
+    await p.locator("dialog output").getByText("2.0").waitFor();
+    await p.locator("dialog").getByLabel("Invert up/down").check();
+    await button(p, "Continue");
+    await p.mouse.click(400, 250);
+    await held(true);
+    await p.getByText("Click the scene to look").waitFor({ state: "hidden" });
+    await p.waitForTimeout(400);
+    const d = await view();
+    await mouse(100, 100);
+    const e = await view();
+    near(e.yaw - d.yaw, -0.44);
+    near(e.pitch - d.pitch, -0.44);
+    await p.keyboard.down("q");
+    await p.waitForFunction((yaw) => window.__view().yaw > yaw + 0.2, e.yaw);
+    await p.keyboard.up("q");
+    await p.reload();
+    await p.getByText("Mouse settings").click();
+    assert.equal(await p.locator("#mouse").getByLabel("Mouse sensitivity", { exact: true }).inputValue(), "2");
+    assert.ok(await p.getByLabel("Invert up/down").isChecked());
+    await button(p, "Reset mouse sensitivity");
+    assert.deepEqual(await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("seehaladeepa:3d:settings")); return [s.sensitivity, s.invert]; }), [1, true]);
+    await p.end();
+  },
+  async "heavy: where the mouse cannot be captured, dragging turns"() {
+    const p = await page();
+    await p.addInitScript(() => { Element.prototype.requestPointerLock = () => Promise.reject(new Error("refused")); });
+    await enter(p, "archive-tutorial");
+    const yaw = () => p.evaluate(() => window.__view().yaw);
+    await frames(p);
+    const a = await yaw();
+    await p.mouse.move(300, 250);
+    await p.mouse.move(500, 250, { steps: 5 });
+    await frames(p);
+    assert.equal(await yaw(), a);
+    await p.mouse.down();
+    await p.mouse.move(300, 250, { steps: 5 });
+    await p.mouse.up();
+    await frames(p);
+    assert.ok(Math.abs(await yaw() - a - 0.44) < 0.03, `turned ${await yaw() - a}`);
     await p.end();
   },
   async "heavy: a lost graphics card returns to the front page with progress saved"() {

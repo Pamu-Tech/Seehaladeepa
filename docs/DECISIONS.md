@@ -40,3 +40,21 @@ Accepted. It is a modern, fictional room for learning the controls. The leaf bun
 
 ## G8. The website and the game are separate builds that share progress
 Accepted. The game is copied into the website at `/play/`. Website pages only link to it, so reading never loads 3D. Only `/play/` may run the WebAssembly model unpacker. Finishing a mission marks its chapter as done on the website, which opens the next one.
+
+## G9. The campaign goes king by king
+Accepted by the owner, 29 December 2026. **It replaces the season and mission order in `docs/02` and `docs/10`**, which stay unchanged as the original pack.
+
+- Each main mission is about one king, or closely linked rulers, and has the king's name. Missions are grouped by kingdom.
+- The first main mission is Vijaya, with Kuveni. It never waits for another mission, and it will teach the controls itself.
+- Fa-Hien Lena ("Before the kings") and the 3D archive are optional. They open nothing and block nothing.
+- Main missions open in order. Unbuilt missions say "Coming soon" and never block the way.
+- Kingdoms that overlapped are shown side by side, not as one line of kings.
+- Every king mission has its own place, goal and main challenge. The order is briefing, exploring, meeting people, the king's key event or problem, comparing evidence, debrief, next king. One quiz with new names is not enough.
+- Choices never change history. Portraits, clothing, dialogue and buildings are labelled as reconstructions.
+
+The order is a draft from the owner. It has **not** been checked against the sources yet. That happens before each mission is built. No dates are shown for unbuilt missions. The list is in `web/content/fixtures/campaign.json`.
+
+## G10. The mouse turns the character
+Accepted by the owner, 29 December 2026. The character and the camera turn together. W and S walk forwards and back, and A and D step sideways. A click captures the mouse, and Escape lets go and opens the pause menu. Where the browser refuses, holding a button and dragging turns. Q and R turn without a mouse.
+
+One pixel is 0.126 degrees at sensitivity 1.0. The range is 0.2 to 3.0. The turn depends on distance, not on time, and 18 ms of smoothing hides coarse steps. In the first 0.2 seconds after capture, movements over 60 pixels are ignored. The code is in `game/src/look.ts` and `game/src/mouse.ts`, so every mission uses it. There are no sideways walking animations yet, so the feet slide in a sidestep.

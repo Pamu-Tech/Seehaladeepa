@@ -10,7 +10,7 @@ test("the 3D game opens from the journey page and starts under the site's securi
   page.on("request", (r) => loaded.push(r.url()));
   await page.goto("en/journey");
   await expect(page.getByRole("link", { name: /^Play in 3D/ })).toBeVisible();
-  await page.getByRole("link", { name: "Start in the 3D archive" }).click();
+  await page.getByRole("link", { name: "Learn the controls in the 3D archive" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "The archive" })).toBeVisible();
   expect(loaded.filter((u) => /\.glb|region|view-/.test(u))).toEqual([]);
   await page.getByText("Picture quality and speed test").click();
@@ -30,6 +30,6 @@ test("a mission finished in 3D counts on the website", async ({ page }) => {
   // The game's own tests check that it writes exactly this.
   await page.evaluate((c) => localStorage.setItem("seehaladeepa:progress", JSON.stringify({ [c.id]: { chapterId: c.id, version: c.version, current: c.entry, visited: [c.entry], openedPassages: [], solved: [], attempts: {}, remembered: {}, earned: ["critical-reader"], completed: true } })), chapter);
   await page.goto("en/journey");
-  await expect(page.locator('[data-state="done"]').getByRole("heading", { name: "The forgotten island" })).toBeVisible();
+  await expect(page.locator('[data-state="done"]').getByRole("heading", { name: "Fa-Hien Lena" })).toBeVisible();
   await expect(page.locator('[data-state="ready"]')).toHaveCount(1);
 });

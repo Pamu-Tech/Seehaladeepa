@@ -27,7 +27,7 @@
     "evidenceHeading": "Three things in the file",
     "evidenceIntro": "Each one answers a different question. None of them answers all of them.",
     "seasonsHeading": "The whole journey",
-    "seasonsIntro": "Two missions are ready to try. The rest are plans. Each one will be researched and checked before it opens, so titles and order may change."
+    "seasonsIntro": "Each main mission is about one king, or closely linked rulers. Vijaya is ready to try. The rest are plans in a draft order. Each one will be researched and checked before it opens, so names and order may change."
   },
   "section": {
     "today": "Today",
@@ -60,8 +60,11 @@
     "open": "Open the mission",
     "textVersion": "Read it as plain text",
     "play3d": "Play in 3D",
-    "playArchive": "Start in the 3D archive",
+    "playArchive": "Learn the controls in the 3D archive",
     "playNote": "Needs a computer with a keyboard. Nothing in 3D loads until you enter.",
+    "play3dSoon": "3D version coming soon",
+    "optional": "Optional",
+    "overlap": "These kingdoms existed side by side for part of their history, so they are not a single line of kings. Dates will be added with their sources.",
     "scenes": "{n} scenes",
     "objectives": "What you will do",
     "place": "Place",

@@ -3,6 +3,7 @@
  "id": "fa-hien-lena",
  "revision": 1,
  "status": "draft",
+ "optional": true,
  "region": "fa-hien-lena",
  "next": null,
  "chapterId": "forgotten-island",

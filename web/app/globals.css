@@ -342,6 +342,13 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--brass); }
 .campaign h2 { margin-bottom: var(--s1); }
 .missions > li[data-state="soon"] { display: flex; flex-wrap: wrap; gap: 0 var(--s4); align-items: baseline; padding: 6px 0; }
 .missions > li:not([data-state="soon"]) { background: var(--panel); border-radius: 4px; padding: var(--s5); margin: var(--s4) 0; }
+.missions[data-side-by-side="true"] { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); }
+.missions[data-side-by-side="true"] > li { display: block; border-top: 4px dotted var(--brass); }
+.missions[data-side-by-side="true"] .hint { display: block; }
+.campaign > li[data-optional="true"] .missions > li { background: none; border: 1px solid var(--line); }
+.missions strong, .missions > li[data-state="soon"] .note { display: block; }
+.note { font-size: 0.95rem; }
+.optional { font: 600 0.95rem var(--sans); }
 .missions h3 { font-size: 1.5rem; margin-bottom: var(--s1); }
 .missions dl { font-size: 0.95rem; margin-bottom: var(--s4); }
 .missions dl div { display: grid; padding: var(--s2) 0; border-top: 1px solid var(--rule); }

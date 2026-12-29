@@ -1,5 +1,20 @@
 # Progress
 
+## 29 December 2026: king by king, and mouse control
+**Branch:** `feature/king-campaign`, started from `feature/sinhala-voice`. Not pushed yet.
+
+**Completed:** the missions page is grouped by kingdom and named after kings. Vijaya is open from the start. Fa-Hien Lena and the archive are optional. The mouse turns the character and the camera, with sensitivity, reset and invert settings on the front page and in the pause menu. The Vijaya mission in 3D is only planned (`docs/PLAN.md`).
+
+**Checks**
+| Command | Result |
+|---|---|
+| `game`: `npm test`, `npm run build` | Passed, 24 tests. Six new ones cover turning, tilt limits, capture jumps and saving |
+| `game`: `npm run test:play`, run in parts | 12 of 12 passed. Two are new: capture and release, and dragging where capture is refused. The first run of the capture test failed because of a mistake in the test |
+| `web`: lint, types, `npm test`, build | Passed, 61 unit tests |
+| `web`: `npm run test:e2e`, no base path | 56 of 56 passed. The slow-phone tap check passed this time (152 ms, limit 200), but it was unsteady before |
+
+**Not checked:** how the mouse feels to a person, a real mouse in Firefox or Safari, and the website under a base path with these changes. The new Sinhala and Tamil text is an unreviewed draft.
+
 ## 29 December 2026: draft Sinhala voices
 **Branch:** `feature/sinhala-voice`, started from `feature/3d-game`. Not pushed yet.
 

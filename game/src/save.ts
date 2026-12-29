@@ -1,4 +1,5 @@
 import { END, restore, type State } from "./mission";
+import { cleanSensitivity, sensitivityRange } from "./look";
 import type { MissionFile } from "./types";
 
 const read = (key: string): unknown => { try { return JSON.parse(localStorage.getItem(key) ?? "null"); } catch { return null; } };
@@ -10,8 +11,8 @@ export const loadState = (m: MissionFile): State => restore(m, read(missionKey(m
 export const saveState = (s: State) => write(missionKey(s.missionId), s);
 export const isDone = (id: string) => (read(missionKey(id)) as Partial<State> | null)?.step === END;
 
-export type Settings = { caption: "en" | "si" | "both"; captionSize: "1" | "1.3" | "1.6"; muted: boolean; markers: boolean };
-const usual: Settings = { caption: "en", captionSize: "1", muted: false, markers: true };
+export type Settings = { caption: "en" | "si" | "both"; captionSize: "1" | "1.3" | "1.6"; muted: boolean; markers: boolean; sensitivity: number; invert: boolean };
+const usual: Settings = { caption: "en", captionSize: "1", muted: false, markers: true, sensitivity: sensitivityRange.usual, invert: false };
 export function loadSettings(): Settings {
   const s = (read("seehaladeepa:3d:settings") ?? {}) as Partial<Settings>;
   return {
@@ -19,6 +20,8 @@ export function loadSettings(): Settings {
     captionSize: s.captionSize === "1.3" || s.captionSize === "1.6" ? s.captionSize : usual.captionSize,
     muted: s.muted === true,
     markers: s.markers !== false,
+    sensitivity: cleanSensitivity(s.sensitivity),
+    invert: s.invert === true,
   };
 }
 export const saveSettings = (s: Settings) => write("seehaladeepa:3d:settings", s);
