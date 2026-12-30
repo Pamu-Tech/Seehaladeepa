@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./helpers";
 
-const paths = ["", "/journey", "/journey/forgotten-island", "/journey/vijaya-kuveni", "/journey/vijaya-kuveni/text", "/timeline", "/evidence", "/library", "/library/vijaya-and-kuveni", "/notebook", "/about"];
+const paths = ["", "/journey", "/journey/vijaya-kuveni", "/journey/vijaya-kuveni/text", "/timeline", "/evidence", "/library", "/library/vijaya-and-kuveni", "/notebook", "/about"];
 
 for (const path of paths)
   test(`en${path} has no accessibility violations`, async ({ page }) => {

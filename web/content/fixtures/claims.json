@@ -774,5 +774,183 @@
       "status": "draft",
       "reviewer": null
     }
+  },
+  {
+    "id": "exile-warnings",
+    "revision": 1,
+    "statement": "Both chronicles say people complained to the king about the harm Vijaya and his followers did. The Mahāvaṃsa says they complained three times before he was sent away.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "The chronicles were written hundreds of years later, and they share older material.",
+    "evidence": [
+      {
+        "passageId": "mhv-6-warnings",
+        "relation": "supports"
+      },
+      {
+        "passageId": "dpv-9-conduct",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "dipavamsa-storm",
+    "revision": 1,
+    "statement": "The Dīpavaṃsa says a violent wind drove the ship away and the men lost their bearings.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "The Mahāvaṃsa does not tell of a storm.",
+    "evidence": [
+      {
+        "passageId": "dpv-9-storm",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "dipavamsa-hunger",
+    "revision": 1,
+    "statement": "The Dīpavaṃsa says the men came ashore tired, very hungry and thirsty.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "The Mahāvaṃsa says it more shortly: the men were weary and sat down on the ground.",
+    "evidence": [
+      {
+        "passageId": "dpv-9-hunger",
+        "relation": "supports"
+      },
+      {
+        "passageId": "mhv-7-naming",
+        "relation": "contextualises"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "mahavamsa-guardian",
+    "revision": 1,
+    "statement": "In the Mahāvaṃsa, a god in the form of a holy man tells the men that this is Laṅkā, sprinkles water on them and winds a thread about their hands to protect them.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "A sacred story. The Dīpavaṃsa names Uppalavaṇṇa as guardian of the island, but does not tell this meeting.",
+    "evidence": [
+      {
+        "passageId": "mhv-7-guardian",
+        "relation": "supports"
+      },
+      {
+        "passageId": "dpv-9-guardian",
+        "relation": "contextualises"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "dipavamsa-guardian",
+    "revision": 1,
+    "statement": "The Dīpavaṃsa names Uppalavaṇṇa as the guardian of the island.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "It does not tell of a meeting with a holy man, water or a thread.",
+    "evidence": [
+      {
+        "passageId": "dpv-9-guardian",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "mahavamsa-dog",
+    "revision": 1,
+    "statement": "In the Mahāvaṃsa, one man follows a dog although the prince forbids it. The dog is a yakkhinī who serves Kuvaṇṇā.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "The Dīpavaṃsa does not tell of the dog.",
+    "evidence": [
+      {
+        "passageId": "mhv-7-dog",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "commentary-chamber",
+    "revision": 1,
+    "statement": "The Vaṃsatthappakāsinī explains the hidden place in Mahāvaṃsa 7.15 as a dwelling, or a chamber in the ground.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "A later explanation of the Mahāvaṃsa, not a separate witness. The printed page still needs review.",
+    "evidence": [
+      {
+        "passageId": "vap-7-15",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "sihalavatthu-no-vijaya",
+    "revision": 1,
+    "statement": "The Sīhaḷavatthu is a collection of old Buddhist stories. We found no story about Vijaya in it.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "Only the table of contents was searched, in a Sinhala translation.",
+    "evidence": [
+      {
+        "passageId": "shv-contents",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "exile-ships",
+    "revision": 1,
+    "statement": "The Mahāvaṃsa says half of each man's head was shaved, and that the men, the women and the children were sent away on separate ships.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "The Dīpavaṃsa also has separate ships, but does not tell of the shaving.",
+    "evidence": [
+      {
+        "passageId": "mhv-6-exile",
+        "relation": "supports"
+      },
+      {
+        "passageId": "dpv-9-exile",
+        "relation": "contextualises"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
   }
 ]

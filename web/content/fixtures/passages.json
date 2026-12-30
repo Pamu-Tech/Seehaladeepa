@@ -30,5 +30,68 @@
   { "id": "mukherjee-plate", "sourceId": "mukherjee-1990", "locator": "Plate XLII, figs. 63–64 and p. 57, as reported to the project. Not seen", "checkedOn": null, "paraphrase": "The project's register names this bulletin as the place where the original photographs and description were published." },
   { "id": "sarkar-note", "sourceId": "sarkar-2004", "locator": "p. 153, note 38, as reported to the project. Not seen", "checkedOn": null, "paraphrase": "The project's register reports a different reading here, about the sea and a Brahmin, and a date in the 2nd century CE." },
   { "id": "slab-ancestry", "sourceId": "polonnaruwa-slab", "locator": "Siddham IN03094, translation", "checkedOn": "2026-12-28", "paraphrase": "The king's record says that Vijaya, eldest son of Siṃha-Bāhu, came to the island, defeated the yakṣas and ruled." },
-  { "id": "coastline", "sourceId": "natural-earth", "locator": "Land polygons, 1:50m", "checkedOn": "2026-12-28", "paraphrase": "Outline of the modern coast of South Asia." }
+  { "id": "coastline", "sourceId": "natural-earth", "locator": "Land polygons, 1:50m", "checkedOn": "2026-12-28", "paraphrase": "Outline of the modern coast of South Asia." },
+  {
+    "id": "mhv-6-warnings",
+    "sourceId": "mahavamsa-geiger",
+    "locator": "VI.39–43. Verse numbers from the scanned 1912 translation, to be checked against the page images",
+    "checkedOn": "2026-12-31",
+    "paraphrase": "Vijaya and his followers do many violent and unbearable things. The people complain, and the king reproves his son. This happens again, and after the third complaint the king has Vijaya and seven hundred men put on a ship and sent away."
+  },
+  {
+    "id": "mhv-7-guardian",
+    "sourceId": "mahavamsa-geiger",
+    "locator": "VII.5–9. Verse numbers from the scanned 1912 translation, to be checked against the page images",
+    "checkedOn": "2026-12-31",
+    "paraphrase": "The god who is given the care of Laṅkā sits under a tree in the form of a wandering ascetic. Vijaya's men ask which island this is. He says it is Laṅkā, that there are no men here, and that no danger will come. He sprinkles them with water, winds a thread about their hands and disappears through the air."
+  },
+  {
+    "id": "mhv-7-dog",
+    "sourceId": "mahavamsa-geiger",
+    "locator": "VII.9–11. Verse numbers from the scanned 1912 translation, to be checked against the page images",
+    "checkedOn": "2026-12-31",
+    "paraphrase": "A yakkhinī who serves Kuvaṇṇā appears as a dog. The prince forbids it, but one man follows her, because he thinks that dogs are found only where there is a village."
+  },
+  {
+    "id": "dpv-9-conduct",
+    "sourceId": "dipavamsa-ix",
+    "locator": "IX, verses 7–12",
+    "checkedOn": "2026-12-31",
+    "paraphrase": "Vijaya robs people and does fearful things. The people complain to the king, who angrily orders that he and his household be sent away by ship."
+  },
+  {
+    "id": "dpv-9-guardian",
+    "sourceId": "dipavamsa-ix",
+    "locator": "IX, verses 23–25",
+    "checkedOn": "2026-12-31",
+    "paraphrase": "Uppalavaṇṇa is given the care of the island and keeps guard over it."
+  },
+  {
+    "id": "dpv-9-storm",
+    "sourceId": "dipavamsa-ix",
+    "locator": "IX, verse 27",
+    "checkedOn": "2026-12-31",
+    "paraphrase": "After Bharukaccha, the ship is driven away by a violent wind and the men lose their bearings."
+  },
+  {
+    "id": "dpv-9-hunger",
+    "sourceId": "dipavamsa-ix",
+    "locator": "IX, verse 28",
+    "checkedOn": "2026-12-31",
+    "paraphrase": "The men come ashore on Laṅkā exhausted, very hungry and thirsty."
+  },
+  {
+    "id": "vap-7-15",
+    "sourceId": "vamsatthappakasini",
+    "locator": "On Mahāvaṃsa 7.15, digital page p261",
+    "checkedOn": "2026-12-31",
+    "paraphrase": "The commentator explains suruṅgā, the place into which the man is thrown, as a dwelling, or as a bhūmighara, a chamber in the ground."
+  },
+  {
+    "id": "shv-contents",
+    "sourceId": "sihalavatthu",
+    "locator": "Table of contents",
+    "checkedOn": "2026-12-31",
+    "paraphrase": "A collection of old Buddhist stories. No story about Vijaya or Kuvaṇṇā was found in the table of contents."
+  }
 ]

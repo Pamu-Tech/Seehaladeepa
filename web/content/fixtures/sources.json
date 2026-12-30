@@ -154,5 +154,49 @@
     "canShow": "Today's coastline.",
     "cannotShow": "Ancient coastlines, harbours or routes.",
     "rights": { "status": "public-domain", "note": "Natural Earth data is in the public domain." }
+  },
+  {
+    "id": "vamsatthappakasini",
+    "registerId": "H3",
+    "type": "commentary",
+    "title": "Vaṃsatthappakāsinī, commentary on the Mahāvaṃsa",
+    "author": null,
+    "language": "Pāli",
+    "workDate": {
+      "kind": "unknown"
+    },
+    "edition": "Digital Pāli text, page marked p261",
+    "url": "https://indike.org/pramana/in.bauddha.theravada_postcanon.vamsa.mahavamsa!vamsatthappakasini.p261",
+    "accessDate": "2026-12-31",
+    "verification": "read-in-part",
+    "verificationNote": "Only the comment on Mahāvaṃsa 7.15 was read online. The printed page and the date of the work still need review.",
+    "canShow": "How a later commentator explained hard words in the Mahāvaṃsa.",
+    "cannotShow": "That the events happened. It explains the Mahāvaṃsa, so it is not a separate witness.",
+    "rights": {
+      "status": "link-only",
+      "note": "Paraphrased here in our own words. The rights in the digital text have not been cleared."
+    }
+  },
+  {
+    "id": "sihalavatthu",
+    "registerId": "H5",
+    "type": "commentary",
+    "title": "Sīhaḷavatthu, a collection of old Buddhist stories",
+    "author": "Attributed to Dhammanandi Thera",
+    "language": "Pāli, read in a Sinhala translation",
+    "workDate": {
+      "kind": "unknown"
+    },
+    "edition": "Sinhala translation by Polwatte Buddhadatta Thera, online",
+    "url": "https://pitaka.lk/books/sihala-vaththu/",
+    "accessDate": "2026-12-31",
+    "verification": "read-in-part",
+    "verificationNote": "The table of contents and one story were read online. The date of the work still needs review.",
+    "canShow": "That old Buddhist stories were collected and handed down.",
+    "cannotShow": "Anything about Vijaya. We found no story about him in it.",
+    "rights": {
+      "status": "link-only",
+      "note": "Paraphrased here in our own words. The rights in this translation have not been cleared."
+    }
   }
 ]

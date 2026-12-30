@@ -1,6 +1,6 @@
 # Seehaladeepa
 
-An interactive history of Sri Lanka in which every statement leads to its evidence. This repository holds a **private demo** with two missions: a short prologue, "The forgotten island", and the first full chapter, "Vijaya, Kuveni and the evidence". No historian has reviewed the content yet.
+An interactive history of Sri Lanka in which every statement leads to its evidence. This repository holds a **private demo** with one full chapter, "Vijaya, Kuveni and the evidence". No historian has reviewed the content yet.
 
 ## Run it
 

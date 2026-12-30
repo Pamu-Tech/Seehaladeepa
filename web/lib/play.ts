@@ -3,8 +3,8 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { basePath } from "./site";
 
-/** The 3D mission for each chapter. The archive tutorial has no chapter of its own. */
-const missions: Record<string, string> = { archive: "archive-tutorial", "forgotten-island": "fa-hien-lena", "vijaya-kuveni": "vijaya" };
+/** Where each chapter begins in 3D. The game itself sends a new player to its history room first. */
+const missions: Record<string, string> = { "vijaya-kuveni": "vijaya-1" };
 
 /** Addresses of the 3D missions, or nothing when the game was not added before the build (see scripts/add-game.mjs). */
 export function playLinks(): Record<string, string> {

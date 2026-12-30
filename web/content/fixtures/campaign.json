@@ -2,19 +2,6 @@
   "schemaVersion": 2,
   "seasons": [
     {
-      "id": "before-the-kings",
-      "title": "Before the kings",
-      "theme": "An optional introduction. You can start with Vijaya and come back to it at any time",
-      "optional": true,
-      "missions": [
-        {
-          "id": "fa-hien-lena",
-          "title": "Fa-Hien Lena",
-          "chapterId": "forgotten-island"
-        }
-      ]
-    },
-    {
       "id": "first-kings",
       "title": "The first kings",
       "theme": "Kings named in the chronicles, and what can be checked",
@@ -53,8 +40,14 @@
           "chapterId": null
         },
         {
-          "id": "elara-dutugemunu",
-          "title": "Elara and Dutugemunu",
+          "id": "elara",
+          "title": "Elara",
+          "chapterId": null,
+          "note": "The bell of justice"
+        },
+        {
+          "id": "dutugemunu",
+          "title": "Dutugemunu",
           "chapterId": null,
           "note": "With Kavantissa"
         },

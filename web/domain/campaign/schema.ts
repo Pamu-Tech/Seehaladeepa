@@ -11,7 +11,6 @@ export const campaignSchema = z.object({
         title: z.string(),
         theme: z.string(),
         /** An extra that never opens or blocks another mission. */
-        optional: z.boolean().default(false),
         /** Give every mission in a group a kingdom to show those kingdoms side by side, because they overlapped. */
         missions: z.array(z.object({ id, title: z.string(), note: z.string().optional(), kingdom: z.string().optional(), chapterId: id.nullable() })).min(1),
       }),

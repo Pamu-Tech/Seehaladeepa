@@ -10,7 +10,6 @@ import sourcesJson from "./fixtures/sources.json";
 import passagesJson from "./fixtures/passages.json";
 import claimsJson from "./fixtures/claims.json";
 import campaignJson from "./fixtures/campaign.json";
-import prologueJson from "./fixtures/chapter-forgotten-island.json";
 import chapterJson from "./fixtures/chapter-vijaya-kuveni.json";
 import articleJson from "./fixtures/article-vijaya-and-kuveni.json";
 import mapJson from "./fixtures/map.json";
@@ -21,7 +20,7 @@ export const evidence: EvidenceBundle = {
   passages: z.array(passageSchema).parse(passagesJson),
   claims: z.array(claimSchema).parse(claimsJson),
 };
-export const chapters = [prologueJson, chapterJson].map((c) => chapterSchema.parse(c));
+export const chapters = [chapterSchema.parse(chapterJson)];
 export const campaign = campaignSchema.parse(campaignJson);
 export const articles = [articleSchema.parse(articleJson)];
 export const map = mapJson;

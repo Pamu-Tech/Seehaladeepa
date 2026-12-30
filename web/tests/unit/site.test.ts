@@ -22,9 +22,9 @@ describe("translations", () => {
 
 describe("campaign", () => {
   const refs = missionRefs(campaign, chapters);
-  const [intro, vijaya] = refs;
-  // More main missions will follow. These stand in for them.
-  const kings = [vijaya, { id: "next-king", version: 1, optional: false }];
+  const [vijaya] = refs;
+  // More missions will follow. These stand in for them.
+  const kings = [vijaya, { id: "next-king", version: 1 }];
   const [first, second] = kings;
   const ids = chapters.map((c) => c.id);
   it("matches the released chapters", () => {
@@ -32,11 +32,10 @@ describe("campaign", () => {
     expect(campaignErrors(campaign, ["other"]).length).toBeGreaterThan(0);
     expect(refs.map((r) => r.id)).toEqual(ids);
   });
-  it("lets a new player start with Vijaya, and never waits for the intro", () => {
-    expect([intro.optional, vijaya.id, vijaya.optional]).toEqual([true, "vijaya-kuveni", false]);
-    expect(missionStates(refs, {})).toEqual({ [intro.id]: "ready", [vijaya.id]: "ready" });
-    expect(missionStates([kings[0], intro, kings[1]], { [first.id]: { completed: true } })[second.id]).toBe("ready");
-    expect(missionStates([kings[0], intro, kings[1]], { [intro.id]: { completed: true } })).toMatchObject({ [intro.id]: "done", [second.id]: "locked" });
+  it("starts with Vijaya, and leaves the cave out", () => {
+    expect(refs[0].id).toBe("vijaya-kuveni");
+    expect(JSON.stringify(campaign)).not.toMatch(/fa-?hien|forgotten-island/i);
+    expect(missionStates(refs, {})).toEqual({ "vijaya-kuveni": "ready" });
   });
   it("opens main missions in order", () => {
     expect(missionStates(kings, {})).toEqual({ [first.id]: "ready", [second.id]: "locked" });
@@ -48,7 +47,6 @@ describe("campaign", () => {
     expect(missionStates(kings, { [first.id]: "rubbish", [second.id]: null })).toEqual({ [first.id]: "ready", [second.id]: "locked" });
   });
   it("knows the next mission", () => {
-    expect(nextMission(campaign, intro.id)?.id).toBe(vijaya.id);
     expect(nextMission(campaign, vijaya.id)).toBeNull();
   });
 });
