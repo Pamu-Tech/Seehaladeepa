@@ -67,3 +67,26 @@ Accepted with the Vijaya plan, 29 December 2026. A mission can name several tell
 - Vijaya, Kuvaṇṇā and the followers share one stand-in face and wear plain wrapped cloth. Captions say "a figure from the story". Kuvaṇṇā is not matched with any community.
 - The seal is an empty frame with the reason in it.
 - The shore is made by formula, not from map data, because a real coast would suggest a known landing place.
+
+## G12. The player is the king, and the cave leaves the campaign
+Accepted by the owner with `docs/VIJAYA_MISSION_PROMPT.md`, 30 December 2026. **It replaces the mission order, the optional cave and the "two tellings" Vijaya mission of G9 and G11.** The rest of G9 (king by king, "Coming soon", no choice changes history) stays.
+
+- Audience: 8 to 14 years. The order is title, history room, time travel, Vijaya parts 1 to 5, next king.
+- The history room teaches the controls. It is the only opening room, and it can be skipped after the first time.
+- Fa-Hien Lena is out of the campaign, the menus and the unlock rules. Its game files are in `game/retired/`, and its reading version stays as a data file. Library entries about it stay.
+- The earlier Vijaya mission is retired too, because there the player was a visitor who compared books. The comparison now ends each part, as "What the books say". These suggestions of the plan were taken as agreed when the owner said to start.
+
+## G13. Every line says how close it is to the books
+Accepted with G12. Each scene and each spoken line is marked `source`, `simplified` or `invented`. The build stops if a mark is missing, if a line that is not invented names no claim, or if a mission about Vijaya cites the Sihalavatthu. The storm is only in the Dipavamsa, and the holy man and the dog only in the Mahavamsa. The game says so. Nobody is shown hurt.
+
+## G14. People start from CC0 bodies
+Accepted with G12. The bodies and most movements are from Quaternius (CC0 1.0). Faces, hair, clothes, places, ship and objects are made by our own Blender scripts. The packs are not kept in the repository. Their addresses and hashes are in `assets-source/manifest.json`, and a test compares every shipped file with that list.
+
+## G15. No voice until the owner approves one
+Accepted with G12. The old drafts are not used. Every line shows a caption and "Voice not recorded yet". Without a recording the mouth moves for as long as the caption stays. Recordings will be made ahead of time, never during play.
+
+## G16. One save for the whole journey
+The save was asked for in G12: one versioned save on the device, with finished parts, checkpoints, books, items, seen scenes and settings. Decided while building, for the owner to confirm: it changes no website progress, because one part is not the whole Vijaya chapter of the website. **This ends the shared progress of G8.** Settings of the earlier game are taken over. Its mission progress is not.
+
+## G17. Plant positions are sent as pictures
+Technical choice, 31 December 2026, after measuring. On the owner's Intel chip every change to a list of plant positions stopped the picture for 0.1 to 0.4 seconds, each time the camera had moved 3 metres. Sending the same numbers as a small picture (a data texture) removed every stop. The code is `Copies` in `game/src/outdoors.ts`.

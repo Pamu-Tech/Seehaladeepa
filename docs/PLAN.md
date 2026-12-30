@@ -1,6 +1,6 @@
 # Plan
 
-**Changed on 29 December 2026: the main campaign goes king by king.** This overrides the roadmap order in `02` and `10`. See G9 in `DECISIONS.md` and "Campaign" below.
+**Changed on 30 December 2026: `VIJAYA_MISSION_PROMPT.md` sets the order of work.** The player is the king, and each king has several parts. See G9 and G12 to G17 in `DECISIONS.md`, and "Campaign" below.
 
 The owner's 3D plan is in `01` to `10`. This page says where we are and what carries over from the first version.
 
@@ -19,8 +19,8 @@ What stops: the old M2 (database first). The database work is now M4.
 |---|---|---|
 | M0 | Audit, documents, fixed tool versions, setup, reference game | Done, except that the GitHub repository could not be read yet |
 | M1 | Same small scene in Unity and Three.js, measured, one chosen | Done with the Three.js half only. The owner chose Three.js on 28 December 2026 |
-| M2 | Runtime, archive tutorial, Fa-Hien Lena | Built and tested with stand-in models and computer-made draft voices. Speed on real computers and people's reviews are open |
-| M3 | Vijaya, the first king mission, with Kuveni | Playable in 3D and as a reading mission. Final models, voices and historical review are still to come |
+| M2 | Runtime, archive tutorial, Fa-Hien Lena | Built, then replaced. The two missions are in `game/retired/` |
+| M3 | Vijaya in five parts, with Kuveni | History room, time travel and Part 1 are built and wait for the owner's approval. Parts 2 to 5 are not started |
 | Then | One king at a time, in the order below | Not started |
 | M4 to M7 | Database and editors, pilot, release, later seasons | As in `10_ROADMAP_AND_TESTING.md` |
 
@@ -29,30 +29,23 @@ Draft order from the owner. Check it against the sources before building each mi
 
 | Group | Missions |
 |---|---|
-| Before the kings (optional) | Fa-Hien Lena, and the 3D archive for practice |
-| The first kings | Vijaya (with Kuveni), Panduvasudeva |
+| The first kings | Vijaya (with Kuveni, five parts), Panduvasudeva |
 | Anuradhapura | Pandukabhaya, Mutasiva, Devanampiyatissa, Elara and Dutugemunu (with Kavantissa), Saddhatissa, Valagamba, Mahasena, Dhatusena and Kashyapa (Sigiriya) |
 | Polonnaruwa | Vijayabahu I, Parakramabahu I, Nissanka Malla |
 | Later kingdoms, side by side | Jaffna, Kotte, Sitawaka, Kandy. The rulers are not chosen yet |
 
 Set aside, because they are not about one king: Sinhabahu, early settlements, early inscriptions, society and trade, the Chola period, colonial times and modern Sri Lanka. Dambadeniya, Yapahuwa, Kurunegala and Gampola were in the old list too. The owner has not said whether to keep them.
 
-## Vijaya in 3D: approved on 29 December 2026, first version built
-**Place:** an invented shore at dusk with a lagoon, a pond and a covered reading place. The real landing place is unknown.
-**Goal:** find out which parts of Vijaya's story each chronicle tells.
-**Main challenge, "One shore, two tellings":** at the reading place the player switches the whole shore between the Mahāvaṃsa and the Dīpavaṃsa. In the first, Kuvaṇṇā sits by the pond. In the second, the bank is empty and a second harbour post appears. The men's hands are reddened in **both**: the first plan gave this scene to the Dīpavaṃsa alone, but Mahāvaṃsa chapter VII tells it too, so the plan and the library were corrected. The player finds the differences by walking, then puts each scene under one chronicle, both or neither.
+## Vijaya in five parts
+The ideas for the parts and for later kings are in `VIJAYA_MISSION_PROMPT.md`. One part is built at a time and shown to the owner before the next begins.
 
-1. Briefing on the beach. The first steps teach mouse, walking, running and acting.
-2. Explore the landing. Evidence: the two routes, the landing place and the traditional date.
-3. Meet a follower of Vijaya, and then Vijaya. They are labelled as figures from a story. Their lines only retell claims in the library.
-4. Key event: the meeting with Kuvaṇṇā at the pond, the alliance and the parting, as the Mahāvaṃsa tells them.
-5. Switch the telling, find what is missing, and sort the scenes.
-6. The case file on the Chandraketugarh seal: an empty frame, marked as disputed, with the original publications not obtained.
-7. One question with unlimited retries, the debrief, and then "Panduvasudeva, coming soon".
+| Part | State |
+|---|---|
+| History room and time travel | Built. Waits for approval of look and controls |
+| 1. The Landing | Built. Waits for approval of look and controls |
+| 2 to 5 | Not started. Mahavamsa VIII and the sources for these parts still have to be read |
 
-**Voices:** none yet. The Sinhala lines are written as drafts and shown as subtitles.
-
-**Limits:** all statements come from `claims.json`. Kuvaṇṇā is not matched with any modern community. The area is its own download, with a target below 10 MB and at most about 212,000 triangles on Low, as in the cave today.
+**Needed from the owner before Part 2:** a yes to the look, the voices and the controls, and corrections of the Sinhala.
 
 ## Reference game: Sons of Wellassa
 Only its web pages were read, as copies saved on 26 and 27 December 2026. It was **not played**, so nothing here is about how it feels or runs. It is a free third-person, open-world browser game set in Uva-Wellassa in 1817, with Sinhala speech, English subtitles, riding, climbing, stealth and fighting. Its page says the voices are AI text to speech and that AI tools helped with code and dialogue. The engine is not named. Sources: [game](https://sow.olee.games/), [itch.io page](https://oleeai.itch.io/sow).
@@ -62,5 +55,5 @@ What we do differently: no fighting, evidence behind each statement, uncertain t
 ## Open
 - Address. The pack says `https://www.pamutech.org/games/seehaladeepa`. An earlier reading was `games.pamutech.org/seehaladeepa`. Both builds work under any path. A path under `www.pamutech.org` needs a rule on the server of the main site, because DNS cannot send one path to another place.
 - People: a named historian, a Sinhala reviewer, a voice actor.
-- Final models. All 3D models are stand-ins.
+- Models: the owner has not approved the people yet. If the faces are not good enough, a character artist is needed for about eight heads.
 - Controls: keys cannot be changed yet, there is no game controller support, and phones get the reading version.

@@ -1,5 +1,45 @@
 # Progress
 
+## 31 December 2026: history room, time travel and Vijaya Part 1
+**Branch:** `feature/mission-vijaya`, from `dev`. Not pushed. **Stopped here for the owner's approval of look, voice and controls.**
+
+**Works**
+- Title, kings' road with "Coming soon" cards, king page, briefing, story menu, settings, pause, book cards, item found, hints, saved message, end of a part, and the reading version.
+- History room: greeting, looking, walking, four books, the map and the time door. Then the time-travel scene, which leads straight to the ship.
+- Part 1, The Landing: opening scene, steering through the storm, landing, helping three men, the red hands, water, collecting, choosing and building the camp, the holy man, the dog, and "What the books say".
+- Scenes can be paused, skipped (skipping still saves) and watched again. English captions are on by default. Sinhala or both can be chosen, in three sizes.
+- One save on the device, with checkpoints. Damaged and blocked saves do not stop the game, and the player is told.
+- The Fa-Hien Lena cave and the earlier Vijaya mission are out of the game and the website's journey. Their files are kept in `game/retired/`.
+
+**Missing or still a placeholder**
+- **No recorded voices.** Every line shows "Voice not recorded yet". There is no music. Wind, waves, rain and small sounds are made by the computer.
+- The people's faces, hair and clothes are our first version. The owner has not approved them.
+- The people's fingers are closed in most movements, and there are no sideways walking movements, so the feet slide in a sidestep.
+- The goal at the top of the screen does not pause the game. All other panels do.
+
+**Needs review:** all Sinhala text, the Tamil and Sinhala website text, the marks `source`, `simplified` and `invented`, and the verse numbers, which were read online and not in a printed edition. No historian has checked anything.
+
+**Checks**
+| Check | Result |
+|---|---|
+| Game: unit tests, types, build | Passed, 29 tests |
+| Game: play tests in Chromium with the Intel chip and with software drawing | Eleven tests. The room and the whole of Part 1 are played with the keyboard, but the test jumps between places instead of walking. All eleven passed with the Intel chip, run in groups. The five that play in 3D from the room to the end also passed with software drawing |
+| Website: lint, types, build, unit tests | Passed, 60 tests |
+| Website: browser tests, no base path | All passed, but not in one run. Full runs hit time limits while the computer was short of memory. The tests that failed there passed when run alone. Two of them had a longer limit in that run and took 8 and 14 seconds |
+
+**Speed** on the owner's computer, Intel UHD Graphics, Chromium, 1280 by 720, 20 seconds each
+| Quality | Average fps | Slowest 5% over | Slowest 1% over | Worst frame | Most triangles | Draw calls |
+|---|---|---|---|---|---|---|
+| Low | 59 | 17.9 ms | 18.6 ms | 180 ms | 505,000 | 130 |
+| Medium | 58 | 18.0 ms | 21.8 ms | 355 ms | 1,282,000 | 213 |
+| High | 24 | 18.7 ms | 970 ms | 4,213 ms | 1,765,000 | 229 |
+
+60 is the screen's own limit. **High is not usable on this chip**, because it stops for up to four seconds. "Automatic" starts at Medium and drops to Low, and never chooses High. Each part starts after a download of about 4.2 to 4.6 MB, code included. From this computer's own disk it started in about 1 second. The script uses 31 to 64 MB of memory. The graphics chip's memory was not measured.
+
+**Not checked:** a person playing by hand, the real length in minutes, the NVIDIA card, Firefox, Safari, Edge, a slow connection, screen readers in 3D, the website under a base path, the one-file copy, and the GitHub checks.
+
+**Next, after the owner's yes:** corrections, then Part 2.
+
 ## 29 December 2026: M3, Vijaya in 3D, first version
 **Branch:** `feature/vijaya-kuveni-3d`, from `feature/king-campaign`. Not pushed yet.
 

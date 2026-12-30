@@ -6,8 +6,8 @@ An evidence-led history of Sri Lanka, as a 3D adventure and as a light website. 
 
 | Folder | What it is |
 |---|---|
-| `web/` | The light website: two missions to read and click through, the library, sources, timeline and map |
-| `game/` | The 3D game in the browser: the archive tutorial, then Fa-Hien Lena |
+| `web/` | The light website: one mission to read and click through, the library, sources, timeline and map |
+| `game/` | The 3D game in the browser: the history room, then Vijaya, Part 1. `game/retired/` holds earlier missions that are not used |
 | `tools/` | Scripts that make the land, models, textures and sound |
 | `assets-source/manifest.json` | Where every asset came from, its rights and its review state |
 | `docs/` | The owner's plan (`00` to `10`), and our `PLAN.md` and `DECISIONS.md` |
@@ -21,7 +21,7 @@ npm ci
 npm run dev
 ```
 
-Open the address it prints. To measure your computer, build it first, then open **Picture quality and speed test** and press **Run the speed test**:
+Open the address it prints. To measure your computer, build it first, then open **Settings** and press **Run the speed test**:
 
 ```
 npm run build
@@ -34,19 +34,16 @@ Checks: `npm test`, then `npm run build` and `npm run test:play`. The last one n
 See [web/README.md](web/README.md). To have the 3D game in it at `/play/`, run `npm run game` in `web/` before `npm run build`. Without that step the website works and shows no 3D links.
 
 ## Add or change a mission
-Edit or add a file in `game/missions/`. It names the place, the steps, the people, the evidence and the subtitles. Every step is a checkpoint. Statements are given by claim id from `web/content/fixtures/`, so the words come from the reviewed library and not from the mission. Raise `revision` when steps change, so that old saves start again. A new place also needs a region in `game/src/`.
+Edit or add a file in `game/missions/`. It names the place, the steps, the people, the story scenes and every spoken line in Sinhala and English. Every step is a checkpoint. Each line is marked `source`, `simplified` or `invented`, and names its claims from `web/content/fixtures/`. The build stops if a mark or a claim is missing. The list of kings is `game/kings.json`. Raise `revision` when steps change, so that old saves start again. A new place also needs a region in `game/src/`.
 
 ## Remake the assets
-Only needed when a model changes. It uses Blender 5.3.1 as a Python module (`pip install bpy==5.3.1 pillow rasterio pyproj`, Python 3.13).
+Only needed when a model changes. It uses the Blender 5.3 program. For the people, first download the two free packs named under `packs` in `assets-source/manifest.json`, and put `Male.glb`, `Female.glb` and `UAL1_Standard.glb` in one folder (`PACK_DIR`).
 
 ```
-python tools/terrain/build_terrain.py N06E080.hgt OUT_DIR
-python tools/audio/build_audio.py OUT_DIR
-python tools/audio/build_voice.py
-python tools/blender/build_assets.py OUT_DIR
+blender --background --python tools/blender/build_people.py -- PACK_DIR OUT_DIR
+blender --background --python tools/blender/build_people.py -- PACK_DIR OUT_DIR --moves
+blender --background --python tools/blender/build_story.py -- OUT_DIR
 node game/scripts/pack-assets.mjs OUT_DIR
 ```
 
-Or use the Blender program itself, for single groups: make the textures first with `textures.py`, then run `blender --background --python tools/blender/build_assets.py -- OUT_DIR shore`, and pack with `node game/scripts/pack-assets.mjs OUT_DIR shore`. `OUT_DIR` needs the current `game/public/assets/assets.json`.
-
-Then update the hashes in `assets-source/manifest.json`. A test checks them.
+Add names at the end to remake only some, for example `ship`. Packing also updates sizes and hashes in `assets-source/manifest.json`, and a test checks them. The sounds come from `tools/audio/build_audio.py`. `tools/terrain/` and `tools/blender/build_assets.py` belong to the retired missions.
