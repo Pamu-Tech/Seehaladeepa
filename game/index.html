@@ -4,42 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Seehaladeepa in 3D</title>
+<title>Seehaladeepa: the kings' story</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
-<main id="front">
-  <h1 id="title" tabindex="-1">Seehaladeepa</h1>
-  <p id="synopsis" class="lead"></p>
-  <p id="touch" hidden>The 3D version needs a keyboard. On a phone, use the reading version.</p>
-  <p class="row"><button id="enter" class="main">Enter in 3D</button> <button id="read">Read it instead</button> <a id="site" class="button" href="../en/journey" hidden>Back to the website</a></p>
-  <p id="facts" class="small"></p>
-  <div id="loading" hidden>
-    <label for="bar" id="loadtext">Loading</label>
-    <progress id="bar" max="1" value="0"></progress>
-    <button id="cancel">Cancel</button>
-  </div>
-  <div id="problem" role="alert" hidden></div>
-  <h2 id="otherstitle">Other missions</h2>
-  <p id="others" class="row"></p>
-  <details>
-    <summary>Picture quality and speed test</summary>
-    <p><label>Quality <select id="quality"><option value="auto">Automatic</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label></p>
-    <p>The speed test flies the camera along a fixed path for 22 seconds at each quality. Keep this tab in front and plug in your laptop. Results stay on your computer until you copy them.</p>
-    <p><button id="bench">Run the speed test</button></p>
-  </details>
-  <details>
-    <summary>Mouse settings</summary>
-    <div id="mouse"></div>
-  </details>
-  <p class="small">Work in progress, not published. All 3D models are stand-ins, the voices are computer-made drafts, and no historian or Sinhala speaker has reviewed the text yet.</p>
-  <p class="small">Elevation: Terrain Tiles (Mapzen, AWS Open Data); SRTM courtesy of the U.S. Geological Survey.</p>
-</main>
-<article id="text" hidden></article>
+<svg class="scenery" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b1b3c"/><stop offset=".55" stop-color="#28507c"/><stop offset=".8" stop-color="#e79b4c"/></linearGradient><radialGradient id="sun"><stop stop-color="#fff1c2"/><stop offset=".25" stop-color="#ffd37a"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>
+  <path fill="url(#sky)" d="M0 0h1600v900H0z"/><circle cx="1130" cy="600" r="330" fill="url(#sun)"/>
+  <g fill="#f7ddb0" opacity=".22"><path d="M180 250c40-50 110-40 130 0 60-20 110 20 100 60H120c-20-40 20-70 60-60zM1230 180c30-40 90-35 105 0 50-15 90 15 80 48h-235c-15-30 15-56 50-48z"/></g>
+  <path fill="#1d4a70" d="M0 640c200-30 300 20 520 0s360-30 560 0 340 20 520-10v270H0z"/>
+  <g class="boat"><path fill="#3b1d10" d="M940 630h300c-10 45-40 66-80 66h-140c-45 0-70-26-80-66z"/><path fill="#5d3118" d="M1084 420h10v215h-10z"/><path fill="#f3d9a4" d="M1096 432c90 30 125 95 118 180h-118z"/><path fill="#c8763a" d="M1096 500c60 5 95 20 111 45l5 25c-35-20-70-27-116-28z"/></g>
+  <path fill="#143a5c" d="M0 700c180-34 330 24 540 0s380-26 600 4 300 6 460-14v210H0z"/><path fill="#0d2a47" d="M0 780c220-36 420 28 700 0s560-24 900 4v116H0z"/>
+  <g fill="#081a30"><path d="M-10 900c60-190 90-300 60-470l16-4c40 170 20 320-10 474z"/><path d="M58 430c-60-60-130-40-160 20 60-26 110-20 160-20zM58 430c10-80 90-110 150-70-60 6-110 30-150 70zM58 430c70-30 140 10 150 70-40-46-90-66-150-70zM58 430c-20-70-80-100-140-80 60 16 100 40 140 80zM58 430c40 30 50 90 20 140 6-60-4-100-20-140z"/></g>
+</svg>
+<main id="screen"></main>
 <div id="game" hidden></div>
-<section id="results" hidden></section>
-<noscript>This page needs JavaScript.</noscript>
+<noscript><p>This page needs JavaScript.</p></noscript>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

@@ -1,353 +1,721 @@
 {
- "schemaVersion": 1,
- "note": "Triangle counts per level are in game/public/assets/assets.json. An asset without rights or a reviewer must not be published.",
- "assets": [
-  {
-   "id": "shelter",
-   "version": 1,
-   "type": "environment",
-   "region": "fa-hien-lena",
-   "files": [
+  "schemaVersion": 1,
+  "note": "An asset without rights or a reviewer must not be published. Assets with \"retired\": true belong to the earlier missions in game/retired and are not part of the game.",
+  "assets": [
     {
-     "path": "game/public/assets/shelter.glb",
-     "bytes": 665524,
-     "sha256": "6b4c7ae16a64dc1cc2490959e7966a28a94d2cbb9a84bb543207033c179ae236"
-    }
-   ],
-   "source": "tools/blender/build_assets.py",
-   "rights": "Made for this project. No outside material.",
-   "claimIds": [
-    "cave-location"
-   ],
-   "reconstruction": "Illustrative. About 30 by 20 m, facing east, from the 2019 paper. The shape is invented.",
-   "author": "Made by script for this project",
-   "reviewer": null,
-   "approval": "placeholder, not for public release"
-  },
-  {
-   "id": "forest-kit",
-   "version": 1,
-   "type": "vegetation",
-   "region": "fa-hien-lena",
-   "files": [
-    {
-     "path": "game/public/assets/forest.glb",
-     "bytes": 470488,
-     "sha256": "c057f78975e121f97ac98ec646ba36ac9d63e0752ec7ed8dbcb43f78775f5b99"
-    }
-   ],
-   "source": "tools/blender/build_assets.py",
-   "rights": "Made for this project. No outside material.",
-   "claimIds": [],
-   "reconstruction": "Generic lowland rainforest shapes, not identified species.",
-   "author": "Made by script for this project",
-   "reviewer": null,
-   "approval": "placeholder, not for public release"
-  },
-  {
-   "id": "dig-kit",
-   "version": 1,
-   "type": "props",
-   "region": "fa-hien-lena",
-   "files": [
-    {
-     "path": "game/public/assets/dig.glb",
-     "bytes": 45208,
-     "sha256": "46bd7f6788c9bea3ef84595235c4e550f844b829b103ce39b229b2360b8ca54e"
-    }
-   ],
-   "source": "tools/blender/build_assets.py",
-   "rights": "Made for this project. No outside material.",
-   "claimIds": [],
-   "reconstruction": "Invented dig. It shows no real trench or find.",
-   "author": "Made by script for this project",
-   "reviewer": null,
-   "approval": "placeholder, not for public release"
-  },
-  {
-   "id": "explorer",
-   "version": 1,
-   "type": "character",
-   "region": "fa-hien-lena",
-   "files": [
-    {
-     "path": "game/public/assets/explorer.glb",
-     "bytes": 112992,
-     "sha256": "6f7947757fcbf550e80cd041f8a1935b0a2bded6c692740687f021bb6fc73582"
-    }
-   ],
-   "source": "tools/blender/build_assets.py",
-   "rights": "Made for this project. No outside material.",
-   "claimIds": [],
-   "reconstruction": "Fictional modern explorer. Skin and face are stand-ins.",
-   "author": "Made by script for this project",
-   "reviewer": null,
-   "approval": "placeholder, not for public release"
-  },
-  {
-   "id": "guide",
-   "version": 1,
-   "type": "character",
-   "region": "fa-hien-lena",
-   "files": [
-    {
-     "path": "game/public/assets/guide.glb",
-     "bytes": 107632,
-     "sha256": "4e31df687d98b98cf97c2cc029c79ae00e410337da01a6ad96059648f4bdb663"
-    }
-   ],
-   "source": "tools/blender/build_assets.py",
-   "rights": "Made for this project. No outside material.",
-   "claimIds": [],
-   "reconstruction": "Fictional modern guide. Skin and face are stand-ins.",
-   "author": "Made by script for this project",
-   "reviewer": null,
-   "approval": "placeholder, not for public release"
-  },
-  {
-   "id": "ground",
-   "version": 1,
-   "type": "texture",
-   "region": "fa-hien-lena",
-   "files": [
-    {
-     "path": "game/public/assets/ground_color.webp",
-     "bytes": 126394,
-     "sha256": "0827c78991f57d719d6b7711673a52a4d85a43e90fb9b9495484de00bd8f79e1"
+      "id": "shelter",
+      "version": 1,
+      "type": "environment",
+      "region": "fa-hien-lena",
+      "files": [
+        {
+          "path": "game/retired/assets/shelter.glb",
+          "bytes": 665524,
+          "sha256": "6b4c7ae16a64dc1cc2490959e7966a28a94d2cbb9a84bb543207033c179ae236"
+        }
+      ],
+      "source": "tools/blender/build_assets.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [
+        "cave-location"
+      ],
+      "reconstruction": "Illustrative. About 30 by 20 m, facing east, from the 2019 paper. The shape is invented.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "placeholder, not for public release",
+      "retired": true
     },
     {
-     "path": "game/public/assets/ground_normal.webp",
-     "bytes": 186254,
-     "sha256": "bfb7bd4762ceb2a050c815b1b9932d77e2194ea256f5a188bc91d7b60296671c"
-    }
-   ],
-   "source": "tools/blender/textures.py",
-   "rights": "Made for this project. No outside material.",
-   "claimIds": [],
-   "reconstruction": "Generic leaf litter.",
-   "author": "Made by script for this project",
-   "reviewer": null,
-   "approval": "placeholder, not for public release"
-  },
-  {
-   "id": "terrain",
-   "version": 1,
-   "type": "terrain",
-   "region": "fa-hien-lena",
-   "files": [
-    {
-     "path": "game/public/assets/terrain.bin",
-     "bytes": 33282,
-     "sha256": "33ca2e86ee50ad331865461d91979f3dc8bb679efba3b8a2ff6ec1e22983e34e"
+      "id": "forest-kit",
+      "version": 1,
+      "type": "vegetation",
+      "region": "fa-hien-lena",
+      "files": [
+        {
+          "path": "game/retired/assets/forest.glb",
+          "bytes": 470488,
+          "sha256": "c057f78975e121f97ac98ec646ba36ac9d63e0752ec7ed8dbcb43f78775f5b99"
+        }
+      ],
+      "source": "tools/blender/build_assets.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [],
+      "reconstruction": "Generic lowland rainforest shapes, not identified species.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "placeholder, not for public release",
+      "retired": true
     },
     {
-     "path": "game/public/assets/terrain.json",
-     "bytes": 983,
-     "sha256": "1740fd2cf0174ec5d17efe63db40a8bce966cb268225bda1dab0b04cb1b33a58"
-    }
-   ],
-   "source": "tools/terrain/build_terrain.py",
-   "rights": "Terrain Tiles (Mapzen, AWS Open Data); SRTM courtesy of the U.S. Geological Survey. Credit is shown on the page. Confirm the wording before release.",
-   "claimIds": [
-    "cave-location"
-   ],
-   "reconstruction": "Modern ground surface at about 30 m, not the ancient one. The level floor and the ridge behind the cliff are added by hand.",
-   "author": "Made by script for this project",
-   "reviewer": null,
-   "approval": "placeholder, not for public release"
-  },
-  {
-   "id": "sound",
-   "version": 2,
-   "type": "audio",
-   "region": "fa-hien-lena",
-   "files": [
-    {
-     "path": "game/public/assets/forest.m4a",
-     "bytes": 196821,
-     "sha256": "61bec75f5e9bf69adccfe3e02293c1949b7fb6cc5d71fad4a7c540a2925db229"
-    }
-   ],
-   "source": "tools/audio/build_audio.py",
-   "rights": "Made for this project. No outside material.",
-   "claimIds": [],
-   "reconstruction": "Synthetic forest sound. No recording was used.",
-   "author": "Made by script for this project",
-   "reviewer": null,
-   "approval": "placeholder, not for public release"
-  },
-  {
-   "id": "voices",
-   "version": 1,
-   "type": "audio",
-   "region": "archive, fa-hien-lena",
-   "files": [
-    {
-     "path": "game/public/assets/voice-archive-welcome.m4a",
-     "bytes": 139512,
-     "sha256": "e117d9f4029bcd6940ff55c1744d1d1b52fd5d4bb7d8d6714dd979faaf31470d"
+      "id": "dig-kit",
+      "version": 1,
+      "type": "props",
+      "region": "fa-hien-lena",
+      "files": [
+        {
+          "path": "game/retired/assets/dig.glb",
+          "bytes": 45208,
+          "sha256": "46bd7f6788c9bea3ef84595235c4e550f844b829b103ce39b229b2360b8ca54e"
+        }
+      ],
+      "source": "tools/blender/build_assets.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [],
+      "reconstruction": "Invented dig. It shows no real trench or find.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "placeholder, not for public release",
+      "retired": true
     },
     {
-     "path": "game/public/assets/voice-archive-send.m4a",
-     "bytes": 77713,
-     "sha256": "37af6a272d7907a57f05307cb9f6d31cd5c4ce05df4c6a8749bfbb388c205cb2"
+      "id": "explorer",
+      "version": 1,
+      "type": "character",
+      "region": "fa-hien-lena",
+      "files": [
+        {
+          "path": "game/retired/assets/explorer.glb",
+          "bytes": 112992,
+          "sha256": "6f7947757fcbf550e80cd041f8a1935b0a2bded6c692740687f021bb6fc73582"
+        }
+      ],
+      "source": "tools/blender/build_assets.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [],
+      "reconstruction": "Fictional modern explorer. Skin and face are stand-ins.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "placeholder, not for public release",
+      "retired": true
     },
     {
-     "path": "game/public/assets/voice-cave-welcome.m4a",
-     "bytes": 93059,
-     "sha256": "0d9a82ca232f3edd1747e34d58019d588c021876dc9b2511599ac932e382c755"
+      "id": "guide",
+      "version": 1,
+      "type": "character",
+      "region": "fa-hien-lena",
+      "files": [
+        {
+          "path": "game/retired/assets/guide.glb",
+          "bytes": 107632,
+          "sha256": "4e31df687d98b98cf97c2cc029c79ae00e410337da01a6ad96059648f4bdb663"
+        }
+      ],
+      "source": "tools/blender/build_assets.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [],
+      "reconstruction": "Fictional modern guide. Skin and face are stand-ins.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "placeholder, not for public release",
+      "retired": true
     },
     {
-     "path": "game/public/assets/voice-cave-doubt.m4a",
-     "bytes": 75787,
-     "sha256": "2ad28b6526afd50753bf7b949736ae5a74ceb3483f489d02265a97edbe00705e"
-    }
-   ],
-   "source": "assets-source/voice, tools/audio/build_voice.py",
-   "rights": "Computer-made speech from ElevenLabs, model eleven_v4, on the owner's Pro plan, 29 December 2026. Voices: Natraj (Cgwq6eFJ3x2WzAvRye51) for the guide, Anya (fBJDfBxPazPKo9oZ1P8t) for the archivist. The terms for public use are not checked yet.",
-   "claimIds": [
-    "cave-location",
-    "early-occupation",
-    "rainforest-hunting",
-    "bone-tools"
-   ],
-   "reconstruction": "Computer-made modern Sinhala, read by voices that were not made for Sinhala. The people are invented. It does not show how anyone spoke in the past.",
-   "author": "Made with ElevenLabs for this project",
-   "reviewer": null,
-   "approval": "draft, not for public release. A Sinhala speaker must review the words and the pronunciation."
-  },
-  {
-   "id": "archive-room",
-   "version": 1,
-   "type": "environment",
-   "region": "archive",
-   "files": [
+      "id": "ground",
+      "version": 1,
+      "type": "texture",
+      "region": "fa-hien-lena",
+      "files": [
+        {
+          "path": "game/retired/assets/ground_color.webp",
+          "bytes": 126394,
+          "sha256": "0827c78991f57d719d6b7711673a52a4d85a43e90fb9b9495484de00bd8f79e1"
+        },
+        {
+          "path": "game/retired/assets/ground_normal.webp",
+          "bytes": 186254,
+          "sha256": "bfb7bd4762ceb2a050c815b1b9932d77e2194ea256f5a188bc91d7b60296671c"
+        }
+      ],
+      "source": "tools/blender/textures.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [],
+      "reconstruction": "Generic leaf litter.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "placeholder, not for public release",
+      "retired": true
+    },
     {
-     "path": "game/public/assets/archive.glb",
-     "bytes": 192112,
-     "sha256": "0a17ba522631489bd5ac0a42e75640a09515c0689b5db22f9381f2f3c4c928e6"
-    }
-   ],
-   "source": "tools/blender/build_assets.py",
-   "rights": "Made for this project. The outline on the wall is Natural Earth 1:50m land, public domain.",
-   "claimIds": [
-    "modern-coastline"
-   ],
-   "reconstruction": "Invented present-day room. The palm leaves, drawing and record boxes are stand-ins and copy no real document.",
-   "author": "Made by script for this project",
-   "reviewer": null,
-   "approval": "placeholder, not for public release"
-  },
-  {
-   "id": "shore-kit",
-   "version": 1,
-   "type": "environment",
-   "region": "shore",
-   "files": [
+      "id": "terrain",
+      "version": 1,
+      "type": "terrain",
+      "region": "fa-hien-lena",
+      "files": [
+        {
+          "path": "game/retired/assets/terrain.bin",
+          "bytes": 33282,
+          "sha256": "33ca2e86ee50ad331865461d91979f3dc8bb679efba3b8a2ff6ec1e22983e34e"
+        },
+        {
+          "path": "game/retired/assets/terrain.json",
+          "bytes": 983,
+          "sha256": "1740fd2cf0174ec5d17efe63db40a8bce966cb268225bda1dab0b04cb1b33a58"
+        }
+      ],
+      "source": "tools/terrain/build_terrain.py",
+      "rights": "Terrain Tiles (Mapzen, AWS Open Data); SRTM courtesy of the U.S. Geological Survey. Credit is shown on the page. Confirm the wording before release.",
+      "claimIds": [
+        "cave-location"
+      ],
+      "reconstruction": "Modern ground surface at about 30 m, not the ancient one. The level floor and the ridge behind the cliff are added by hand.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "placeholder, not for public release",
+      "retired": true
+    },
     {
-     "path": "game/public/assets/shore.glb",
-     "bytes": 462868,
-     "sha256": "be6ebccdaebc0bd9a82b47e6f256ee59e9c2e1b977c223ded3e20ee5a63e1ba3"
-    }
-   ],
-   "source": "tools/blender/build_assets.py",
-   "rights": "Made for this project. No outside material.",
-   "claimIds": [
-    "tambapanni-landing"
-   ],
-   "reconstruction": "Invented. The chronicles do not describe the ship, the buildings or the objects closely enough to copy them, and the landing place is unknown. The palms are not an identified species.",
-   "author": "Made by script for this project",
-   "reviewer": null,
-   "approval": "placeholder, not for public release"
-  },
-  {
-   "id": "vijaya-followers",
-   "version": 1,
-   "type": "character",
-   "region": "shore",
-   "files": [
+      "id": "sound",
+      "version": 2,
+      "type": "audio",
+      "region": "fa-hien-lena",
+      "files": [
+        {
+          "path": "game/public/assets/forest.m4a",
+          "bytes": 196821,
+          "sha256": "61bec75f5e9bf69adccfe3e02293c1949b7fb6cc5d71fad4a7c540a2925db229"
+        }
+      ],
+      "source": "tools/audio/build_audio.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [],
+      "reconstruction": "Synthetic forest sound. No recording was used.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "placeholder, not for public release"
+    },
     {
-     "path": "game/public/assets/follower.glb",
-     "bytes": 94352,
-     "sha256": "179c890e28836e438cf88af4dbb103b0ea5b424996e8038e7f68318c647079ed"
-    }
-   ],
-   "source": "tools/blender/build_assets.py",
-   "rights": "Made for this project. No outside material.",
-   "claimIds": [
-    "exile-both",
-    "dipavamsa-first-town",
-    "mahavamsa-red-hands"
-   ],
-   "reconstruction": "Figures from a story. The face is a stand-in shared by everyone, and the wrapped cloth is a guess. The reddened hands are from both chronicles.",
-   "author": "Made by script for this project",
-   "reviewer": null,
-   "approval": "placeholder, not for public release"
-  },
-  {
-   "id": "vijaya",
-   "version": 1,
-   "type": "character",
-   "region": "shore",
-   "files": [
+      "id": "voices",
+      "version": 1,
+      "type": "audio",
+      "region": "archive, fa-hien-lena",
+      "files": [
+        {
+          "path": "game/retired/assets/voice-archive-welcome.m4a",
+          "bytes": 139512,
+          "sha256": "e117d9f4029bcd6940ff55c1744d1d1b52fd5d4bb7d8d6714dd979faaf31470d"
+        },
+        {
+          "path": "game/retired/assets/voice-archive-send.m4a",
+          "bytes": 77713,
+          "sha256": "37af6a272d7907a57f05307cb9f6d31cd5c4ce05df4c6a8749bfbb388c205cb2"
+        },
+        {
+          "path": "game/retired/assets/voice-cave-welcome.m4a",
+          "bytes": 93059,
+          "sha256": "0d9a82ca232f3edd1747e34d58019d588c021876dc9b2511599ac932e382c755"
+        },
+        {
+          "path": "game/retired/assets/voice-cave-doubt.m4a",
+          "bytes": 75787,
+          "sha256": "2ad28b6526afd50753bf7b949736ae5a74ceb3483f489d02265a97edbe00705e"
+        }
+      ],
+      "source": "assets-source/voice, tools/audio/build_voice.py",
+      "rights": "Computer-made speech from ElevenLabs, model eleven_v4, on the owner's Pro plan, 29 December 2026. Voices: Natraj (Cgwq6eFJ3x2WzAvRye51) for the guide, Anya (fBJDfBxPazPKo9oZ1P8t) for the archivist. The terms for public use are not checked yet.",
+      "claimIds": [
+        "cave-location",
+        "early-occupation",
+        "rainforest-hunting",
+        "bone-tools"
+      ],
+      "reconstruction": "Computer-made modern Sinhala, read by voices that were not made for Sinhala. The people are invented. It does not show how anyone spoke in the past.",
+      "author": "Made with ElevenLabs for this project",
+      "reviewer": null,
+      "approval": "draft, not for public release. A Sinhala speaker must review the words and the pronunciation.",
+      "retired": true
+    },
     {
-     "path": "game/public/assets/vijaya.glb",
-     "bytes": 86484,
-     "sha256": "d67a84cd3504c45e088b8f220a99f6e35cfd9ceeac42e2e7d5741bb1aa7f6fe2"
-    }
-   ],
-   "source": "tools/blender/build_assets.py",
-   "rights": "Made for this project. No outside material.",
-   "claimIds": [
-    "lineage-mahavamsa",
-    "lineage-dipavamsa"
-   ],
-   "reconstruction": "Figure from a story, not a portrait. No likeness of Vijaya is known to us. The face is the shared stand-in, and the clothes are a guess.",
-   "author": "Made by script for this project",
-   "reviewer": null,
-   "approval": "placeholder, not for public release"
-  },
-  {
-   "id": "kuvanna",
-   "version": 1,
-   "type": "character",
-   "region": "shore",
-   "files": [
+      "id": "archive-room",
+      "version": 1,
+      "type": "environment",
+      "region": "archive",
+      "files": [
+        {
+          "path": "game/retired/assets/archive.glb",
+          "bytes": 192112,
+          "sha256": "0a17ba522631489bd5ac0a42e75640a09515c0689b5db22f9381f2f3c4c928e6"
+        }
+      ],
+      "source": "tools/blender/build_assets.py",
+      "rights": "Made for this project. The outline on the wall is Natural Earth 1:50m land, public domain.",
+      "claimIds": [
+        "modern-coastline"
+      ],
+      "reconstruction": "Invented present-day room. The palm leaves, drawing and record boxes are stand-ins and copy no real document.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "placeholder, not for public release",
+      "retired": true
+    },
     {
-     "path": "game/public/assets/kuvanna.glb",
-     "bytes": 84920,
-     "sha256": "38d9deb79acbfbbadc615f8fcafdbee1c56bf0dce67cb75363301df561b43e1c"
-    }
-   ],
-   "source": "tools/blender/build_assets.py",
-   "rights": "Made for this project. No outside material.",
-   "claimIds": [
-    "kuvanna-meeting"
-   ],
-   "reconstruction": "Figure from a story, not a portrait. The face is the shared stand-in, and the clothes are a guess. Not matched with any modern community.",
-   "author": "Made by script for this project",
-   "reviewer": null,
-   "approval": "placeholder, not for public release"
-  },
-  {
-   "id": "sea-sound",
-   "version": 1,
-   "type": "audio",
-   "region": "shore",
-   "files": [
+      "id": "shore-kit",
+      "version": 1,
+      "type": "environment",
+      "region": "shore",
+      "files": [
+        {
+          "path": "game/retired/assets/shore.glb",
+          "bytes": 462868,
+          "sha256": "be6ebccdaebc0bd9a82b47e6f256ee59e9c2e1b977c223ded3e20ee5a63e1ba3"
+        }
+      ],
+      "source": "tools/blender/build_assets.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [
+        "tambapanni-landing"
+      ],
+      "reconstruction": "Invented. The chronicles do not describe the ship, the buildings or the objects closely enough to copy them, and the landing place is unknown. The palms are not an identified species.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "placeholder, not for public release",
+      "retired": true
+    },
     {
-     "path": "game/public/assets/sea.m4a",
-     "bytes": 191601,
-     "sha256": "f440d946718ac3132102b637d6a24f42acf9e04cbb7461a1af63264343a178ac"
+      "id": "vijaya-followers",
+      "version": 1,
+      "type": "character",
+      "region": "shore",
+      "files": [
+        {
+          "path": "game/retired/assets/follower.glb",
+          "bytes": 94352,
+          "sha256": "179c890e28836e438cf88af4dbb103b0ea5b424996e8038e7f68318c647079ed"
+        }
+      ],
+      "source": "tools/blender/build_assets.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [
+        "exile-both",
+        "dipavamsa-first-town",
+        "mahavamsa-red-hands"
+      ],
+      "reconstruction": "Figures from a story. The face is a stand-in shared by everyone, and the wrapped cloth is a guess. The reddened hands are from both chronicles.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "placeholder, not for public release",
+      "retired": true
+    },
+    {
+      "id": "vijaya",
+      "version": 1,
+      "type": "character",
+      "region": "shore",
+      "files": [
+        {
+          "path": "game/retired/assets/vijaya.glb",
+          "bytes": 86484,
+          "sha256": "d67a84cd3504c45e088b8f220a99f6e35cfd9ceeac42e2e7d5741bb1aa7f6fe2"
+        }
+      ],
+      "source": "tools/blender/build_assets.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [
+        "lineage-mahavamsa",
+        "lineage-dipavamsa"
+      ],
+      "reconstruction": "Figure from a story, not a portrait. No likeness of Vijaya is known to us. The face is the shared stand-in, and the clothes are a guess.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "placeholder, not for public release",
+      "retired": true
+    },
+    {
+      "id": "kuvanna",
+      "version": 1,
+      "type": "character",
+      "region": "shore",
+      "files": [
+        {
+          "path": "game/retired/assets/kuvanna.glb",
+          "bytes": 84920,
+          "sha256": "38d9deb79acbfbbadc615f8fcafdbee1c56bf0dce67cb75363301df561b43e1c"
+        }
+      ],
+      "source": "tools/blender/build_assets.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [
+        "kuvanna-meeting"
+      ],
+      "reconstruction": "Figure from a story, not a portrait. The face is the shared stand-in, and the clothes are a guess. Not matched with any modern community.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "placeholder, not for public release",
+      "retired": true
+    },
+    {
+      "id": "sea-sound",
+      "version": 1,
+      "type": "audio",
+      "region": "shore",
+      "files": [
+        {
+          "path": "game/public/assets/sea.m4a",
+          "bytes": 191601,
+          "sha256": "f440d946718ac3132102b637d6a24f42acf9e04cbb7461a1af63264343a178ac"
+        }
+      ],
+      "source": "tools/audio/build_audio.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [],
+      "reconstruction": "Made from filtered noise. It is not a recording of any place.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "placeholder, not for public release"
+    },
+    {
+      "id": "guide-2",
+      "version": 1,
+      "type": "character",
+      "region": "library",
+      "files": [
+        {
+          "path": "game/public/assets/guide.glb",
+          "bytes": 267916,
+          "sha256": "2394e7f8ca0dce624f284ede5db99fb482abf8bef6a9b790131f34ee7dd2b624"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "Body by Quaternius, CC0 1.0. Face shape, hair, clothes and jewellery made for this project.",
+      "claimIds": [],
+      "reconstruction": "A present-day person, invented.",
+      "author": "Quaternius (body), this project (everything else)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-base-characters"
+      ]
+    },
+    {
+      "id": "visitor",
+      "version": 1,
+      "type": "character",
+      "region": "library",
+      "files": [
+        {
+          "path": "game/public/assets/visitor.glb",
+          "bytes": 247544,
+          "sha256": "f9845eba4d9189dfa4e10d245324739f167fa5f6f5d64336622838ed2c6b196c"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "Body by Quaternius, CC0 1.0. Face shape, hair, clothes and jewellery made for this project.",
+      "claimIds": [],
+      "reconstruction": "A present-day person, invented.",
+      "author": "Quaternius (body), this project (everything else)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-base-characters"
+      ]
+    },
+    {
+      "id": "young-vijaya",
+      "version": 1,
+      "type": "character",
+      "region": "landing",
+      "files": [
+        {
+          "path": "game/public/assets/vijaya.glb",
+          "bytes": 290808,
+          "sha256": "36e713df77c995f59e82b335fc2ed272f482716f7158d77b640e9c7bf9ee2c24"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "Body by Quaternius, CC0 1.0. Face shape, hair, clothes and jewellery made for this project.",
+      "claimIds": [],
+      "reconstruction": "Invented. We know no picture of these people from their own time.",
+      "author": "Quaternius (body), this project (everything else)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-base-characters"
+      ]
+    },
+    {
+      "id": "holy-man",
+      "version": 1,
+      "type": "character",
+      "region": "landing",
+      "files": [
+        {
+          "path": "game/public/assets/holyman.glb",
+          "bytes": 282128,
+          "sha256": "626ca6cd3fbead3f5a65de8e64244b77cfeb64f099b36707e5b7b192907742b9"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "Body by Quaternius, CC0 1.0. Face shape, hair, clothes and jewellery made for this project.",
+      "claimIds": [],
+      "reconstruction": "Invented. We know no picture of these people from their own time.",
+      "author": "Quaternius (body), this project (everything else)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-base-characters"
+      ]
+    },
+    {
+      "id": "companion-1",
+      "version": 1,
+      "type": "character",
+      "region": "landing",
+      "files": [
+        {
+          "path": "game/public/assets/follower1.glb",
+          "bytes": 263976,
+          "sha256": "9a9b398f05bd8fb513c087c0c57e45f6463233274fa3022a7f4be33c362e5242"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "Body by Quaternius, CC0 1.0. Face shape, hair, clothes and jewellery made for this project.",
+      "claimIds": [],
+      "reconstruction": "Invented. We know no picture of these people from their own time.",
+      "author": "Quaternius (body), this project (everything else)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-base-characters"
+      ]
+    },
+    {
+      "id": "companion-2",
+      "version": 1,
+      "type": "character",
+      "region": "landing",
+      "files": [
+        {
+          "path": "game/public/assets/follower2.glb",
+          "bytes": 278400,
+          "sha256": "7963e3083986196a16131d5661fffe794c09afaf13b7adf837f93052e7036e92"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "Body by Quaternius, CC0 1.0. Face shape, hair, clothes and jewellery made for this project.",
+      "claimIds": [],
+      "reconstruction": "Invented. We know no picture of these people from their own time.",
+      "author": "Quaternius (body), this project (everything else)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-base-characters"
+      ]
+    },
+    {
+      "id": "companion-3",
+      "version": 1,
+      "type": "character",
+      "region": "landing",
+      "files": [
+        {
+          "path": "game/public/assets/follower3.glb",
+          "bytes": 242328,
+          "sha256": "4d1a99513ae67f0b0076fbde06fdb723fe1947291e5c95591a0c514b9e126b1e"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "Body by Quaternius, CC0 1.0. Face shape, hair, clothes and jewellery made for this project.",
+      "claimIds": [],
+      "reconstruction": "Invented. We know no picture of these people from their own time.",
+      "author": "Quaternius (body), this project (everything else)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-base-characters"
+      ]
+    },
+    {
+      "id": "companion-4",
+      "version": 1,
+      "type": "character",
+      "region": "landing",
+      "files": [
+        {
+          "path": "game/public/assets/follower4.glb",
+          "bytes": 234356,
+          "sha256": "6ca02a917885bcdcbcf819b60da1f64fb0f567ce036ee146d21238b1bbb88f55"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "Body by Quaternius, CC0 1.0. Face shape, hair, clothes and jewellery made for this project.",
+      "claimIds": [],
+      "reconstruction": "Invented. We know no picture of these people from their own time.",
+      "author": "Quaternius (body), this project (everything else)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-base-characters"
+      ]
+    },
+    {
+      "id": "companion-5",
+      "version": 1,
+      "type": "character",
+      "region": "landing",
+      "files": [
+        {
+          "path": "game/public/assets/follower5.glb",
+          "bytes": 247260,
+          "sha256": "0019b4ab2a3fc5637366a6200b41f62ce2c73f914a3af18a8da17eb4625d3fbe"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "Body by Quaternius, CC0 1.0. Face shape, hair, clothes and jewellery made for this project.",
+      "claimIds": [],
+      "reconstruction": "Invented. We know no picture of these people from their own time.",
+      "author": "Quaternius (body), this project (everything else)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-base-characters"
+      ]
+    },
+    {
+      "id": "movements",
+      "version": 1,
+      "type": "animation",
+      "region": "all",
+      "files": [
+        {
+          "path": "game/public/assets/moves_m.glb",
+          "bytes": 857064,
+          "sha256": "8fd11503ff8642f4cb51f601334fa7cff3e2e36bf25f4c39614a1e609055cc61"
+        },
+        {
+          "path": "game/public/assets/moves_f.glb",
+          "bytes": 857028,
+          "sha256": "1b526ce225f8edc9e7d243b3e8728c8984a02d6fda845f061ddc97f6e9dca49b"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "CC0 1.0 for the library's movements. The others were made for this project.",
+      "claimIds": [],
+      "reconstruction": "Not a claim about the past.",
+      "author": "Quaternius (most movements), this project (the rest)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-animation-library"
+      ]
+    },
+    {
+      "id": "history-room",
+      "version": 1,
+      "type": "environment",
+      "region": "library",
+      "files": [
+        {
+          "path": "game/public/assets/library.glb",
+          "bytes": 993604,
+          "sha256": "03fc5ff3aad5bb6f6594215157636eb4a6e13c74993cf4e4560aaf5c9c2e3454"
+        }
+      ],
+      "source": "tools/blender/build_story.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [],
+      "reconstruction": "A modern room, invented.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "waiting for the owner"
+    },
+    {
+      "id": "ship",
+      "version": 1,
+      "type": "prop",
+      "region": "landing",
+      "files": [
+        {
+          "path": "game/public/assets/ship.glb",
+          "bytes": 134564,
+          "sha256": "52233d6410a6cfe36ac9b0cf9ff1978103d5968a994a085a1619b9c65a5e27db"
+        }
+      ],
+      "source": "tools/blender/build_story.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [],
+      "reconstruction": "Invented. The books do not describe the ship.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "waiting for the owner"
+    },
+    {
+      "id": "coast-plants",
+      "version": 1,
+      "type": "vegetation",
+      "region": "landing",
+      "files": [
+        {
+          "path": "game/public/assets/nature.glb",
+          "bytes": 357228,
+          "sha256": "b4632a5463faee03289748f82165d5d14245f458f6010152b660594122bbf668"
+        }
+      ],
+      "source": "tools/blender/build_story.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [],
+      "reconstruction": "Simple shapes. Not a survey of the plants of that time or place.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "waiting for the owner"
+    },
+    {
+      "id": "camp",
+      "version": 1,
+      "type": "prop",
+      "region": "landing",
+      "files": [
+        {
+          "path": "game/public/assets/camp.glb",
+          "bytes": 132184,
+          "sha256": "832ab73d132f774a2e1152287968ddae8dff5ae9dd8be64b045cb37166d6b44d"
+        }
+      ],
+      "source": "tools/blender/build_story.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [],
+      "reconstruction": "Invented. The books do not describe the camp.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "waiting for the owner"
+    },
+    {
+      "id": "animals",
+      "version": 1,
+      "type": "character",
+      "region": "landing",
+      "files": [
+        {
+          "path": "game/public/assets/animals.glb",
+          "bytes": 32540,
+          "sha256": "d279f2523abb199b40fe00956af6b9a441fb4e5eb1055ac974cbc3c633b997de"
+        }
+      ],
+      "source": "tools/blender/build_story.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [],
+      "reconstruction": "The dog is told of in Mahavamsa VII. Its look, the birds and the butterflies are invented.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "waiting for the owner"
     }
-   ],
-   "source": "tools/audio/build_audio.py",
-   "rights": "Made for this project. No outside material.",
-   "claimIds": [],
-   "reconstruction": "Made from filtered noise. It is not a recording of any place.",
-   "author": "Made by script for this project",
-   "reviewer": null,
-   "approval": "placeholder, not for public release"
-  }
- ]
+  ],
+  "packs": [
+    {
+      "id": "universal-base-characters",
+      "file": "Universal Base Characters[Standard].zip",
+      "source": "https://quaternius.itch.io/universal-base-characters",
+      "author": "Quaternius",
+      "rights": "CC0 1.0",
+      "sha256": "8b1e799844051f6606b4239600895f0cee493cb5dc724abb37a1297c90bd1287",
+      "note": "Not kept in this repository. Download it again to rebuild the people."
+    },
+    {
+      "id": "universal-animation-library",
+      "file": "Universal Animation Library[Standard].zip",
+      "source": "https://quaternius.itch.io/universal-animation-library",
+      "author": "Quaternius",
+      "rights": "CC0 1.0",
+      "sha256": "cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724",
+      "note": "Not kept in this repository. Download it again to rebuild the movements."
+    }
+  ]
 }

@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { regionFiles } from "./files";
-import { presets, type MissionFile, type Preset, type Quality, type RegionId } from "./types";
+import { presets, type Mood, type Preset, type Quality, type RegionId, type Thing } from "./types";
 
 export type Assets = { models: Record<string, GLTF>; textures: Record<string, THREE.Texture>; json: Record<string, unknown>; data: Record<string, ArrayBuffer> };
 
@@ -12,7 +12,7 @@ export async function loadAssets(region: RegionId, base: string, signal: AbortSi
   const total = list.reduce((a, [, size]) => a + size, 0);
   let done = 0;
   const get = async (name: string) => {
-    const res = await fetch(`${base}assets/${name}`, { signal });
+    const res = await fetch(`${base}${name.endsWith(".json") ? "data" : "assets"}/${name}`, { signal });
     if (!res.ok) throw new Error(`${name}: ${res.status}`);
     if (!res.body) return res.arrayBuffer();
     const chunks: Uint8Array[] = [];
@@ -56,18 +56,17 @@ export abstract class Region {
   /** A light mesh that stops the player and the camera. It is not drawn. */
   abstract readonly collider: THREE.Mesh;
   abstract readonly cameraDistance: number;
+  /** Where the camera aims, above the player's feet. */
+  readonly eyeHeight: number = 1.55;
   /** How far from the centre the player can walk. */
   readonly edge: number = 95;
-  /** Trunks, tables and people, as circles. */
+  /** Trunks and people, as circles. */
   readonly solid: { x: number; z: number; r: number; off?: boolean }[] = [];
   /** Water that is too deep to walk in. */
   deep(_x: number, _z: number) { return false; }
-  /** Things that are there in only one telling. */
-  private readonly told: { telling: string; object: THREE.Object3D; solid: { off?: boolean } }[] = [];
-  readonly markers = new Map<string, THREE.Object3D>();
   protected preset: Preset = presets.medium;
-  /** For people who ask their computer for less movement. */
-  protected readonly still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /** For players who want less movement. */
+  still = false;
 
   constructor(protected readonly a: Assets, readonly sun: THREE.DirectionalLight | THREE.SpotLight) {
     this.scene.add(sun, sun.target);
@@ -88,54 +87,43 @@ export abstract class Region {
     ground.material.dispose();
   }
 
-  /** Adds a person or a thing that stops the player. With a telling, it is only there in that telling. */
-  place(object: THREE.Object3D, r: number, telling?: string) {
-    const solid = { x: object.position.x, z: object.position.z, r, off: false };
-    this.solid.push(solid);
-    this.scene.add(object);
-    if (telling) this.told.push({ telling, object, solid });
-  }
-  tell(telling: string | undefined) {
-    for (const t of this.told) { t.object.visible = t.telling === telling; t.solid.off = !t.object.visible; }
-  }
+  /** Where a thing of the mission stands, and its model. `shown` hides what was picked up. */
+  readonly things = new Map<string, { data: Thing; at: THREE.Vector3; model: THREE.Object3D | null }>();
+  /** The place that shots and people can be measured from, besides people. Only the shore has a ship. */
+  readonly ship: THREE.Object3D | null = null;
+  /** The part of the ship that tilts with the waves. People on board belong to it. */
+  readonly boards: THREE.Object3D | null = null;
+  /** Steering, only at sea. Says what just happened. */
+  steer(_steer: number, _dt: number): "good" | "side" | "land" | null { return null; }
+  /** For the helmsman, in radians: where the light on the shore lies, and where the next great wave comes from. More than 0 is to the right. */
+  helm(): { light: number; wave: number | null } { return { light: 0, wave: null }; }
+  /** Height of the deck above the middle of the ship. */
+  deck(_z: number) { return 0; }
+  /** Changes light, sky and sea. */
+  mood(_m: Mood, _atOnce: boolean) {}
+  /** Something that a scene asks for by name. */
+  event(_name: string) {}
+  /** Shows the parts of the camp that are built, at the chosen place. */
+  camp(_place: string | null, _built: string[]): void {}
+  /** Makes the place fit a step, whatever a scene moved before. */
+  settle(_step: string) {}
 
-  protected glow(x: number, z: number): THREE.Object3D[] {
-    const lamp = new THREE.PointLight(0xffc27a, 60, 24, 1.8);
-    lamp.position.set(x - 0.3, 2.1, z);
-    const glow = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.28, 0.15), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 3.6, 2) }));
-    glow.position.set(x - 0.04, 2.0, z);
-    return [lamp, glow];
-  }
-
-  protected props(mission: MissionFile, kit = this.a.models.dig) {
-    for (const p of mission.props) {
-      const o = kit.scene.getObjectByName(p.asset);
-      if (!o) throw new Error(`No model "${p.asset}"`);
-      const holder = new THREE.Group();
-      holder.add(o.clone());
-      holder.position.set(p.x, this.height(p.x, p.z), p.z);
-      holder.rotation.y = THREE.MathUtils.degToRad(p.heading);
-      holder.traverse((m) => { m.castShadow = m.receiveShadow = true; });
-      this.place(holder, p.radius, p.telling);
-      if (p.light) this.scene.add(...this.glow(p.x, p.z));
+  protected put(kit: THREE.Object3D, list: Thing[]) {
+    for (const data of list) {
+      const at = new THREE.Vector3(data.x, this.height(data.x, data.z) + (data.y ?? 0), data.z);
+      let model: THREE.Object3D | null = null;
+      if (data.model) {
+        const o = kit.getObjectByName(data.model);
+        if (!o) throw new Error(`No model "${data.model}"`);
+        model = new THREE.Group();
+        model.add(o.clone());
+        model.position.copy(at);
+        model.rotation.y = THREE.MathUtils.degToRad(data.heading ?? 0);
+        model.traverse((m) => { m.castShadow = m.receiveShadow = true; });
+        this.scene.add(model);
+      }
+      this.things.set(data.id, { data, at, model });
     }
-  }
-
-  /** A small light above each piece of evidence and each person. The mission decides which ones show. */
-  protected mark(mission: MissionFile) {
-    const geometry = new THREE.OctahedronGeometry(0.09);
-    const material = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.6, 0.5), fog: false });
-    const add = (id: string, x: number, y: number, z: number) => {
-      const m = new THREE.Mesh(geometry, material);
-      m.position.set(x, y, z);
-      m.visible = false;
-      this.scene.add(m);
-      this.markers.set(id, m);
-    };
-    for (const e of mission.evidence) add(e.id, e.x, e.y + 0.4, e.z);
-    if (mission.tellings) { const { id, x, y, z } = mission.tellings.stand; add(id, x, y + 0.4, z); }
-    for (const p of mission.people) if (!p.silent) add(p.id, p.x, this.height(p.x, p.z) + 2.15, p.z);
-    for (const s of mission.steps) if (s.kind === "reach") add(s.id, s.x, this.height(s.x, s.z) + 2.2, s.z);
   }
 
   setQuality(q: Quality) {
@@ -149,9 +137,7 @@ export abstract class Region {
     }
   }
 
-  update(seconds: number, _focus: THREE.Vector3, _eye: THREE.Vector3) {
-    if (!this.still) for (const m of this.markers.values()) m.rotation.y = seconds;
-  }
+  abstract update(seconds: number, dt: number, focus: THREE.Vector3, eye: THREE.Vector3): void;
 
   dispose() {
     const done = new Set<{ dispose(): void }>();

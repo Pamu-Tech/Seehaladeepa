@@ -3,9 +3,8 @@ import type { RegionId } from "./types";
 /** Sizes of every asset, filled in when the game is built. */
 declare const __ASSETS__: Record<string, number>;
 const regions: Record<RegionId, string[]> = {
-  archive: ["archive.glb", "explorer.glb", "guide.glb"],
-  shore: ["shore.glb", "forest.glb", "explorer.glb", "guide.glb", "follower.glb", "vijaya.glb", "kuvanna.glb", "ground_color.webp", "ground_normal.webp"],
-  "fa-hien-lena": ["shelter.glb", "forest.glb", "dig.glb", "explorer.glb", "guide.glb", "ground_color.webp", "ground_normal.webp", "terrain.bin", "terrain.json"],
+  library: ["map.json", "library.glb", "guide.glb", "visitor.glb", "moves_m.glb", "moves_f.glb", "ship.glb"],
+  landing: ["ship.glb", "nature.glb", "camp.glb", "animals.glb", "vijaya.glb", "holyman.glb", "follower1.glb", "follower2.glb", "follower3.glb", "follower4.glb", "follower5.glb", "moves_m.glb"],
 };
 export function regionFiles(region: RegionId): [string, number][] {
   return regions[region].map((f) => {

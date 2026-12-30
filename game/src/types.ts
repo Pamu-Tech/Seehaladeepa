@@ -1,70 +1,76 @@
-export type Text = { text: string; claimIds: string[] };
-export type Line = { en: string; si: string; claimIds: string[]; startMs?: number; endMs?: number };
-/** `telling`: only there while the place is shown as that source tells it. */
-type Told = { telling?: string };
-export type PersonData = Told & {
-  id: string; model: string; name: string; x: number; z: number; heading: number;
-  /** A figure from a chronicle's story, and not a claim that this person lived or looked so. */
-  figure?: boolean;
-  /** Part of the scene. The player cannot talk to them. */
-  silent?: boolean;
-  /** Names of the movements, where they are not "idle" and "talk". */
-  rest?: string; speak?: string;
-};
-/** `empty`: a frame with no picture in it, and the reason. */
-export type Evidence = Told & { id: string; label: string; verb: string; x: number; y: number; z: number; look: string; empty?: string; claimIds: string[] };
-/** The ways in which one place can be shown, and where the player changes between them. */
-export type Tellings = { stand: { id: string; label: string; x: number; y: number; z: number }; prompt: string; list: { id: string; name: string; note: string; claimIds: string[] }[] };
-export type Option = { id: string; text: string; correct: boolean; feedback: string; claimIds: string[] };
-type Base = { id: string; goal: string };
+/** How far a line or a scene follows the old books. */
+export const marks = ["source", "simplified", "invented"] as const;
+export type Mark = (typeof marks)[number];
+export type V3 = [number, number, number];
+export type Mood = "room" | "voyage" | "storm" | "clear" | "evening" | "dusk";
+export type Feel = "smile" | "worry" | "raise";
+
+/** One spoken line. Without `audio` the captions run on the game's clock, and the player is told that the voice is missing. */
+export type Line = { who: string; si: string; en: string; mark: Mark; claimIds: string[]; audio?: string; feel?: Feel };
+/** One camera move. `on` measures from a person or from the ship (x to its left, z ahead), and not from the world's centre. */
+export type Shot = { seconds: number; from: V3; to?: V3; look: V3; lookTo?: V3; lens?: number; on?: string };
+/** Something that happens at a moment in a scene. A person walks to `to`, plays a movement or turns, or the place reacts to an `event`. */
+export type Act = { at: number; who?: string; play?: string; to?: [number, number]; seconds?: number; heading?: number; feel?: Feel; event?: string; mood?: Mood };
+export type Scene = { id: string; title: string; about: string; mark: Mark; claimIds: string[]; shots: Shot[]; lines: (Line & { at: number })[]; acts: Act[] };
+
+/** Where someone is. `on: "ship"` counts from the middle of the ship's deck, and `on: "camp"` from the camp that the player chose. */
+export type Place = { x: number; z: number; heading: number; play?: string; on?: "ship" | "camp" };
+export type PersonData = { id: string; model: string; moves: "m" | "f"; name: string; /** Told of in a book, or invented for the game. */ figure: boolean };
+/** Something that the player can open, use, pick up or stand at. `look` names a model in the place's kit. */
+export type Thing = { id: string; label: string; verb: string; x: number; z: number; y?: number; reach?: number; model?: string; heading?: number; card?: Card };
+export type Card = { title: string; kind: string; tells: string; note: string; claimIds: string[]; after: Line[] };
+
+type Base = { id: string; goal: string; say?: Line[]; after?: Line[]; hint?: { seconds: number; line?: Line; text?: string }; mood?: Mood; /** Who stands where from now on. Null takes someone away. */ people?: Record<string, Place | null>; /** Found when the step is done. */ gives?: string };
 export type Step = Base &
   (
-    | { kind: "move" }
-    | { kind: "look" }
-    | { kind: "run" }
-    | { kind: "tell"; telling: string }
+    | { kind: "scene"; scene: string }
+    | { kind: "look" | "move" | "steer" | "card" }
+    | { kind: "open" | "gather"; things: string[] }
+    | { kind: "use"; thing: string; /** The camera looks here for a moment after the thing is used. */ view?: Shot }
+    | { kind: "help"; men: string[]; x: number; z: number; radius: number }
     | { kind: "reach"; x: number; z: number; radius: number }
-    | { kind: "talk"; person: string; lines: Line[]; audio?: string }
-    | { kind: "inspect"; items: string[] }
-    | { kind: "sort"; person: string; prompt: string; labels: { id: string; text: string }[]; items: { evidence: string; label: string; text: string; hint: string }[] }
-    | { kind: "question"; person: string; question: { text: string; options: Option[] } }
+    | { kind: "choose"; things: string[] }
+    | { kind: "build"; stages: string[] }
   );
+export type Item = { id: string; name: string; text: string; mark: Mark; claimIds: string[]; icon: string };
 export type Claim = { statement: string; assessment: string; limitations: string; sources: { title: string; url: string; locator: string }[] };
-export type RegionId = "archive" | "fa-hien-lena" | "shore";
+export type RegionId = "library" | "landing";
+
 /** A mission after `scripts/build-content.mjs` has joined it with the website's claims. */
 export type MissionFile = {
-  schemaVersion: 2;
+  schemaVersion: 3;
   id: string;
   revision: number;
   region: RegionId;
+  king: string;
+  part: number;
   title: string;
   synopsis: string;
-  place: string;
+  goals: string[];
   minutes: [number, number];
-  reconstruction: string;
-  /** An extra. It never opens or blocks another mission. */
-  optional: boolean;
-  next: string | null;
-  /** The name of the next main mission, while it is not built. */
-  soon: string | null;
-  chapter: { id: string; version: number; entry: string } | null;
-  spawn: { x: number; z: number; heading: number };
+  player: string;
+  spawn: Place;
   people: PersonData[];
-  tellings?: Tellings;
-  props: (Told & { asset: string; x: number; z: number; heading: number; radius: number; light?: boolean })[];
-  evidence: Evidence[];
+  things: Thing[];
+  items: Item[];
+  scenes: Scene[];
   steps: Step[];
-  debrief: { told: Text[]; known: Text[]; open: Text[] };
+  /** "What the books say", shown at the end. */
+  books: { title: string; lines: { text: string; claimIds: string[] }[] }[];
+  done: { title: string; text: string };
+  next: string | null;
   claims: Record<string, Claim>;
 };
-export type TerrainFile = { sizeMetres: number; points: number; minHeight: number; maxHeight: number; credit: string };
+/** What the light front page needs to know. */
+export type Listed = Pick<MissionFile, "id" | "king" | "part" | "title" | "synopsis" | "goals" | "minutes" | "region" | "next" | "items"> & { scenes: { id: string; title: string }[]; steps: string[]; books: { id: string; title: string }[] };
+export type King = { id: string; title: string; idea: string; icon: string };
 
 export const qualities = ["low", "medium", "high"] as const;
 export type Quality = (typeof qualities)[number];
-export type Preset = { pixelRatio: number; shadow: number; trees: number; plants: number; near: number; mid: number; shafts: boolean; bloom: boolean };
-/** Low has no moving shadows and draws fewer pixels. The land, the rooms and the evidence are the same in all three. */
+export type Preset = { pixelRatio: number; shadow: number; trees: number; plants: number; near: number; mid: number; bloom: boolean; water: number };
+/** Low has no moving shadows and draws fewer pixels. The land, the people and the story are the same in all three. */
 export const presets: Record<Quality, Preset> = {
-  low: { pixelRatio: 0.75, shadow: 0, trees: 1100, plants: 260, near: 14, mid: 60, shafts: false, bloom: false },
-  medium: { pixelRatio: 1, shadow: 1024, trees: 2200, plants: 700, near: 30, mid: 110, shafts: true, bloom: false },
-  high: { pixelRatio: 1.5, shadow: 2048, trees: 3200, plants: 1300, near: 55, mid: 170, shafts: true, bloom: true },
+  low: { pixelRatio: 0.75, shadow: 0, trees: 260, plants: 500, near: 13, mid: 60, bloom: false, water: 90 },
+  medium: { pixelRatio: 1, shadow: 1024, trees: 420, plants: 1100, near: 26, mid: 110, bloom: false, water: 130 },
+  high: { pixelRatio: 1.5, shadow: 2048, trees: 600, plants: 1900, near: 44, mid: 170, bloom: true, water: 170 },
 };

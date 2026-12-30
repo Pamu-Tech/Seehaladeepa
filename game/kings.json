@@ -1,0 +1,20 @@
+{
+ "vijaya": { "icon": "ship", "idea": "The landing, Kuveni and Tambapanni" },
+ "panduvasudeva": { "icon": "sail", "idea": "The voyage and the new royal family" },
+ "pandukabhaya": { "icon": "city", "idea": "The hidden prince and his city" },
+ "mutasiva": { "icon": "garden", "idea": "The royal garden" },
+ "devanampiyatissa": { "icon": "mountain", "idea": "Meeting Mahinda at Mihintale" },
+ "elara": { "icon": "bell", "idea": "The bell of justice" },
+ "dutugemunu": { "icon": "elephant", "idea": "The prince, the elephant and the great stupa" },
+ "saddhatissa": { "icon": "rice", "idea": "The generous king" },
+ "valagamba": { "icon": "book", "idea": "Lost throne, return, and written teachings" },
+ "mahasena": { "icon": "tank", "idea": "The great tanks" },
+ "dhatusena-kashyapa": { "icon": "rock", "idea": "Kala Wewa and Sigiriya" },
+ "vijayabahu": { "icon": "flag", "idea": "Freeing and reuniting the kingdom" },
+ "parakramabahu": { "icon": "drop", "idea": "Not one drop wasted" },
+ "nissanka-malla": { "icon": "stone", "idea": "The king who wrote in stone" },
+ "jaffna": { "icon": "palm", "idea": "A later kingdom" },
+ "kotte": { "icon": "fort", "idea": "A later kingdom" },
+ "sitawaka": { "icon": "river", "idea": "A later kingdom" },
+ "kandy": { "icon": "hills", "idea": "A later kingdom" }
+}

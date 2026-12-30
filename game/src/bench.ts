@@ -1,9 +1,11 @@
 import * as THREE from "three";
+import { Crowd } from "./crowd";
+import { peopleAt } from "./mission";
 import { places } from "./places";
 import { Person } from "./player";
 import type { Assets } from "./region";
 import { percentile, summary } from "./stats";
-import type { MissionFile, Quality, RegionId } from "./types";
+import type { MissionFile, Quality } from "./types";
 import { View } from "./view";
 
 export type BenchResult = {
@@ -12,50 +14,37 @@ export type BenchResult = {
 };
 
 const minFrames = 3;
-
-/** The same flight every time, so that results from different computers and versions can be compared. */
-type Flight = { people: [string, string, number, number][]; path: { eye: [number, number, number]; look: [number, number, number] }[] };
 const size = { warmUpSeconds: 2, seconds: 20, width: 1280, height: 720 };
-const cave: Flight = {
-  people: [["explorer", "walk", 9, 4], ["guide", "talk", 3.2, -4.6]],
-  path: [
-    { eye: [46, 9, 26], look: [0, 7, 0] }, { eye: [26, 3, 10], look: [-4, 5, 0] }, { eye: [8, 2.2, 3], look: [-8, 3, 1] },
-    { eye: [-3, 2, -5], look: [20, 4, 8] }, { eye: [16, 2.4, -14], look: [60, 6, -30] }, { eye: [38, 26, -34], look: [160, -20, 60] },
-  ],
-};
-const flights: Partial<Record<RegionId, Flight>> = {
-  "fa-hien-lena": cave,
-  shore: {
-    people: [["explorer", "walk", 14, 4], ["guide", "talk", 18, 7], ["follower", "talk", 9.5, -13.5], ["follower", "crawl", 5.6, -14.6], ["follower", "crawl", 6.8, -16.4], ["vijaya", "talk", 28, -11], ["kuvanna", "spin", 38.2, -14]],
-    path: [
-      { eye: [9, 3, 26], look: [4, 2, -8] }, { eye: [16, 3, 13], look: [2, 2, -10] }, { eye: [20, 3, -2], look: [28, 2.4, 6] },
-      { eye: [31, 3, -9], look: [44, 1, -15] }, { eye: [50, 4, -8], look: [30, 2, -12] }, { eye: [40, 18, 22], look: [10, 0, -30] },
-    ],
-  },
-};
+/** The same flight every time, so that results from different computers and versions can be compared. Beach, camp, stream, old tree and coast, with everybody there. */
+const path: { eye: [number, number, number]; look: [number, number, number] }[] = [
+  { eye: [2, 3, 22], look: [20, 1, 2] }, { eye: [16, 2.4, 10], look: [30, 2, -4] }, { eye: [24, 2.6, 6], look: [33, 1.4, 16] }, { eye: [30, 2.4, -8], look: [33, 0.5, -24] },
+  { eye: [44, 2.6, 8], look: [58, 3, 1] }, { eye: [40, 3, 2], look: [0, 2, 0] }, { eye: [24, 34, 40], look: [30, 0, -10] },
+];
 
 export async function benchmark(box: HTMLElement, mission: MissionFile, a: Assets, list: Quality[], loadMs: number, signal: AbortSignal, seconds?: number, width?: number): Promise<BenchResult> {
   // The results name the size, so a smaller picture is never mistaken for the usual one.
-  const b = { ...size, ...(width && { width, height: Math.round((width * 9) / 16) }), ...(flights[mission.region] ?? cave) };
+  const b = { ...size, ...(width && { width, height: Math.round((width * 9) / 16) }) };
   const length = seconds ?? b.seconds;
   const view = new View(box, true);
-  const world = new places[mission.region].make(view.renderer, a, mission);
-  const people = b.people.map(([model, clip, x, z]) => {
-    const p = new Person(a.models[model], clip);
-    p.body.position.set(x, world.height(x, z), z);
-    return p;
-  });
-  world.scene.add(...people.map((p) => p.body));
-  const eye = new THREE.CatmullRomCurve3(b.path.map((p) => new THREE.Vector3(...p.eye)));
-  const look = new THREE.CatmullRomCurve3(b.path.map((p) => new THREE.Vector3(...p.look)));
+  const world = new places[mission.region](view.renderer, a, mission);
+  const player = new Person(a.models[mission.player], a.models.moves_m);
+  const crowd = new Crowd(mission, a, world, player);
+  world.settle("tree");
+  world.mood("clear", true);
+  world.camp("camp-trees", ["shelter_1", "shelter_2", "shelter_3"]);
+  crowd.site.copy(world.things.get("camp-trees")!.at);
+  for (const [id, p] of Object.entries(peopleAt(mission, "tree"))) crowd.put(id, p, true);
+  const eye = new THREE.CatmullRomCurve3(path.map((p) => new THREE.Vector3(...p.eye)));
+  const look = new THREE.CatmullRomCurve3(path.map((p) => new THREE.Vector3(...p.look)));
   const runs: BenchResult["runs"] = [];
   const focus = new THREE.Vector3();
+  const forward = new THREE.Vector3();
   try {
     for (const quality of list) {
       const from = performance.now();
       world.setQuality(quality);
-      view.set(world.scene, quality, b.width, b.height, 1);
-      world.update(0, focus, eye.getPoint(0));
+      view.set(world.scene, quality, b.width, b.height, quality === "low" ? 0.75 : 1);
+      world.update(0, 0, focus, eye.getPoint(0));
       await view.renderer.compileAsync(world.scene, view.camera);
       const prepareMs = Math.round(performance.now() - from);
       const frames: number[] = [];
@@ -73,12 +62,14 @@ export async function benchmark(box: HTMLElement, mission: MissionFile, a: Asset
           // One frame can outlast the whole run on a very slow machine, so always measure a few.
           if (t > length && frames.length >= minFrames) return done();
           hidden ||= document.hidden;
+          const dt = Math.min(0.1, (now - last) / 1000);
           const k = Math.min(1, Math.max(0, t / length));
           view.camera.position.copy(eye.getPoint(k));
           focus.copy(look.getPoint(k));
           view.camera.lookAt(focus);
-          people.forEach((p) => p.update((now - last) / 1000));
-          world.update(now / 1000, focus.copy(view.camera.position), view.camera.position);
+          view.camera.getWorldDirection(forward);
+          crowd.update(dt, null, null, null, view.camera.position, forward);
+          world.update(now / 1000, dt, view.camera.position, view.camera.position);
           view.draw(world.scene);
           if (t > 0) {
             frames.push(now - last);

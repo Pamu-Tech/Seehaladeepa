@@ -1,14 +1,16 @@
 // Plays the finished build in a real browser, from start to end. Run `npm run build` first.
-// The build is served under a path, as it will be on the real site.
+// `node tests/play.mjs front room` runs only some parts, so that parts can run side by side.
+// GPU=1 uses the computer's own graphics chip (Windows). Without it, software drawing is used, as on the build server.
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
 import { chromium } from "playwright";
 
-const PATH = "/games/seehaladeepa/";
+const PATH = "/games/seehaladeepa/"; // Served under a path, as it will be on the real site.
+const KEY = "seehaladeepa:save";
 const dist = new URL("../dist/", import.meta.url);
-const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webp": "image/webp", ".m4a": "audio/mp4", ".glb": "model/gltf-binary" };
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".m4a": "audio/mp4", ".glb": "model/gltf-binary" };
 const server = createServer(async (req, res) => {
   const { pathname } = new URL(req.url, "http://x");
   if (!pathname.startsWith(PATH)) return res.writeHead(404).end();
@@ -20,437 +22,265 @@ const server = createServer(async (req, res) => {
 }).listen(0);
 await new Promise((r) => server.once("listening", r));
 const home = `http://localhost:${server.address().port}${PATH}`;
-const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--autoplay-policy=no-user-gesture-required"] });
+const gpu = !!process.env.GPU;
+const browser = await chromium.launch({ args: [...(gpu ? ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] : ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]), "--autoplay-policy=no-user-gesture-required", "--mute-audio"] });
 
-async function page(expectErrors = false) {
-  const p = await browser.newPage({ viewport: { width: 800, height: 450 } });
-  p.setDefaultTimeout(60_000);
+const low = { quality: "low" };
+const empty = { version: 1, done: [], checkpoints: {}, last: null, books: [], items: [], scenes: [], settings: low };
+const at = (mission, step, more = {}) => ({ ...empty, done: mission === "library" ? [] : ["library"], last: mission, checkpoints: { [mission]: { mission, revision: 1, step, got: [], choice: null, at: null, ...more } } });
+async function page({ save = empty, errors = false, options = {} } = {}) {
+  const p = await browser.newPage({ viewport: { width: 640, height: 360 }, ...options });
+  p.setDefaultTimeout(gpu ? 20_000 : 60_000);
   p.requests = [];
   p.errors = [];
   p.on("request", (r) => p.requests.push(r.url().replace(home, "")));
   p.on("pageerror", (e) => p.errors.push(e.message));
   p.on("console", (m) => m.type() === "error" && p.errors.push(m.text()));
-  p.end = async () => { if (!expectErrors) assert.deepEqual(p.errors, []); await p.close(); };
+  if (save) await p.addInitScript(([k, s]) => { if (!localStorage.getItem(k)) localStorage.setItem(k, s); }, [KEY, typeof save === "string" ? save : JSON.stringify(save)]);
+  p.end = async () => { if (!errors) assert.deepEqual(p.errors, []); await p.close(); };
   return p;
 }
-const enter = async (p, mission, more = "") => {
-  await p.goto(`${home}?tour&mission=${mission}${more}`);
-  await p.click("summary");
-  await p.selectOption("#quality", "low");
-  await p.click("#enter");
-  await p.waitForSelector("#game[data-start-ms]");
-};
-const step = (p, s) => p.waitForSelector(`#game[data-step="${s}"]`, { state: "attached" });
-const go = (p, x, z, d) => p.evaluate((a) => window.__go(...a), [x, z, d]);
-const act = (p, text) => p.getByRole("button", { name: `Press E to ${text}` }).click();
 const button = (p, name) => p.getByRole("button", { name, exact: true }).click();
-const saved = (p, id) => p.evaluate((k) => JSON.parse(localStorage.getItem(`seehaladeepa:3d:${k}`)), id);
-/** Waits for drawn frames, not for time, because a slow computer may draw only one in a second. */
-const frames = (p, n = 20) => p.evaluate((left) => new Promise((done) => { const next = () => (left-- ? requestAnimationFrame(next) : done()); next(); }), n);
-/** Lets the person finish, line by line, with the keyboard. */
-const listen = async (p, after) => {
-  for (let i = 0; i < 6 && (await p.locator("#game").getAttribute("data-step")) !== after; i++) { await p.locator("canvas").press("e"); await p.waitForTimeout(700); }
-  await step(p, after);
+const playing = (p) => p.waitForSelector("#game[data-start-ms]");
+async function enter(p, mission) {
+  await p.goto(`${home}?tour&mission=${mission}`);
+  await p.locator("button.main").click();
+  await playing(p);
+}
+const step = (p, s) => p.waitForSelector(`#game[data-step="${s}"]`, { state: "attached" });
+const saved = (p) => p.evaluate((k) => JSON.parse(localStorage.getItem(k)), KEY);
+const go = (p, x, z, d = 0) => p.evaluate((a) => window.__game.go(...a), [x, z, d]);
+/** Stands beside something and uses it with the keyboard, as a player would. */
+async function use(p, x, z, d = 0) {
+  await go(p, x, z, d);
+  await p.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))); // Until the game has seen the new place
+  await p.waitForFunction(() => window.__game.near());
+  await p.locator("canvas").press("e");
+}
+async function hold(p, key, until) { await p.keyboard.down(key); await until(); await p.keyboard.up(key); }
+/** Points the bow at the wave, or at the light on the shore, with the A and D keys only. */
+async function steer(p) {
+  let held = null;
+  for (let i = 0; i < 900 && (await p.locator("#game").getAttribute("data-step")) === "storm"; i++) {
+    const { light, wave } = await p.evaluate(() => window.__game.helm());
+    const off = wave ?? light;
+    const want = Math.abs(off) < 0.1 ? null : off > 0 ? "d" : "a";
+    if (want !== held) { if (held) await p.keyboard.up(held); if (want) await p.keyboard.down(want); held = want; }
+    await p.waitForTimeout(100);
+  }
+  if (held) await p.keyboard.up(held);
+}
+
+const parts = {
+  front: {
+    async "the front page loads no 3D"() {
+      const p = await page();
+      await p.goto(home, { waitUntil: "networkidle" });
+      assert.ok(!p.requests.some((u) => /game-|region|glb|three/.test(u)), p.requests.join());
+      await p.end();
+    },
+    async "the kings' road shows one story to play and the others as coming soon"() {
+      const p = await page();
+      await p.goto(home);
+      await button(p, "Choose a mission");
+      assert.equal(await p.getByText("Ready to play").count(), 1);
+      await p.getByRole("button", { name: /Dutugemunu/ }).click();
+      await p.getByText("This story is not built yet.", { exact: false }).waitFor();
+      await button(p, "Close");
+      await p.getByRole("button", { name: /1\. Vijaya/ }).click();
+      await p.getByRole("button", { name: /The Landing/ }).click();
+      await p.getByText("Visit the history room first.", { exact: false }).waitFor();
+      assert.ok(!(await p.locator("body").innerText()).match(/Fa-Hien|cave/i));
+      await p.end();
+    },
+    async "the mission can be read without 3D, with its sources"() {
+      const p = await page();
+      await p.goto(`${home}?mission=vijaya-1`);
+      await button(p, "Read it instead");
+      await p.getByRole("heading", { name: "What the books say" }).waitFor();
+      assert.ok((await p.locator("a[href^=http]").count()) > 3);
+      assert.ok(!p.requests.some((u) => /glb/.test(u)));
+      await p.end();
+    },
+    async "a damaged, an odd and a blocked save do not stop the game"() {
+      for (const save of ["{not json", '{"version":99}', '{"version":1,"done":5,"checkpoints":{"library":{"mission":"library","step":"gone"}},"last":"library"}']) {
+        const p = await page({ save });
+        await p.goto(home);
+        if (save.startsWith("{not")) await p.getByText("Your old save could not be read").waitFor();
+        await button(p, "Settings");
+        await p.end();
+      }
+      const p = await page({ save: null });
+      await p.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new DOMException("blocked", "SecurityError"); } }));
+      await p.goto(home);
+      await p.getByText("This browser does not let the game save.", { exact: false }).waitFor();
+      await p.end();
+    },
+    async "starting again asks first, and keeps the settings"() {
+      const p = await page({ save: { ...at("vijaya-1", "gather"), settings: { ...low, captionSize: "1.6" } } });
+      await p.goto(home);
+      await p.getByRole("button", { name: /Continue/ }).waitFor();
+      await button(p, "New game");
+      await button(p, "Cancel");
+      assert.equal((await saved(p)).last, "vijaya-1");
+      await button(p, "Settings");
+      await button(p, "Clear my journey");
+      await button(p, "Clear it");
+      const s = await saved(p);
+      assert.deepEqual([s.last, s.done, s.settings.captionSize], [null, [], "1.6"]);
+      await p.end();
+    },
+    async "a failed download can be tried again"() {
+      const p = await page({ errors: true, save: at("vijaya-1", "gather") });
+      await p.route("**/nature.glb", (r) => r.abort());
+      await p.goto(`${home}?tour&mission=vijaya-1`);
+      await p.locator("button.main").click();
+      await p.getByText("The scene did not load").waitFor();
+      await p.unroute("**/nature.glb");
+      await button(p, "Try again");
+      await playing(p);
+      await p.end();
+    },
+  },
+  room: {
+    async "the history room can be played from start to end, and leads to the ship"() {
+      const p = await page();
+      await p.goto(`${home}?tour`);
+      await button(p, "New game");
+      await playing(p);
+      await button(p, "Skip scene");
+      await step(p, "look");
+      await hold(p, "q", () => step(p, "walk"));
+      await hold(p, "s", () => step(p, "books"));
+      for (const [x, z, d] of [[-2.2, -1.7, 270], [2.2, -1.7, 90], [-2.2, 1.7, 270], [2.2, 1.7, 90]]) { await use(p, x, z, d); await button(p, "Close the book"); }
+      await step(p, "map");
+      await use(p, 0, 1.9, 180);
+      await step(p, "door");
+      await use(p, 0, -3.3, 180);
+      await step(p, "travel");
+      await button(p, "Skip scene");
+      const s = await p.waitForFunction((k) => { const v = JSON.parse(localStorage.getItem(k)); return v.done.includes("library") && v; }, KEY).then((h) => h.jsonValue());
+      assert.deepEqual([...s.books].sort(), ["commentary", "dipavamsa", "mahavamsa", "stories"]);
+      assert.deepEqual(s.scenes, ["welcome", "travel"]); // Skipping still saves.
+      await step(p, "exile");
+      await p.end();
+    },
+  },
+  voyage: {
+    async "the ship is steered through the storm, and the tired men are helped"() {
+      const p = await page({ save: { ...empty, done: ["library"] } });
+      await enter(p, "vijaya-1");
+      await step(p, "exile");
+      await button(p, "Skip scene");
+      await step(p, "storm");
+      await steer(p);
+      await step(p, "land");
+      await button(p, "Skip scene");
+      await step(p, "help");
+      for (const [i, [x, z, d]] of [[13.3, 9, 30], [14.5, 2.2, 180], [9.5, -2.8, 180]].entries()) {
+        await use(p, x, z, d);
+        await p.getByText(`${i + 1} of 3`).waitFor();
+      }
+      await go(p, 22, 3, 90);
+      await step(p, "red-hands");
+      await button(p, "Skip scene");
+      await button(p, "Keep it");
+      await step(p, "water");
+      const s = await saved(p);
+      assert.deepEqual([s.items, s.checkpoints["vijaya-1"].step], [["red-earth"], "water"]);
+      await p.end();
+    },
+  },
+  camp: {
+    async "water, camp, holy man, dog and books, to the end of the part"() {
+      const p = await page({ save: at("vijaya-1", "water") });
+      await enter(p, "vijaya-1");
+      await go(p, 32, -19.6, 180);
+      await step(p, "drink");
+      await use(p, 32, -19.6, 180);
+      await step(p, "gather");
+      for (const [x, z] of [[41, -11], [47, -1.5], [38, 8]]) await use(p, x, z, 180);
+      await p.getByText("3 of 5").waitFor();
+      // Leaving and coming back keeps what was picked up.
+      await p.reload();
+      await p.locator("button.main").click();
+      await playing(p);
+      await p.getByText("3 of 5").waitFor();
+      for (const [x, z] of [[43, 18], [13, 12]]) await use(p, x, z, 180);
+      await step(p, "place");
+      await use(p, 25, -6.6, 180);
+      await step(p, "build");
+      for (let i = 0; i < 3; i++) { await use(p, 25, -4.4, 180); if (i < 2) await p.getByText(`${i + 1} of 3`).waitFor(); }
+      await step(p, "tree");
+      await go(p, 49, 2, 90);
+      await step(p, "holy-man");
+      await button(p, "Skip scene");
+      await button(p, "Keep it");
+      await step(p, "dog");
+      await button(p, "Skip scene");
+      await p.getByRole("heading", { name: "What the books say" }).waitFor();
+      await button(p, "Continue");
+      await button(p, "Go to the start page");
+      const s = await saved(p);
+      assert.ok(s.done.includes("vijaya-1") && s.items.includes("thread"));
+      await p.end();
+    },
+  },
+  scenes: {
+    async "a scene can be paused, runs to its end by itself, and can be watched again"() {
+      const p = await page({ save: { ...at("vijaya-1", "land"), settings: { ...low, caption: "both", calm: true } } });
+      await enter(p, "vijaya-1");
+      await p.getByText("My prince, look! Land!").waitFor();
+      await p.locator(":lang(si)").first().waitFor();
+      await p.getByText("Voice not recorded yet").waitFor();
+      await button(p, "Pause");
+      await p.waitForTimeout(1500);
+      await step(p, "land");
+      await button(p, "Continue");
+      await step(p, "help");
+      await p.keyboard.press("Escape");
+      await button(p, "Leave");
+      await button(p, "Story");
+      await p.getByRole("button", { name: /Land/ }).click();
+      await playing(p);
+      await button(p, "Skip scene");
+      await p.getByRole("heading", { name: "Story" }).waitFor();
+      assert.equal((await saved(p)).checkpoints["vijaya-1"].step, "help"); // Watching again never changes the journey.
+      await p.end();
+    },
+    async "a hint comes when asked, and the mouse turns the prince and the camera together"() {
+      const p = await page({ save: at("vijaya-1", "water") });
+      await enter(p, "vijaya-1");
+      await p.keyboard.press("h");
+      await p.locator(".say", { hasText: "Listen carefully." }).waitFor();
+      const before = await p.evaluate(() => window.__game.view());
+      await p.locator("canvas").click();
+      await p.waitForFunction(() => document.pointerLockElement);
+      await p.waitForTimeout(400);
+      for (let i = 0; i < 8; i++) { await p.mouse.move(320 + i * 25, 180); await p.waitForTimeout(40); }
+      await p.waitForTimeout(500);
+      const after = await p.evaluate(() => window.__game.view());
+      assert.ok(Math.abs(after.yaw - before.yaw) > 0.1, `turned ${after.yaw - before.yaw}`);
+      assert.ok(Math.abs(after.yaw - after.body) < 0.02);
+      await p.end();
+    },
+  },
 };
 
-const tests = {
-  async "the front page does not load any 3D"() {
-    const p = await page();
-    await p.goto(home, { waitUntil: "networkidle" });
-    assert.ok(!p.requests.some((u) => /game|region|view|glb|terrain/.test(u)), p.requests.join());
-    await p.end();
-  },
-  async "heavy: the archive teaches the controls, and leads on to the cave"() {
-    const p = await page();
-    await enter(p, "archive-tutorial");
-    await step(p, "walk");
-    await p.keyboard.down("w");
-    await step(p, "turn");
-    await p.keyboard.up("w");
-    await p.keyboard.down("q");
-    await step(p, "welcome");
-    await p.keyboard.up("q");
-    await go(p, 0.9, -0.3, 180);
-    await act(p, "talk to the archivist");
-    await p.getByText("The record on this island's past is unfinished.").waitFor();
-    // A pause must hold the talk, and the caption with it.
-    await p.keyboard.press("Escape");
-    await p.waitForTimeout(6000);
-    assert.match(await p.locator(".lines p").textContent(), /unfinished/);
-    await p.getByLabel("Subtitles").selectOption("both");
-    await button(p, "Continue");
-    await p.locator('.lines [lang="si"]').waitFor();
-    await listen(p, "look");
-    for (const [x, z, d, name] of [[-2.9, 0.6, 180, "read the palm-leaf bundle"], [2.9, 0.6, 180, "study the drawing of layers"], [0, -2.9, 180, "study the wall map"]]) {
-      await go(p, x, z, d);
-      await act(p, name);
-      await button(p, "Add to notebook");
-    }
-    await step(p, "sort");
-    await go(p, 0.9, -0.3, 180);
-    await act(p, "talk to the archivist");
-    const choose = (item, label) => p.getByRole("group", { name: item }).getByLabel(label).check();
-    await choose("Vijaya's grandfather was a lion.", "Found in the ground");
-    await choose("People were using Fa-Hien Lena about 48,000 years ago.", "Found in the ground");
-    await button(p, "Check");
-    await p.getByText("1 of 3 fit").waitFor();
-    await choose("Vijaya's grandfather was a lion.", "Told in a text");
-    await choose("The exact place where Vijaya landed.", "Not settled");
-    await button(p, "Check");
-    await p.getByText("All of them fit.").waitFor();
-    await button(p, "Continue");
-    await step(p, "send");
-    await act(p, "talk to the archivist");
-    await listen(p, "done");
-    await button(p, "Go to the next mission");
-    await step(p, "path");
-    assert.equal(await p.locator("canvas").count(), 1);
-    await p.end();
-  },
-  async "heavy: the cave can be played to the end, resumed half way, and tells the website"() {
-    const p = await page();
-    await enter(p, "fa-hien-lena");
-    await go(p, 17, 6, -90);
-    await step(p, "welcome");
-    await go(p, 5, -4.4, -100);
-    await act(p, "talk to the guide");
-    await p.getByText("People were already using this cave about 48,000 years ago.").waitFor();
-    await listen(p, "finds");
-    await go(p, -1.4, 4.4, -90);
-    await act(p, "study the charcoal");
-    await button(p, "Add to notebook");
-    // Leave in the middle. The step, the evidence and the place are all kept.
-    await p.keyboard.press("Escape");
-    await button(p, "Leave");
-    await p.getByRole("button", { name: "Enter in 3D" }).waitFor();
-    assert.equal(await p.locator("canvas").count(), 0);
-    const half = await saved(p, "fa-hien-lena");
-    assert.deepEqual([half.step, half.seen], ["finds", ["charcoal"]]);
-    await p.reload();
-    await p.click("summary");
-    await p.selectOption("#quality", "low");
-    await p.click("#enter");
-    await step(p, "finds");
-    await p.waitForFunction(() => window.__at && Math.hypot(window.__at()[0] + 1.4, window.__at()[1] - 4.4) < 0.5);
-    for (const [x, z, d, name] of [[2.6, -6.3, -90, "study the bones"], [2.6, -8.2, -90, "study the worked bone"]]) {
-      await go(p, x, z, d);
-      await act(p, name);
-      await button(p, "Add to notebook");
-    }
-    await step(p, "doubt");
-    await go(p, 5, -4.4, -100);
-    await act(p, "talk to the guide");
-    await listen(p, "later");
-    await go(p, -1.4, 2.4, -90);
-    await act(p, "study the upper layers");
-    await button(p, "Add to notebook");
-    await step(p, "entry");
-    await go(p, 5, -4.4, -100);
-    await act(p, "talk to the guide");
-    await p.getByRole("button", { name: /yakkhas/ }).click();
-    await p.getByText("names no people from the chronicles").waitFor();
-    await p.getByRole("button", { name: /hunted in this rainforest/ }).click();
-    await button(p, "See what you know now");
-    await p.getByRole("heading", { name: "Still open" }).waitFor();
-    await button(p, "Keep looking around");
-    await p.keyboard.press("n");
-    await p.getByText("Butchered and burnt animal bones").waitFor();
-    await p.keyboard.press("Escape");
-    const web = await p.evaluate(() => JSON.parse(localStorage.getItem("seehaladeepa:progress")));
-    assert.equal(web["forgotten-island"].completed, true);
-    await p.end();
-  },
-  async "heavy: Vijaya can be played from start to end, in both tellings"() {
-    const p = await page();
-    await p.goto(home);
-    // A new player gets this mission first, with nothing else played.
-    assert.equal(await p.locator("#title").textContent(), "Vijaya");
-    await enter(p, "vijaya");
-    await step(p, "turn");
-    await p.keyboard.down("q");
-    await step(p, "walk");
-    await p.keyboard.up("q");
-    await go(p, 11, 27, 195);
-    await p.keyboard.down("w");
-    await step(p, "run");
-    await p.keyboard.down("Shift");
-    await step(p, "brief");
-    await p.keyboard.up("w");
-    await p.keyboard.up("Shift");
-    const find = async (x, z, d, name) => { await go(p, x, z, d); await act(p, name); await button(p, "Add to notebook"); };
-    await go(p, 16, 8, 100);
-    await act(p, "talk to the guide");
-    await p.getByText("This shore is invented.").waitFor();
-    await listen(p, "landing");
-    await p.getByText("Shown as told in the Mahāvaṃsa").waitFor();
-    await find(8.4, -8.6, -90, "study the ship");
-    await find(16, -2.6, 120, "read the harbour post");
-    await find(10, 2.5, -90, "study the blank sign");
-    await find(12.8, 12.6, -120, "study the lamp");
-    await step(p, "men");
-    await go(p, 11.4, -12.6, -110);
-    await act(p, "talk to the follower");
-    await p.getByText("The follower, a figure from the story:").waitFor();
-    await listen(p, "leader");
-    await go(p, 26.4, -8.4, 110);
-    await act(p, "talk to Vijaya");
-    await listen(p, "meeting");
-    await go(p, 36.2, -13.4, 100);
-    await act(p, "talk to Kuvaṇṇā");
-    await listen(p, "story");
-    await find(36.4, -15.8, 90, "study the spindle");
-    await find(38.4, -21.4, 135, "study the drum");
-    await find(50, -8.8, 120, "study the stone by the hill path");
-    await step(p, "switch");
-    // The table is in the way of standing at the exact place, as for a real player.
-    await go(p, 26, 6.4, 180);
-    await act(p, "use the reading place");
-    await button(p, "Show the Dīpavaṃsa");
-    await step(p, "changes");
-    await p.getByText("Shown as told in the Dīpavaṃsa").waitFor();
-    // Leave and come back. The telling is kept.
-    await p.keyboard.press("Escape");
-    await button(p, "Leave");
-    await p.getByRole("button", { name: "Enter in 3D" }).click();
-    await step(p, "changes");
-    await p.getByText("Shown as told in the Dīpavaṃsa").waitFor();
-    await p.waitForFunction(() => window.__go);
-    await find(36.2, -13.4, 100, "study the empty bank");
-    assert.equal(await p.getByRole("button", { name: /talk to Kuvaṇṇā/ }).count(), 0);
-    await find(19.8, -5.8, -50, "read the second harbour post");
-    await find(7.8, -14.2, -110, "study the reddened hands");
-    await step(p, "sort");
-    await go(p, 16, 8, 100);
-    await act(p, "talk to the guide");
-    const choose = (item, label) => p.getByRole("group", { name: item }).getByLabel(label, { exact: true }).check();
-    await choose("Vijaya meets Kuvaṇṇā by a pond.", "Mahāvaṃsa only");
-    await choose("The ship stays for three months at Bharukaccha.", "Dīpavaṃsa only");
-    await choose("The earth reddens the men's hands, and the place is named for it.", "Dīpavaṃsa only");
-    await choose("Vijaya and his followers are sent away by ship.", "Both");
-    await choose("The exact place of the landing on today's map.", "Neither");
-    await button(p, "Check");
-    await p.getByText("4 of 5 fit").waitFor();
-    await choose("The earth reddens the men's hands, and the place is named for it.", "Both");
-    await button(p, "Check");
-    await button(p, "Continue");
-    await step(p, "file");
-    await go(p, 29.6, 9, 40);
-    await act(p, "open the case file");
-    await p.getByText("The original publications have not been obtained").waitFor();
-    await button(p, "Add to notebook");
-    await step(p, "last");
-    await go(p, 16, 8, 100);
-    await act(p, "talk to the guide");
-    await p.getByRole("button", { name: "The later writer must have invented her." }).click();
-    await p.getByText("That goes further than the evidence.").waitFor();
-    await p.getByRole("button", { name: /It does not settle the matter/ }).click();
-    await button(p, "See what you know now");
-    await p.getByText("Next king: Panduvasudeva. Coming soon.").waitFor();
-    const web = await p.evaluate(() => JSON.parse(localStorage.getItem("seehaladeepa:progress")));
-    assert.equal(web["vijaya-kuveni"].completed, true);
-    await p.end();
-  },
-  async "heavy: the sea stops the player, who can walk along it"() {
-    const p = await page();
-    await enter(p, "vijaya");
-    await go(p, 4, 8, -90);
-    await p.keyboard.down("Shift");
-    await p.keyboard.down("w");
-    await p.waitForTimeout(6000);
-    const [x] = await p.evaluate(() => window.__at());
-    assert.ok(x < 3 && x > -6, `ended at ${x}`);
-    await p.end();
-  },
-  async "the Vijaya reading version names both tellings and shows the empty frame"() {
-    const p = await page();
-    await p.goto(`${home}?mission=vijaya`);
-    await p.click("#read");
-    for (const t of ["Vijaya, a figure from the story", "The empty bank (in the Dīpavaṃsa)", "No picture. The original publications have not been obtained", "What can you conclude from that alone?", "Next king: Panduvasudeva. Coming soon."]) await p.getByText(t).first().waitFor();
-    assert.ok(!p.requests.some((u) => u.includes("glb")));
-    await p.end();
-  },
-  async "heavy: rock and walls stop the player"() {
-    const p = await page();
-    await enter(p, "archive-tutorial");
-    await go(p, 0, 3, 0);
-    await p.keyboard.down("Shift");
-    await p.keyboard.down("w");
-    await p.waitForTimeout(4000);
-    const room = await p.evaluate(() => window.__at());
-    assert.ok(room[1] < 4.4, `walked through the door to ${room}`);
-    await p.keyboard.up("w");
-    await enter(p, "fa-hien-lena");
-    await go(p, -5, -9, -90);
-    await p.keyboard.down("Shift");
-    await p.keyboard.down("w");
-    await p.waitForTimeout(11_000);
-    const cave = await p.evaluate(() => window.__at());
-    assert.ok(cave[0] < -5.2 && cave[0] > -14, `ended at ${cave}`);
-    await p.end();
-  },
-  async "a failed download offers the reading version, and it works"() {
-    const p = await page(true);
-    await p.route("**/shelter.glb", (r) => r.abort());
-    await p.goto(`${home}?mission=fa-hien-lena`);
-    await p.click("#enter");
-    await p.getByText("The scene did not load").waitFor();
-    await p.click("#read");
-    await p.getByText("Butchered and burnt animal bones").waitFor();
-    await p.getByText("Which sentence can the cave support?").waitFor();
-    await p.end();
-  },
-  async "loading can be cancelled"() {
-    const p = await page();
-    await p.route("**/guide.glb", () => {});
-    await p.goto(home);
-    await p.click("#enter");
-    await p.click("#cancel");
-    await p.waitForFunction(() => !document.querySelector("#enter").disabled);
-    assert.ok(await p.locator("#problem").isHidden());
-    await p.end();
-  },
-  async "a browser without WebGL 2 gets a clear message"() {
-    const p = await page(true);
-    await p.addInitScript(() => { const f = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return t === "webgl2" ? null : f.call(this, t, ...a); }; });
-    await p.goto(home);
-    await p.click("#enter");
-    await p.getByText("This browser cannot show 3D").waitFor();
-    assert.ok(!p.requests.some((u) => u.includes("glb")));
-    await p.end();
-  },
-  async "heavy: a key pressed just as a panel closes is not lost"() {
-    const p = await page();
-    await enter(p, "archive-tutorial");
-    await p.keyboard.press("Escape");
-    await p.getByRole("heading", { name: "Paused" }).waitFor();
-    // Both in one go, with no frame or event in between, as on a slow computer.
-    await p.evaluate(() => {
-      [...document.querySelectorAll("dialog button")].find((b) => b.textContent === "Continue").click();
-      document.querySelector("canvas").dispatchEvent(new KeyboardEvent("keydown", { code: "KeyN", bubbles: true }));
-    });
-    await p.getByRole("heading", { name: "Notebook" }).waitFor({ timeout: 10_000 });
-    assert.equal(await p.locator("dialog").count(), 1);
-    await p.end();
-  },
-  async "heavy: the mouse turns the character, and is let go when something opens"() {
-    const p = await page();
-    await enter(p, "archive-tutorial");
-    const view = () => p.evaluate(() => window.__view());
-    const held = (on) => p.waitForFunction((x) => (document.pointerLockElement === document.querySelector("canvas")) === x, on);
-    const near = (a, b) => assert.ok(Math.abs(a - b) < 0.02, `${a} is not ${b}`);
-    // The same event a real mouse gives, with an exact distance.
-    const mouse = async (dx, dy) => { await p.evaluate(([x, y]) => document.querySelector("canvas").dispatchEvent(new PointerEvent("pointermove", { movementX: x, movementY: y, bubbles: true })), [dx, dy]); await frames(p); };
-    await p.getByText("Click the scene to look").waitFor();
-    await p.mouse.click(400, 250);
-    await held(true);
-    await p.getByText("Click the scene to look").waitFor({ state: "hidden" });
-    await p.waitForTimeout(400);
-    const a = await view();
-    await mouse(200, 0);
-    const b = await view();
-    near(b.yaw - a.yaw, -0.44);
-    near(b.body, b.yaw);
-    near(b.pitch, a.pitch);
-    await mouse(0, 5000);
-    near((await view()).pitch, 0.95);
-    near((await view()).yaw, b.yaw);
-    // A step sideways keeps the character facing the same way.
-    const [x, z] = await p.evaluate(() => window.__at());
-    await p.keyboard.down("d");
-    await p.waitForFunction(([x, z]) => Math.hypot(window.__at()[0] - x, window.__at()[1] - z) > 0.4, [x, z]);
-    await p.keyboard.up("d");
-    near((await view()).body, b.yaw);
-    const [x2, z2] = await p.evaluate(() => window.__at());
-    const moved = [x2 - x, z2 - z];
-    near((moved[0] * Math.sin(b.yaw) + moved[1] * Math.cos(b.yaw)) / Math.hypot(...moved), 0);
-    // An open notebook frees the mouse and holds the view.
-    await p.keyboard.press("n");
-    await p.getByRole("heading", { name: "Notebook" }).waitFor();
-    await held(false);
-    const c = await view();
-    await mouse(300, -300);
-    assert.deepEqual(await view(), c);
-    await button(p, "Close");
-    await held(true);
-    // Losing the mouse, as Escape does, opens the pause menu with the settings.
-    await p.evaluate(() => document.exitPointerLock());
-    await p.getByRole("heading", { name: "Paused" }).waitFor();
-    await p.locator("dialog").getByLabel("Mouse sensitivity", { exact: true }).fill("2");
-    await p.locator("dialog output").getByText("2.0").waitFor();
-    await p.locator("dialog").getByLabel("Invert up/down").check();
-    await button(p, "Continue");
-    await p.mouse.click(400, 250);
-    await held(true);
-    await p.getByText("Click the scene to look").waitFor({ state: "hidden" });
-    await p.waitForTimeout(400);
-    const d = await view();
-    await mouse(100, 100);
-    const e = await view();
-    near(e.yaw - d.yaw, -0.44);
-    near(e.pitch - d.pitch, -0.44);
-    await p.keyboard.down("q");
-    await p.waitForFunction((yaw) => window.__view().yaw > yaw + 0.2, e.yaw);
-    await p.keyboard.up("q");
-    await p.reload();
-    await p.getByText("Mouse settings").click();
-    assert.equal(await p.locator("#mouse").getByLabel("Mouse sensitivity", { exact: true }).inputValue(), "2");
-    assert.ok(await p.getByLabel("Invert up/down").isChecked());
-    await button(p, "Reset mouse sensitivity");
-    assert.deepEqual(await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("seehaladeepa:3d:settings")); return [s.sensitivity, s.invert]; }), [1, true]);
-    await p.end();
-  },
-  async "heavy: where the mouse cannot be captured, dragging turns"() {
-    const p = await page();
-    await p.addInitScript(() => { Element.prototype.requestPointerLock = () => Promise.reject(new Error("refused")); });
-    await enter(p, "archive-tutorial");
-    const yaw = () => p.evaluate(() => window.__view().yaw);
-    await frames(p);
-    const a = await yaw();
-    await p.mouse.move(300, 250);
-    await p.mouse.move(500, 250, { steps: 5 });
-    await frames(p);
-    assert.equal(await yaw(), a);
-    await p.mouse.down();
-    await p.mouse.move(300, 250, { steps: 5 });
-    await p.mouse.up();
-    await frames(p);
-    assert.ok(Math.abs(await yaw() - a - 0.44) < 0.03, `turned ${await yaw() - a}`);
-    await p.end();
-  },
-  async "heavy: a lost graphics card returns to the front page with progress saved"() {
-    const p = await page(true);
-    await enter(p, "archive-tutorial");
-    await p.evaluate(() => document.querySelector("canvas").getContext("webgl2").getExtension("WEBGL_lose_context").loseContext());
-    await p.getByText("The graphics card stopped the 3D view").waitFor();
-    assert.equal((await saved(p, "archive-tutorial")).step, "walk");
-    await p.end();
-  },
-  async "heavy: the speed test gives results for each quality"() {
-    const p = await page();
-    await p.goto(`${home}?seconds=3&width=320&mission=fa-hien-lena`);
-    await p.click("summary");
-    await p.click("#bench");
-    const area = p.locator("#results textarea");
-    await area.waitFor({ timeout: 110_000 });
-    const r = JSON.parse(await area.inputValue());
-    assert.deepEqual(r.runs.map((x) => x.quality), ["low", "medium", "high"]);
-    assert.deepEqual([r.width, r.height], [320, 180]);
-    for (const x of r.runs) assert.ok(x.frames > 0 && x.p95Ms >= x.medianMs && x.maxTriangles > 10_000);
-    console.log(JSON.stringify(r));
-    await p.end();
-  },
-};
+const chosen = process.argv.slice(2);
 let failed = 0;
-const run = async ([name, f]) => {
-  const t = Date.now();
-  try { await f(); console.log(`ok    ${name} (${Date.now() - t} ms)`); }
-  catch (e) { failed++; console.log(`FAIL  ${name}\n${e.stack}`); }
-};
-const list = Object.entries(tests).filter(([n]) => n.includes(process.argv[2] ?? ""));
-// The ones that draw the forest need the whole processor, so they take turns.
-const heavy = ([n]) => n.startsWith("heavy");
-await Promise.all(list.filter((t) => !heavy(t)).map(run));
-for (const t of list.filter(heavy)) await run(t);
+for (const [part, tests] of Object.entries(parts)) {
+  if (chosen.length && !chosen.includes(part)) continue;
+  for (const [name, run] of Object.entries(tests)) {
+    const from = performance.now();
+    try { await run(); console.log(`ok   ${name} (${((performance.now() - from) / 1000).toFixed(1)} s)`); } catch (e) {
+      failed++;
+      const open = browser.contexts().flatMap((c) => c.pages());
+      for (const [i, p] of open.entries()) { if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/fail-${i}.jpg`, type: "jpeg" }).catch(() => {}); console.log("     step", await p.locator("#game").getAttribute("data-step").catch(() => "?"), "errors", p.errors); await p.close(); }
+      console.log(`FAIL ${name}\n${e.stack}`);
+    }
+  }
+}
 await browser.close();
 server.close();
-process.exitCode = failed ? 1 : 0;
+process.exit(failed ? 1 : 0);

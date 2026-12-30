@@ -7,7 +7,7 @@
     "dev": "node scripts/build-content.mjs && vite",
     "build": "node scripts/build-content.mjs && tsc --noEmit && vite build",
     "preview": "vite preview --port 4173",
-    "test": "node scripts/build-content.mjs && vitest run",
+    "test": "node scripts/build-content.mjs && vitest run --dir tests",
     "test:play": "node tests/play.mjs",
     "assets": "node scripts/pack-assets.mjs"
   },

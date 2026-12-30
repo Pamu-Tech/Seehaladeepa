@@ -1,0 +1,1636 @@
+{
+ "schemaVersion": 3,
+ "id": "vijaya-1",
+ "revision": 1,
+ "region": "landing",
+ "king": "vijaya",
+ "part": 1,
+ "title": "The Landing",
+ "synopsis": "A prince has been sent away from his country. Guide his ship through the storm, look after his tired men and find a safe place on an unknown shore.",
+ "goals": [
+  "Bring the ship through the storm",
+  "Help the tired men",
+  "Find water and build a camp"
+ ],
+ "minutes": [
+  10,
+  15
+ ],
+ "player": "vijaya",
+ "spawn": {
+  "x": 12,
+  "z": 6,
+  "heading": 90
+ },
+ "people": [
+  {
+   "id": "vijaya",
+   "model": "vijaya",
+   "moves": "m",
+   "name": "Vijaya",
+   "figure": true
+  },
+  {
+   "id": "holyman",
+   "model": "holyman",
+   "moves": "m",
+   "name": "Holy man",
+   "figure": true
+  },
+  {
+   "id": "follower1",
+   "model": "follower1",
+   "moves": "m",
+   "name": "Sailor",
+   "figure": false
+  },
+  {
+   "id": "follower2",
+   "model": "follower2",
+   "moves": "m",
+   "name": "Cheerful man",
+   "figure": false
+  },
+  {
+   "id": "follower3",
+   "model": "follower3",
+   "moves": "m",
+   "name": "Curious man",
+   "figure": false
+  },
+  {
+   "id": "follower4",
+   "model": "follower4",
+   "moves": "m",
+   "name": "Young man",
+   "figure": false
+  },
+  {
+   "id": "follower5",
+   "model": "follower5",
+   "moves": "m",
+   "name": "Quiet man",
+   "figure": false
+  }
+ ],
+ "items": [
+  {
+   "id": "red-earth",
+   "name": "Red earth",
+   "text": "Both books say that red earth coloured the men's hands, and gave Tambapanni its name.",
+   "mark": "source",
+   "claimIds": [
+    "mahavamsa-red-hands",
+    "dipavamsa-first-town"
+   ],
+   "icon": "earth"
+  },
+  {
+   "id": "thread",
+   "name": "The holy man's thread",
+   "text": "In the Mahavamsa, the holy man winds a thread around the men's hands to protect them.",
+   "mark": "source",
+   "claimIds": [
+    "mahavamsa-guardian"
+   ],
+   "icon": "thread"
+  }
+ ],
+ "things": [
+  {
+   "id": "stream",
+   "label": "from the stream",
+   "verb": "drink",
+   "x": 32,
+   "z": -21.2,
+   "reach": 3.2
+  },
+  {
+   "id": "wood-1",
+   "label": "the wood",
+   "verb": "pick up",
+   "x": 41,
+   "z": -12,
+   "model": "wood",
+   "heading": 30
+  },
+  {
+   "id": "wood-2",
+   "label": "the wood",
+   "verb": "pick up",
+   "x": 47,
+   "z": -2.5,
+   "model": "wood",
+   "heading": 100
+  },
+  {
+   "id": "leaves-1",
+   "label": "the leaves",
+   "verb": "pick up",
+   "x": 38,
+   "z": 7,
+   "model": "leaves",
+   "heading": 10
+  },
+  {
+   "id": "leaves-2",
+   "label": "the leaves",
+   "verb": "pick up",
+   "x": 43,
+   "z": 17,
+   "model": "leaves",
+   "heading": 70
+  },
+  {
+   "id": "rope",
+   "label": "the ship's rope",
+   "verb": "pick up",
+   "x": 13,
+   "z": 11,
+   "model": "rope",
+   "heading": 0
+  },
+  {
+   "id": "camp-trees",
+   "label": "under the trees",
+   "verb": "build the camp",
+   "x": 33,
+   "z": 14.5,
+   "reach": 4
+  },
+  {
+   "id": "camp-rock",
+   "label": "beside the rock",
+   "verb": "build the camp",
+   "x": 25,
+   "z": -8,
+   "reach": 4
+  }
+ ],
+ "scenes": [
+  {
+   "id": "exile",
+   "title": "The prince on the sea",
+   "about": "Prince Vijaya and his men were sent away from their country.",
+   "mark": "simplified",
+   "claimIds": [
+    "exile-both",
+    "exile-warnings"
+   ],
+   "shots": [
+    {
+     "seconds": 10,
+     "from": [
+      -46,
+      58,
+      -66
+     ],
+     "look": [
+      0,
+      0,
+      6
+     ],
+     "to": [
+      -20,
+      20,
+      -34
+     ],
+     "lookTo": [
+      0,
+      3,
+      0
+     ],
+     "lens": 52,
+     "on": "ship"
+    },
+    {
+     "seconds": 9.5,
+     "from": [
+      17,
+      6,
+      14
+     ],
+     "look": [
+      0,
+      2.6,
+      0
+     ],
+     "to": [
+      -13,
+      4.5,
+      17
+     ],
+     "lookTo": [
+      0,
+      2.4,
+      -0.5
+     ],
+     "lens": 48,
+     "on": "ship"
+    },
+    {
+     "seconds": 6.5,
+     "from": [
+      -9,
+      3.6,
+      -15
+     ],
+     "look": [
+      0,
+      2.4,
+      0
+     ],
+     "to": [
+      -5,
+      5.5,
+      -16
+     ],
+     "lookTo": [
+      0,
+      2.6,
+      4
+     ],
+     "lens": 50,
+     "on": "ship"
+    },
+    {
+     "seconds": 7,
+     "from": [
+      -0.95,
+      1.62,
+      1.75
+     ],
+     "look": [
+      0,
+      1.5,
+      0
+     ],
+     "to": [
+      -0.55,
+      1.6,
+      1.35
+     ],
+     "lookTo": [
+      0,
+      1.55,
+      0
+     ],
+     "lens": 36,
+     "on": "vijaya"
+    }
+   ],
+   "lines": [
+    {
+     "at": 1.2,
+     "who": "narrator",
+     "si": "එදා මහ මුහුද මැද නැවක් තනි වෙලා තිබුණා. ඒ නැවේ හිටියේ රටින් පිටුවහල් කරපු කුමාරයෙක්. ඔහුගේ නම විජය.",
+     "en": "Long ago, a ship was alone on the great sea. On it was a prince sent away from his country. His name was Vijaya.",
+     "mark": "source",
+     "claimIds": [
+      "exile-both"
+     ]
+    },
+    {
+     "at": 10.6,
+     "who": "narrator",
+     "si": "විජයයි එයාගේ පිරිසයි මිනිස්සුන්ට හුඟක් හිරිහැර කළා. රජතුමා කීප සැරයක් අවවාද කළා. ඒත් ඔවුන් ඇහුවේ නෑ.",
+     "en": "Vijaya and his men hurt many people. The king warned them again and again. But they did not listen.",
+     "mark": "simplified",
+     "claimIds": [
+      "exile-warnings"
+     ]
+    },
+    {
+     "at": 19.6,
+     "who": "narrator",
+     "si": "අන්තිමේදී සිංහබාහු රජතුමා, තමන්ගේම පුතාව රටින් පිටත් කරලා යැව්වා.",
+     "en": "In the end, King Sihabahu sent his own son away.",
+     "mark": "source",
+     "claimIds": [
+      "exile-both"
+     ]
+    },
+    {
+     "at": 26.8,
+     "who": "vijaya",
+     "si": "මම වැරදි කළා. දැන් මේ අයව බලාගන්න ඕනේ මම.",
+     "en": "I did wrong. Now I must take care of these people.",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "worry"
+    }
+   ],
+   "acts": [
+    {
+     "at": 26,
+     "who": "vijaya",
+     "feel": "worry"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "title": "Land!",
+   "about": "The storm is over, and the ship reaches an unknown shore.",
+   "mark": "simplified",
+   "claimIds": [
+    "dipavamsa-first-town"
+   ],
+   "shots": [
+    {
+     "seconds": 5,
+     "from": [
+      -1.5,
+      2.35,
+      2.3
+     ],
+     "look": [
+      0.3,
+      2.1,
+      9
+     ],
+     "to": [
+      -1.2,
+      2.45,
+      2.9
+     ],
+     "lookTo": [
+      0.2,
+      2.0,
+      12
+     ],
+     "lens": 50,
+     "on": "ship"
+    },
+    {
+     "seconds": 8,
+     "from": [
+      24,
+      3.2,
+      17
+     ],
+     "look": [
+      -26,
+      2,
+      4
+     ],
+     "to": [
+      17,
+      2.8,
+      14
+     ],
+     "lookTo": [
+      -3,
+      2,
+      4
+     ],
+     "lens": 50
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "follower1",
+     "si": "කුමාරයාණෙනි, අන්න ගොඩබිම පේනවා!",
+     "en": "My prince, look! Land!",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "smile"
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "event": "beach"
+    },
+    {
+     "at": 0,
+     "who": "follower1",
+     "play": "point"
+    },
+    {
+     "at": 5,
+     "who": "follower1",
+     "play": "cheer"
+    }
+   ]
+  },
+  {
+   "id": "red-hands",
+   "title": "The red hands",
+   "about": "Red earth colours the men's hands, and the place gets its name.",
+   "mark": "source",
+   "claimIds": [
+    "mahavamsa-red-hands",
+    "dipavamsa-first-town"
+   ],
+   "shots": [
+    {
+     "seconds": 5,
+     "from": [
+      0.9,
+      1.62,
+      1.9
+     ],
+     "look": [
+      0,
+      1.32,
+      0.15
+     ],
+     "to": [
+      0.5,
+      1.6,
+      1.45
+     ],
+     "lookTo": [
+      0,
+      1.3,
+      0.2
+     ],
+     "lens": 38,
+     "on": "follower3"
+    },
+    {
+     "seconds": 3.6,
+     "from": [
+      -0.8,
+      1.6,
+      1.6
+     ],
+     "look": [
+      0,
+      1.35,
+      0
+     ],
+     "to": [
+      -0.6,
+      1.5,
+      1.4
+     ],
+     "lens": 38,
+     "on": "vijaya"
+    },
+    {
+     "seconds": 8,
+     "from": [
+      15,
+      3.2,
+      15
+     ],
+     "look": [
+      24,
+      1,
+      2
+     ],
+     "to": [
+      -14,
+      40,
+      36
+     ],
+     "lookTo": [
+      26,
+      0,
+      -2
+     ],
+     "lens": 52
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.7,
+     "who": "follower3",
+     "si": "බලන්නකෝ! මගේ අත් දෙක රතු වෙලා!",
+     "en": "Look at this! My hands have turned red!",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-red-hands",
+      "dipavamsa-first-town"
+     ],
+     "feel": "raise"
+    },
+    {
+     "at": 5.2,
+     "who": "vijaya",
+     "si": "මේ පොළොවේ පස් රතුයි.",
+     "en": "The earth here is red.",
+     "mark": "invented",
+     "claimIds": []
+    },
+    {
+     "at": 9,
+     "who": "narrator",
+     "si": "ඒ රතු පස් නිසා, මේ තැනට තම්බපණ්ණි කියලා නම ලැබුණා. පොත් දෙකම ඒක කියනවා.",
+     "en": "Because of that red earth, this place was named Tambapanni. Both books say so.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-red-hands",
+      "dipavamsa-first-town"
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "who": "follower3",
+     "to": [
+      23,
+      2
+     ],
+     "seconds": 0,
+     "heading": -60,
+     "play": "hands"
+    },
+    {
+     "at": 0,
+     "who": "vijaya",
+     "to": [
+      20.8,
+      3.2
+     ],
+     "seconds": 0,
+     "heading": 118,
+     "play": "idle"
+    },
+    {
+     "at": 5,
+     "who": "vijaya",
+     "play": "hands"
+    },
+    {
+     "at": 10.5,
+     "event": "name"
+    }
+   ]
+  },
+  {
+   "id": "holy-man",
+   "title": "The holy man",
+   "about": "A holy man under a tree says where they are, and gives them a thread.",
+   "mark": "source",
+   "claimIds": [
+    "mahavamsa-guardian"
+   ],
+   "shots": [
+    {
+     "seconds": 7.6,
+     "from": [
+      44,
+      3.4,
+      10
+     ],
+     "look": [
+      54,
+      1.3,
+      1
+     ],
+     "to": [
+      45.5,
+      2.4,
+      -6
+     ],
+     "lookTo": [
+      54.6,
+      1.2,
+      1
+     ],
+     "lens": 48
+    },
+    {
+     "seconds": 9.4,
+     "from": [
+      0.7,
+      1.3,
+      2.3
+     ],
+     "look": [
+      0,
+      0.92,
+      0
+     ],
+     "to": [
+      -0.35,
+      1.15,
+      1.75
+     ],
+     "lookTo": [
+      0,
+      0.95,
+      0
+     ],
+     "lens": 36,
+     "on": "holyman"
+    },
+    {
+     "seconds": 4.8,
+     "from": [
+      51.2,
+      2.1,
+      4.4
+     ],
+     "look": [
+      53.8,
+      1.1,
+      1
+     ],
+     "to": [
+      50.2,
+      2.0,
+      3.6
+     ],
+     "lens": 44
+    },
+    {
+     "seconds": 6.6,
+     "from": [
+      47.5,
+      2.4,
+      3.6
+     ],
+     "look": [
+      55.2,
+      1.6,
+      1
+     ],
+     "to": [
+      45,
+      4.2,
+      4.6
+     ],
+     "lookTo": [
+      56,
+      3,
+      0.6
+     ],
+     "lens": 48
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "narrator",
+     "si": "ගහක් යට තාපසයෙක් වාඩි වෙලා හිටියා.",
+     "en": "A holy man was sitting under a tree.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-guardian"
+     ]
+    },
+    {
+     "at": 4.4,
+     "who": "follower1",
+     "si": "ස්වාමීනි, මේ මොන දිවයිනද?",
+     "en": "Sir, what island is this?",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-guardian"
+     ],
+     "feel": "raise"
+    },
+    {
+     "at": 7.9,
+     "who": "holyman",
+     "si": "මේ ලංකා දිවයින. මෙහේ මිනිස්සු නෑ. ඔබලාට අනතුරක් වෙන්නේ නෑ.",
+     "en": "This is the island of Lanka. There are no men here. No danger will come to you.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-guardian"
+     ],
+     "feel": "smile"
+    },
+    {
+     "at": 15.2,
+     "who": "holyman",
+     "si": "මේ නූල අතේ බැඳගන්න. මේකෙන් ඔබලාව ආරක්ෂා වෙයි.",
+     "en": "Wear this thread on your wrist. It will protect you.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-guardian"
+     ],
+     "feel": "smile"
+    },
+    {
+     "at": 21.6,
+     "who": "narrator",
+     "si": "මේ තාපසයා, ලංකාව රකින දෙවි කෙනෙක් කියලා මහාවංශය කියනවා.",
+     "en": "The Mahavamsa says that this holy man was a god who guards Lanka.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-guardian"
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "at": 4.2,
+     "who": "follower1",
+     "play": "talk"
+    },
+    {
+     "at": 7.6,
+     "who": "follower1",
+     "play": "idle"
+    },
+    {
+     "at": 13.5,
+     "event": "water"
+    },
+    {
+     "at": 17,
+     "who": "vijaya",
+     "play": "reach"
+    },
+    {
+     "at": 17,
+     "event": "thread"
+    },
+    {
+     "at": 20.4,
+     "who": "vijaya",
+     "play": "idle"
+    },
+    {
+     "at": 22.4,
+     "event": "vanish"
+    }
+   ]
+  },
+  {
+   "id": "dog",
+   "title": "The dog",
+   "about": "One man follows a dog into the forest, although the prince says no.",
+   "mark": "source",
+   "claimIds": [
+    "mahavamsa-dog"
+   ],
+   "shots": [
+    {
+     "seconds": 5.4,
+     "from": [
+      50.2,
+      0.95,
+      15.4
+     ],
+     "look": [
+      53,
+      0.55,
+      18
+     ],
+     "to": [
+      50.8,
+      0.85,
+      15.9
+     ],
+     "lens": 46
+    },
+    {
+     "seconds": 6.6,
+     "from": [
+      50.2,
+      1.7,
+      17.6
+     ],
+     "look": [
+      47,
+      1.35,
+      14.9
+     ],
+     "to": [
+      49.6,
+      1.7,
+      17.2
+     ],
+     "lens": 44
+    },
+    {
+     "seconds": 7,
+     "from": [
+      43.6,
+      2.3,
+      11.6
+     ],
+     "look": [
+      54,
+      1.2,
+      19
+     ],
+     "to": [
+      44.4,
+      2.6,
+      12.4
+     ],
+     "lookTo": [
+      60,
+      1.4,
+      22.5
+     ],
+     "lens": 48
+    },
+    {
+     "seconds": 7,
+     "from": [
+      46,
+      7,
+      13
+     ],
+     "look": [
+      66,
+      5,
+      26
+     ],
+     "to": [
+      34,
+      36,
+      2
+     ],
+     "lookTo": [
+      84,
+      4,
+      36
+     ],
+     "lens": 54
+    }
+   ],
+   "lines": [
+    {
+     "at": 1,
+     "who": "follower3",
+     "si": "බල්ලෙක්! බල්ලෙක් ඉන්නවා නම්, ළඟ ගමකුත් ඇති!",
+     "en": "A dog! If there is a dog, there must be a village nearby!",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-dog"
+     ],
+     "feel": "raise"
+    },
+    {
+     "at": 6.6,
+     "who": "vijaya",
+     "si": "ඔය බල්ලා පස්සේ යන්න එපා!",
+     "en": "Don't follow that dog!",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-dog"
+     ],
+     "feel": "worry"
+    },
+    {
+     "at": 12.2,
+     "who": "narrator",
+     "si": "කුමාරයා එපා කිව්වා. ඒත් එක්කෙනෙක් බල්ලා පස්සේ ගියා.",
+     "en": "The prince said no. But one man followed the dog.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-dog"
+     ]
+    },
+    {
+     "at": 19,
+     "who": "narrator",
+     "si": "එයා ගියේ කොහෙද? ඊළඟ කොටසින් බලමු.",
+     "en": "Where did he go? Let's find out in the next part.",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "event": "dog"
+    },
+    {
+     "at": 0.6,
+     "who": "follower3",
+     "play": "point"
+    },
+    {
+     "at": 6.4,
+     "who": "vijaya",
+     "play": "talk"
+    },
+    {
+     "at": 9.8,
+     "who": "vijaya",
+     "play": "idle"
+    },
+    {
+     "at": 11,
+     "event": "dog-runs"
+    },
+    {
+     "at": 12.2,
+     "who": "follower3",
+     "to": [
+      66,
+      24.5
+     ],
+     "seconds": 10
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "exile",
+   "kind": "scene",
+   "scene": "exile",
+   "goal": "The prince on the sea",
+   "mood": "voyage",
+   "people": {
+    "vijaya": {
+     "x": 0.75,
+     "z": -4.9,
+     "heading": 0,
+     "play": "steer",
+     "on": "ship"
+    },
+    "follower1": {
+     "x": 0,
+     "z": 4.4,
+     "heading": 0,
+     "play": "point",
+     "on": "ship"
+    },
+    "follower2": {
+     "x": -1.0,
+     "z": 0.1,
+     "heading": 60,
+     "play": "sit",
+     "on": "ship"
+    },
+    "follower3": {
+     "x": 0.95,
+     "z": -1.7,
+     "heading": -30,
+     "play": "idle",
+     "on": "ship"
+    },
+    "follower4": {
+     "x": -1.0,
+     "z": -3.0,
+     "heading": 20,
+     "play": "tired",
+     "on": "ship"
+    },
+    "follower5": {
+     "x": 0.9,
+     "z": 1.1,
+     "heading": 200,
+     "play": "talk",
+     "on": "ship"
+    }
+   }
+  },
+  {
+   "id": "storm",
+   "kind": "steer",
+   "goal": "Turn the ship towards the waves. Steer with A and D",
+   "mood": "storm",
+   "people": {
+    "vijaya": {
+     "x": 0.75,
+     "z": -4.9,
+     "heading": 0,
+     "play": "steer",
+     "on": "ship"
+    },
+    "follower1": {
+     "x": 0,
+     "z": 4.2,
+     "heading": 0,
+     "play": "brace",
+     "on": "ship"
+    },
+    "follower2": {
+     "x": -1.0,
+     "z": 0.1,
+     "heading": 0,
+     "play": "brace",
+     "on": "ship"
+    },
+    "follower3": {
+     "x": 0.95,
+     "z": -1.7,
+     "heading": 0,
+     "play": "brace",
+     "on": "ship"
+    },
+    "follower4": {
+     "x": -1.0,
+     "z": -3.0,
+     "heading": 0,
+     "play": "brace",
+     "on": "ship"
+    },
+    "follower5": {
+     "x": 0.9,
+     "z": 1.1,
+     "heading": 0,
+     "play": "brace",
+     "on": "ship"
+    }
+   },
+   "say": [
+    {
+     "who": "follower1",
+     "si": "කුමාරයාණෙනි, හුළඟ සැරයි! අපිට පාර වැරදිලා!",
+     "en": "My prince, the wind is strong! We have lost our way!",
+     "mark": "simplified",
+     "claimIds": [
+      "dipavamsa-storm"
+     ],
+     "feel": "worry"
+    },
+    {
+     "who": "vijaya",
+     "si": "බය වෙන්න එපා! හැමෝම තදින් අල්ලගන්න!",
+     "en": "Don't be afraid! Everyone, hold on tight!",
+     "mark": "invented",
+     "claimIds": []
+    },
+    {
+     "who": "narrator",
+     "si": "නැව රැළ දිහාට හරවන්න.",
+     "en": "Turn the ship towards the waves.",
+     "mark": "invented",
+     "claimIds": []
+    },
+    {
+     "who": "narrator",
+     "si": "සැර හුළඟකට නැව පාර වැරදුණා කියලා දීපවංශය කියනවා.",
+     "en": "The Dipavamsa says that a strong wind blew the ship off its way.",
+     "mark": "source",
+     "claimIds": [
+      "dipavamsa-storm"
+     ]
+    }
+   ],
+   "hint": {
+    "seconds": 28,
+    "line": {
+     "who": "narrator",
+     "si": "අර ඈත එළිය පේනවද? ඒ පැත්තට යන්න.",
+     "en": "Can you see that light far away? Go that way.",
+     "mark": "invented",
+     "claimIds": []
+    }
+   }
+  },
+  {
+   "id": "land",
+   "kind": "scene",
+   "scene": "land",
+   "goal": "Land!",
+   "mood": "clear",
+   "people": {
+    "vijaya": {
+     "x": 0.75,
+     "z": -4.9,
+     "heading": 0,
+     "play": "steer",
+     "on": "ship"
+    },
+    "follower1": {
+     "x": 0,
+     "z": 4.4,
+     "heading": 0,
+     "play": "point",
+     "on": "ship"
+    },
+    "follower2": {
+     "x": -1.0,
+     "z": 0.1,
+     "heading": 60,
+     "play": "sit",
+     "on": "ship"
+    },
+    "follower3": {
+     "x": 0.95,
+     "z": -1.7,
+     "heading": -30,
+     "play": "idle",
+     "on": "ship"
+    },
+    "follower4": {
+     "x": -1.0,
+     "z": -3.0,
+     "heading": 20,
+     "play": "tired",
+     "on": "ship"
+    },
+    "follower5": {
+     "x": 0.9,
+     "z": 1.1,
+     "heading": 200,
+     "play": "talk",
+     "on": "ship"
+    }
+   }
+  },
+  {
+   "id": "help",
+   "kind": "help",
+   "men": [
+    "follower2",
+    "follower3",
+    "follower4"
+   ],
+   "x": 22,
+   "z": 3,
+   "radius": 5.5,
+   "goal": "Help three tired men to stand up, and lead them into the shade",
+   "people": {
+    "vijaya": {
+     "x": 8,
+     "z": 6.5,
+     "heading": 80
+    },
+    "follower1": {
+     "x": 24.5,
+     "z": 0.5,
+     "heading": -80,
+     "play": "idle"
+    },
+    "follower2": {
+     "x": 12.5,
+     "z": 10,
+     "heading": -120,
+     "play": "tired"
+    },
+    "follower3": {
+     "x": 14.5,
+     "z": 1,
+     "heading": -60,
+     "play": "tired"
+    },
+    "follower4": {
+     "x": 9.5,
+     "z": -4,
+     "heading": -100,
+     "play": "tired"
+    },
+    "follower5": {
+     "x": 25,
+     "z": 5.5,
+     "heading": -110,
+     "play": "sit"
+    }
+   },
+   "say": [
+    {
+     "who": "narrator",
+     "si": "ඔවුන්ට මහන්සියි. බඩගිනියි. තිබහයි.",
+     "en": "They were tired. They were hungry. They were thirsty.",
+     "mark": "source",
+     "claimIds": [
+      "dipavamsa-hunger"
+     ]
+    },
+    {
+     "who": "follower2",
+     "si": "අම්මෝ! මගේ කකුල් දෙක තාම නැවේ වගේ පැද්දෙනවා!",
+     "en": "Oh my! My legs are still rocking like the ship!",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "raise"
+    },
+    {
+     "who": "narrator",
+     "si": "මහන්සි වෙච්ච තුන්දෙනෙක්ට නැගිටින්න උදව් කරන්න.",
+     "en": "Help three tired men to stand up.",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ],
+   "hint": {
+    "seconds": 45,
+    "text": "Go close to a tired man and press E. When all three stand, walk to the palm trees. They will follow you."
+   }
+  },
+  {
+   "id": "red-hands",
+   "kind": "scene",
+   "scene": "red-hands",
+   "goal": "The red hands",
+   "gives": "red-earth",
+   "people": {
+    "follower1": {
+     "x": 26,
+     "z": -1,
+     "heading": -80,
+     "play": "idle"
+    },
+    "follower2": {
+     "x": 24.8,
+     "z": 6.5,
+     "heading": -140,
+     "play": "sit"
+    },
+    "follower4": {
+     "x": 27,
+     "z": 3,
+     "heading": -100,
+     "play": "sit"
+    },
+    "follower5": {
+     "x": 25,
+     "z": 5.2,
+     "heading": -110,
+     "play": "sit"
+    }
+   }
+  },
+  {
+   "id": "water",
+   "kind": "reach",
+   "x": 32,
+   "z": -20.5,
+   "radius": 4,
+   "goal": "Find water. Go where the birds are going",
+   "people": {
+    "vijaya": {
+     "x": 20.8,
+     "z": 3.2,
+     "heading": 150
+    },
+    "follower3": {
+     "x": 23,
+     "z": 2,
+     "heading": -60,
+     "play": "idle"
+    },
+    "follower1": {
+     "x": 24.6,
+     "z": 1,
+     "heading": -90,
+     "play": "follow"
+    },
+    "follower2": {
+     "x": 24,
+     "z": 4.4,
+     "heading": -90,
+     "play": "follow"
+    }
+   },
+   "say": [
+    {
+     "who": "vijaya",
+     "si": "මුලින්ම වතුර හොයමු. කුරුල්ලෝ යන පැත්තට යමු.",
+     "en": "Let's find water first. Let's go where the birds are going.",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ],
+   "hint": {
+    "seconds": 30,
+    "line": {
+     "who": "narrator",
+     "si": "හොඳට අහන්න. වතුර ගලන සද්දේ ඇහෙනවද?",
+     "en": "Listen carefully. Can you hear water flowing?",
+     "mark": "invented",
+     "claimIds": []
+    }
+   }
+  },
+  {
+   "id": "drink",
+   "kind": "use",
+   "thing": "stream",
+   "goal": "Drink from the stream",
+   "after": [
+    {
+     "who": "follower2",
+     "si": "වතුර! හරිම සීතලයි!",
+     "en": "Water! It's so cool!",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "smile"
+    }
+   ],
+   "hint": {
+    "seconds": 20,
+    "text": "Stand at the edge of the stream and press E."
+   }
+  },
+  {
+   "id": "gather",
+   "kind": "gather",
+   "things": [
+    "wood-1",
+    "wood-2",
+    "leaves-1",
+    "leaves-2",
+    "rope"
+   ],
+   "goal": "Collect wood, leaves and rope for the camp",
+   "people": {
+    "follower2": {
+     "x": 34,
+     "z": -18.6,
+     "heading": -160,
+     "play": "idle"
+    },
+    "follower1": {
+     "x": 30,
+     "z": -3,
+     "heading": 60,
+     "play": "idle"
+    }
+   },
+   "say": [
+    {
+     "who": "narrator",
+     "si": "කඳවුරට ලී, කොළ, ලණු එකතු කරන්න.",
+     "en": "Collect wood, leaves and rope for the camp.",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ],
+   "hint": {
+    "seconds": 60,
+    "text": "Wood and leaves lie near the forest. The rope is on the beach, by the ship. Look for the golden lights."
+   }
+  },
+  {
+   "id": "place",
+   "kind": "choose",
+   "things": [
+    "camp-trees",
+    "camp-rock"
+   ],
+   "goal": "Choose a place for the camp: under the trees, or beside the rock",
+   "say": [
+    {
+     "who": "vijaya",
+     "si": "කඳවුර කොහෙද හදන්නේ? ගස් යටද, ගල ළඟද?",
+     "en": "Where shall we build the camp? Under the trees, or beside the rock?",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ],
+   "hint": {
+    "seconds": 40,
+    "text": "Two golden lights show the two places. Both are good. Go to the one you like and press E."
+   }
+  },
+  {
+   "id": "build",
+   "kind": "build",
+   "stages": [
+    "shelter_1",
+    "shelter_2",
+    "shelter_3"
+   ],
+   "goal": "Build the camp together",
+   "people": {
+    "follower1": {
+     "x": -2.7,
+     "z": 0.3,
+     "heading": 90,
+     "play": "work",
+     "on": "camp"
+    },
+    "follower2": {
+     "x": 2.7,
+     "z": -0.4,
+     "heading": -90,
+     "play": "work",
+     "on": "camp"
+    },
+    "follower3": {
+     "x": 0.9,
+     "z": 2.5,
+     "heading": 180,
+     "play": "work",
+     "on": "camp"
+    },
+    "follower4": {
+     "x": -0.8,
+     "z": -2.7,
+     "heading": 0,
+     "play": "work",
+     "on": "camp"
+    },
+    "follower5": {
+     "x": 2.6,
+     "z": 4.6,
+     "heading": -120,
+     "play": "sit",
+     "on": "camp"
+    }
+   },
+   "after": [
+    {
+     "who": "follower1",
+     "si": "දැන් නම් ගෙදරක් වගේ!",
+     "en": "Now it feels like a home!",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "smile"
+    }
+   ],
+   "hint": {
+    "seconds": 25,
+    "text": "Stand next to the camp and press E three times: poles, roof, beds."
+   }
+  },
+  {
+   "id": "tree",
+   "kind": "reach",
+   "x": 52,
+   "z": 1,
+   "radius": 6,
+   "goal": "Someone is sitting under the great old tree. Go and see",
+   "mood": "evening",
+   "people": {
+    "holyman": {
+     "x": 55,
+     "z": 1,
+     "heading": -90,
+     "play": "sit"
+    },
+    "follower1": {
+     "x": -1.2,
+     "z": 2.8,
+     "heading": 40,
+     "play": "follow",
+     "on": "camp"
+    },
+    "follower2": {
+     "x": -1.7,
+     "z": 4.4,
+     "heading": 80,
+     "play": "sit",
+     "on": "camp"
+    },
+    "follower3": {
+     "x": 1.6,
+     "z": 5.9,
+     "heading": -150,
+     "play": "sit",
+     "on": "camp"
+    },
+    "follower4": {
+     "x": -0.4,
+     "z": 6.2,
+     "heading": 175,
+     "play": "sit",
+     "on": "camp"
+    },
+    "follower5": {
+     "x": 2.2,
+     "z": 4.2,
+     "heading": -100,
+     "play": "sit",
+     "on": "camp"
+    }
+   },
+   "hint": {
+    "seconds": 35,
+    "text": "The great old tree with hanging roots stands inland, away from the sea."
+   }
+  },
+  {
+   "id": "holy-man",
+   "kind": "scene",
+   "scene": "holy-man",
+   "goal": "The holy man",
+   "gives": "thread",
+   "people": {
+    "vijaya": {
+     "x": 52.4,
+     "z": 1.5,
+     "heading": 97,
+     "play": "idle"
+    },
+    "follower1": {
+     "x": 51.6,
+     "z": -0.2,
+     "heading": 75,
+     "play": "idle"
+    }
+   }
+  },
+  {
+   "id": "dog",
+   "kind": "scene",
+   "scene": "dog",
+   "goal": "The dog",
+   "mood": "dusk",
+   "people": {
+    "holyman": null,
+    "vijaya": {
+     "x": 46.2,
+     "z": 14.2,
+     "heading": 55,
+     "play": "idle"
+    },
+    "follower3": {
+     "x": 47.6,
+     "z": 15.6,
+     "heading": 55,
+     "play": "idle"
+    },
+    "follower1": {
+     "x": 45,
+     "z": 16.2,
+     "heading": 60,
+     "play": "idle"
+    }
+   }
+  },
+  {
+   "id": "books",
+   "kind": "card",
+   "goal": "What the books say"
+  }
+ ],
+ "books": [
+  {
+   "title": "Both books say",
+   "lines": [
+    {
+     "text": "Vijaya was sent away for bad conduct. The people had complained to the king.",
+     "claimIds": [
+      "exile-both",
+      "exile-warnings"
+     ]
+    },
+    {
+     "text": "Tambapanni was named after hands reddened by the earth. The Mahavamsa tells this later in its story than we do.",
+     "claimIds": [
+      "mahavamsa-red-hands",
+      "dipavamsa-first-town"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Only the Dipavamsa says",
+   "lines": [
+    {
+     "text": "A strong wind drove the ship off its way.",
+     "claimIds": [
+      "dipavamsa-storm"
+     ]
+    },
+    {
+     "text": "The men came ashore hungry and thirsty.",
+     "claimIds": [
+      "dipavamsa-hunger"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Only the Mahavamsa says",
+   "lines": [
+    {
+     "text": "A holy man gave the men water and a thread. The Dipavamsa names Uppalavanna as guardian of the island, but does not tell this meeting.",
+     "claimIds": [
+      "mahavamsa-guardian",
+      "dipavamsa-guardian"
+     ]
+    },
+    {
+     "text": "The holy man says \"there are no men here\". But soon the story meets the Yakkhas, so someone was living there.",
+     "claimIds": [
+      "mahavamsa-guardian",
+      "kuvanna-meeting"
+     ]
+    },
+    {
+     "text": "The dog was a Yakkha woman in disguise, who served Kuveni. The next part explains this.",
+     "claimIds": [
+      "mahavamsa-dog"
+     ]
+    },
+    {
+     "text": "Half of each man's head was shaved, and the women and children were sent on other ships.",
+     "claimIds": [
+      "exile-ships"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "We made up",
+   "lines": [
+    {
+     "text": "The ship, faces, clothes, stream, camp and most conversations.",
+     "claimIds": []
+    },
+    {
+     "text": "The shape of the shore. Nobody knows the exact landing place.",
+     "claimIds": [
+      "tambapanni-landing"
+     ]
+    }
+   ]
+  }
+ ],
+ "done": {
+  "title": "You brought them safely to land",
+  "text": "The ship is on the shore, the men have water and a camp, and the holy man's thread is on your wrist."
+ },
+ "next": null
+}

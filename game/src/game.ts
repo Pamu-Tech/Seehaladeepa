@@ -1,48 +1,70 @@
 import * as THREE from "three";
 import { Sound } from "./audio";
+import { Crowd } from "./crowd";
+import { button, el, icon, settingsForm, sources } from "./dom";
 import * as rules from "./mission";
 import { Mouse } from "./mouse";
-import { mouseSettings } from "./mouse-settings";
-import { Panel, el } from "./panel";
+import { Panel } from "./panel";
 import { places } from "./places";
-import { Person, Player } from "./player";
+import { Player } from "./player";
 import type { Assets, Region } from "./region";
-import { loadSettings, loadState, saveSettings, saveState, tellWebsite } from "./save";
+import type { Store } from "./save";
+import { Camera, Story } from "./scene";
+import { glow, Sparks, softDot } from "./sparks";
 import { percentile } from "./stats";
-import { presets, type Evidence, type MissionFile, type PersonData, type Quality, type Step } from "./types";
+import { Talk } from "./talk";
+import { presets, type MissionFile, type Quality, type Scene, type Shot, type Step } from "./types";
 import { View } from "./view";
 
-export type Exit = { to: "front" | "next"; problem?: string };
-const assessments: Record<string, string> = { "well-supported": "Well supported", "attested-in-text": "Told in a text", contested: "Contested", uncertain: "Uncertain", hypothesis: "Hypothesis", interpretation: "Interpretation" };
+export type Exit = { to: "front" | "next" | "again" | "story"; problem?: string };
+export type Options = { mission: MissionFile; assets: Assets; base: string; store: Store; /** Shows only this scene, and saves nothing. */ replay?: string; signal: AbortSignal; /** Time to download what comes after this mission. */ soon(): void; exit(e: Exit): void };
+const rad = THREE.MathUtils.degToRad;
+const deg = THREE.MathUtils.radToDeg;
+const FOV = 58;
 
-/** Runs one mission in one region. Everything that differs between missions is in the mission's data file. */
+/** Runs one mission in one place. Everything that differs between missions is in the mission's data file. */
 export class Game {
   private readonly view: View;
   private readonly region: Region;
   private readonly player: Player;
-  private readonly people = new Map<string, { data: PersonData; person: Person }>();
+  private readonly crowd: Crowd;
+  private readonly camera: Camera;
   private readonly sound: Sound;
   private readonly panel: Panel;
   private readonly mouse: Mouse;
-  private releasedAt = 0;
+  private readonly talk: Talk;
+  private readonly sparks = new Sparks(0.16);
+  private readonly lights: { group: THREE.Group; column: THREE.Mesh; spot: THREE.Sprite }[] = [];
+  private readonly bundle = new THREE.Group();
   private readonly timer = new THREE.Timer();
   private readonly off = new AbortController();
-  private readonly settings = loadSettings();
+  private readonly m: MissionFile;
+  private readonly store: Store;
   private state: rules.State;
   private quality: Quality;
-  private auto: boolean;
-  private near: { kind: "person" | "evidence" | "stand"; id: string } | null = null;
-  private speaker: string | null = null;
+  private story: Story | null = null;
+  /** A short look at something in the middle of play. */
+  private glance: { shot: Shot; t: number } | null = null;
+  /** The camera glides back to the player after a scene. */
+  private glide: { from: THREE.Vector3; turn: THREE.Quaternion; fov: number; left: number } | null = null;
+  /** A movement of the player that must end before play goes on. */
+  private busy: { clip: string; left: number; then: () => void } | null = null;
+  private near: string | null = null;
+  private waiting = 0;
+  private hinted = false;
   private seconds = 0;
   private savedAt = 0;
+  private releasedAt = 0;
+  private toldBlocked = false;
   private frames: number[] = [];
+  private readonly forward = new THREE.Vector3();
 
-  static async create(box: HTMLElement, m: MissionFile, a: Assets, base: string, quality: Quality | "auto", signal: AbortSignal, exit: (e: Exit) => void) {
-    const g = new Game(box, m, a, base, quality, exit);
+  static async create(box: HTMLElement, o: Options) {
+    const g = new Game(box, o);
     // Prepare every shader first, so the first steps do not stutter.
     try {
       await g.view.renderer.compileAsync(g.region.scene, g.view.camera);
-      signal.throwIfAborted();
+      o.signal.throwIfAborted();
     } catch (e) {
       g.close();
       throw e;
@@ -50,44 +72,44 @@ export class Game {
     return g;
   }
 
-  private constructor(private readonly box: HTMLElement, private readonly m: MissionFile, a: Assets, base: string, quality: Quality | "auto", private readonly exit: (e: Exit) => void) {
+  private constructor(private readonly box: HTMLElement, private readonly o: Options) {
+    const { mission: m, assets: a, store } = o;
+    this.m = m;
+    this.store = store;
     box.replaceChildren();
-    this.auto = quality === "auto";
-    this.quality = quality === "auto" ? "medium" : quality;
+    this.quality = store.save.settings.quality === "auto" ? "medium" : store.save.settings.quality;
     this.view = new View(box, this.quality !== "low");
-    this.region = new places[m.region].make(this.view.renderer, a, m);
-    this.state = loadState(m);
-    const at = this.state.at;
-    this.player = new Player(a.models.explorer, this.region, at ? { x: at[0], z: at[1], heading: at[2] } : m.spawn);
-    this.region.scene.add(this.player.body);
-    for (const data of m.people) {
-      const person = new Person(a.models[data.model], data.rest);
-      person.body.position.set(data.x, this.region.height(data.x, data.z), data.z);
-      person.body.rotation.y = THREE.MathUtils.degToRad(data.heading);
-      this.region.place(person.body, 0.35, data.telling);
-      this.people.set(data.id, { data, person });
-    }
-    this.sound = new Sound(base, places[m.region].background);
-    this.sound.mute(this.settings.muted);
+    this.region = new places[m.region](this.view.renderer, a, m);
+    this.state = o.replay ? { ...rules.start(m), step: m.steps.find((s) => s.kind === "scene" && s.scene === o.replay)!.id } : rules.restore(m, store.save.checkpoints[m.id]);
+    if (this.state.step === rules.END) this.state = rules.start(m); // A finished mission is played again from the beginning.
+    this.player = new Player(a.models[m.people.find((p) => p.id === m.player)!.model], a.models[`moves_${m.people.find((p) => p.id === m.player)!.moves}`], this.region, m.spawn);
+    this.crowd = new Crowd(m, a, this.region, this.player);
+    this.camera = new Camera(this.crowd, this.region);
+    this.region.scene.add(this.sparks.points);
+    this.bundle.position.set(0, 1.06, 0.42);
+    this.player.body.add(this.bundle);
+    const stream = this.region.things.get("stream")?.at ?? null;
+    this.sound = new Sound(o.base, m.region, stream);
+    this.talk = new Talk((l) => { this.sound.voice(l?.audio); this.sound.duck(!!l); });
     this.panel = new Panel(box, this.canvas, {
       act: () => this.use(),
-      next: () => { this.sound.next(); this.canvas.focus(); },
+      next: () => { this.talk.next(); this.canvas.focus(); },
+      skip: () => this.skip(),
       menu: () => this.menu(),
-      notebook: () => this.notebook(),
+      hint: () => { this.hint(); this.canvas.focus(); },
       pause: (on) => { this.player.keys.clear(); this.player.view.stop(); this.mouse.pause(on); this.sound.pause(on); },
+      sound: (n) => this.sound.effect(n),
     });
     this.mouse = new Mouse(this.canvas, {
-      move: (dx, dy) => this.player.look(dx, dy, this.settings.sensitivity, this.settings.invert),
+      move: (dx, dy) => { if (!this.story && !this.glance) this.player.look(dx, dy, this.settings.sensitivity, this.settings.invert); },
       // Browsers use the Escape key themselves while the mouse is captured, so losing the mouse is the sign to pause.
       lost: () => { this.releasedAt = performance.now(); if (!this.panel.open) this.menu(); },
       changed: (on) => this.panel.captured(on),
     }, this.off.signal);
-    this.panel.size(this.settings.captionSize);
-    this.applyQuality();
-    this.player.camera(this.view.camera, 0, true);
-    this.region.update(0, this.player.at, this.view.camera.position);
+    this.apply();
     this.listen();
-    this.show();
+    this.enter(true);
+    this.region.update(0, 0, this.player.at, this.view.camera.position);
   }
 
   start(startMs: number) {
@@ -95,70 +117,184 @@ export class Game {
     this.timer.connect(document);
     this.view.renderer.setAnimationLoop(() => this.frame());
     this.canvas.focus();
-    // For screenshots and automatic tests: jump to a place, and read the position.
+    if (this.store.damaged) { this.store.damaged = false; this.panel.toast("Your old save could not be read, so the journey starts again.", 7); }
+    // For automatic tests and screenshots: jump to a place, and read where things are.
     if (new URLSearchParams(location.search).has("tour")) {
-      const w = window as unknown as Record<string, unknown>;
-      w.__at = () => [this.player.at.x, this.player.at.z];
-      w.__go = (x: number, z: number, degrees: number) => { this.player.place(x, z); this.player.face(THREE.MathUtils.degToRad(degrees)); };
-      w.__view = () => ({ yaw: this.player.yaw, pitch: this.player.view.pitch, body: this.player.body.rotation.y });
+      (window as unknown as Record<string, unknown>).__game = {
+        at: () => [this.player.at.x, this.player.at.z],
+        go: (x: number, z: number, degrees: number) => { this.player.place(x, z); this.player.face(rad(degrees)); },
+        view: () => ({ yaw: this.player.yaw, pitch: this.player.view.pitch, body: this.player.body.rotation.y }),
+        helm: () => this.region.helm(),
+        drawn: () => this.view.drawn,
+        near: () => this.near,
+        scene: this.region.scene,
+      };
     }
-    if (!rules.current(this.m, this.state)) this.debrief();
   }
   private get canvas() { return this.view.renderer.domElement; }
   private get step(): Step | null { return rules.current(this.m, this.state); }
+  private get settings() { return this.store.save.settings; }
+  private get still() { return this.settings.calm || matchMedia("(prefers-reduced-motion: reduce)").matches; }
 
-  /** Takes a new state. Every change is saved with the place where the player stands. */
+  // --- Steps
+
+  /** Takes a new state. Every step is a checkpoint. */
   private set(next: rules.State) {
     if (next === this.state) return;
+    const before = this.step;
     const moved = next.step !== this.state.step;
-    this.state = { ...next, at: [this.player.at.x, this.player.at.z, THREE.MathUtils.radToDeg(this.player.yaw)] };
-    saveState(this.state);
-    if (!moved) return this.show();
-    this.player.walked = this.player.ran = this.player.turned = 0;
-    this.show();
-    if (this.state.step === rules.END && this.m.chapter) tellWebsite(this.m.chapter);
+    this.state = moved ? { ...next, at: null } : { ...next, at: this.here() };
+    if (this.o.replay) return this.leave({ to: "story" });
+    if (!moved) { this.keep(); return this.show(); }
+    if (before) {
+      this.talk.drop(before.id);
+      this.talk.add(before.after);
+    }
+    this.keep(true);
+    const go = () => (this.step ? this.enter(false) : this.finished());
+    if (before?.gives) this.found(before.gives, go);
+    else go();
+  }
+  private here(): [number, number, number] { return [this.player.at.x, this.player.at.z, deg(this.player.yaw)]; }
+  private keep(tell = false) {
+    if (this.o.replay) return;
+    this.savedAt = this.seconds;
+    if (this.store.keep(this.state)) { if (tell && this.step?.kind !== "scene") this.panel.toast("Saved"); return; }
+    if (this.toldBlocked) return;
+    this.toldBlocked = true;
+    this.panel.toast("This browser does not let the game save. You can play, but your place is lost when you close the page.", 9);
   }
 
+  /** Sets the stage for the current step. `cold` is true when the mission is opened here. */
+  private enter(cold: boolean) {
+    const s = this.step!;
+    const wasScene = !!this.story;
+    const cut = cold || wasScene || s.kind === "scene" || s.kind === "steer";
+    this.story = null;
+    this.waiting = 0;
+    this.hinted = false;
+    this.panel.hint(null);
+    this.panel.untitle();
+    this.player.walked = this.player.ran = this.player.turned = 0;
+    if (s.id === "map" && this.m.part === 0) this.o.soon();
+    if (["door", "map"].includes(s.id) && this.m.part === 0 && !cold) this.sound.effect("portal");
+
+    if (cut) this.region.settle(s.id);
+    else if (this.m.region === "library") this.region.settle(s.id);
+    const mood = rules.moodAt(this.m, s.id);
+    this.region.mood(mood, cut);
+    this.sound.mood(mood);
+    const site = this.state.choice && this.region.things.get(this.state.choice);
+    if (site) this.crowd.site.copy(site.at);
+    // After a cut everybody stands where the story needs them. Otherwise people walk to their new places.
+    const people = cut ? rules.peopleAt(this.m, s.id) : (s.people ?? {});
+    for (const [id, place] of Object.entries(people)) {
+      if (id === this.m.player && !cut) continue;
+      this.crowd.put(id, place, cut);
+    }
+    if (s.kind === "help") for (const id of this.state.got) this.crowd.join(id);
+    if (cut && s.kind !== "steer") {
+      const { body } = this.player;
+      if (!this.crowd.get(this.m.player).here) this.crowd.put(this.m.player, this.m.spawn, true);
+      if (cold && this.state.at && s.kind !== "scene") { this.player.place(this.state.at[0], this.state.at[1]); this.player.face(rad(this.state.at[2])); }
+      else this.player.face(body.rotation.y);
+      this.player.view.pitch = 0.12;
+      this.player.view.stop();
+      // Followers start near the player, and do not run in from far away.
+      for (const p of this.crowd.all.values()) if (p.follow >= 0 && cold) { const b = p.person.body.position; b.set(this.player.at.x + 1.2 - p.follow, 0, this.player.at.z + 1.6); b.y = this.region.height(b.x, b.z); }
+    }
+    if (s.kind === "steer") { this.player.face(0); this.player.view.pitch = 0.3; this.player.view.stop(); }
+
+    if (s.kind === "scene") {
+      this.talk.clear();
+      const scene = this.m.scenes.find((x) => x.id === s.scene)!;
+      this.story = new Story(scene, this.crowd, this.camera, (n) => this.event(n, scene));
+      if (this.m.part === 0 && scene.id === "travel") this.sound.effect("portal");
+      this.panel.cover();
+    } else if (wasScene) this.back(this.m.region === "library" || !this.closeBy());
+    this.talk.add(s.say, s.id);
+    this.show();
+    if (s.kind === "card") this.books();
+  }
+  private closeBy() { return this.view.camera.position.distanceTo(this.player.at) < 45 && this.step?.kind !== "steer"; }
+  /** From a scene to the player: a glide when near, and a short veil when far. */
+  private back(veil: boolean) {
+    const c = this.view.camera;
+    if (veil || this.still) { this.panel.cover(); this.camera.lens(c, FOV); }
+    else this.glide = { from: c.position.clone(), turn: c.quaternion.clone(), fov: c.fov, left: 1.4 };
+  }
+
+  private event(name: string, scene: Scene) {
+    if (name === "name") return this.panel.title("Tambapanni", "තම්බපණ්ණි");
+    if (name === "thread") return this.shine(this.m.player, 26, new THREE.Color(1, 0.72, 0.3));
+    if (name === "vanish") { this.shine("holyman", 150, new THREE.Color(1, 0.86, 0.5)); this.crowd.put("holyman", null, true); return; }
+    this.region.event(name);
+    if (name === "sea" && scene.id === "travel") { for (const p of this.crowd.all.values()) p.person.body.visible = false; this.panel.cover(); }
+  }
+  private shine(who: string, count: number, colour: THREE.Color) {
+    const at = new THREE.Vector3();
+    this.crowd.frame(who, at);
+    at.y += 0.7;
+    this.sparks.burst(at, count, colour, 0.9, 0.9, -0.3, 1.9);
+    this.sound.effect("item");
+  }
+  private skip() {
+    if (!this.story || this.panel.open) return;
+    this.endScene();
+    this.canvas.focus();
+  }
+  private endScene() {
+    const { scene } = this.story!;
+    if (!this.o.replay) this.store.add("scenes", scene.id);
+    this.set(rules.finish(this.m, this.state, this.state.step));
+  }
+
+  /** What the player reads and sees about the current step. */
   private show() {
     const s = this.step;
-    this.region.tell(this.state.telling);
-    const telling = this.told();
-    this.panel.telling(telling ? `Shown as told in the ${telling.name}` : null);
-    const left = s?.kind === "inspect" ? s.items.filter((i) => !this.state.seen.includes(i)).length : 0;
-    this.panel.goal(s ? s.goal + (s.kind === "inspect" && s.items.length > 1 ? ` ${left} left.` : "") : "Mission complete. Look around as long as you like.");
+    const left = rules.wanted(this.m, this.state);
     this.box.dataset.step = this.state.step;
-    for (const [id, marker] of this.region.markers) marker.visible = this.settings.markers && this.wanted(id);
+    this.panel.scene(!!this.story);
+    if (!s) return;
+    const all = s.kind === "gather" || s.kind === "open" ? s.things.length : s.kind === "help" ? s.men.length : s.kind === "build" ? s.stages.length : 0;
+    this.panel.goal(s.goal, all ? `${all - left.length} of ${all}` : "");
+    this.region.camp(this.state.choice, rules.built(this.m, this.state));
+    // Things that were picked up are gone, also after the page is opened again.
+    const now = this.m.steps.indexOf(s);
+    this.bundle.clear();
+    const built = this.m.steps.findIndex((x) => x.kind === "build");
+    for (const [i, x] of this.m.steps.entries()) {
+      if (x.kind !== "gather") continue;
+      for (const id of x.things) {
+        const t = this.region.things.get(id)!;
+        const taken = i < now || (i === now && !left.includes(id));
+        if (t.model) t.model.visible = !taken;
+        if (!taken || !t.model || now > built || (now === built && this.state.got.length)) continue;
+        const c = t.model.children[0].clone();
+        const size = new THREE.Box3().setFromObject(c).getSize(new THREE.Vector3());
+        const g = new THREE.Group();
+        g.add(c);
+        g.scale.setScalar(0.62 / Math.max(size.x, size.z));
+        if (size.z > size.x) g.rotation.y = Math.PI / 2;
+        g.position.y = this.bundle.children.length * 0.07;
+        this.bundle.add(g);
+      }
+    }
+    this.player.carrying = this.bundle.children.length > 0;
     this.near = null;
     this.panel.act(null);
-  }
-  private told() { return this.m.tellings?.list.find((t) => t.id === this.state.telling); }
-  /** The place can be changed from the step that asks for it, and at any time after that. */
-  private get canTell() {
-    const first = this.m.steps.findIndex((s) => s.kind === "tell");
-    const now = this.m.steps.findIndex((s) => s.id === this.state.step);
-    return !!this.m.tellings && (now < 0 || first <= now);
-  }
-  /** Whether the current step needs this person, place or piece of evidence. */
-  private wanted(id: string): boolean {
-    const s = this.step;
-    if (!s) return false;
-    if (id === this.m.tellings?.stand.id) {
-      // Also when the player changed the place back too early, and what is left to find is not there now.
-      return s.kind === "tell" || (s.kind === "inspect" && !this.m.evidence.some((e) => this.wanted(e.id)));
-    }
-    if (s.kind === "inspect") return s.items.includes(id) && !this.state.seen.includes(id) && this.m.evidence.some((e) => e.id === id && rules.present(this.state, e));
-    if (s.kind === "reach") return s.id === id;
-    return "person" in s && s.person === id && this.speaker !== id;
-  }
-  /** Evidence can be opened from the step that asks for it, and at any time after that. */
-  private open(e: Evidence) {
-    if (!rules.present(this.state, e)) return false;
-    const now = this.m.steps.findIndex((s) => s.id === this.state.step);
-    const first = this.m.steps.findIndex((s) => s.kind === "inspect" && s.items.includes(e.id));
-    return now < 0 || first <= now;
+    this.panel.steering(s.kind === "steer" ? this.region.helm() : null);
   }
 
-  private applyQuality() {
+  // --- Settings and input
+
+  /** Settings count at once. */
+  private apply() {
+    const s = this.settings;
+    if (s.quality !== "auto") this.quality = s.quality;
+    this.region.still = this.still;
+    this.panel.size(s.captionSize);
+    this.sound.set(s.volume, s.muted);
     const p = presets[this.quality];
     this.region.setQuality(this.quality);
     // Low draws fewer pixels than the window has, high up to one and a half times as many on sharp screens.
@@ -177,9 +313,12 @@ export class Game {
         return this.menu();
       }
       if (e.target !== this.canvas && e.target !== document.body) return;
-      if (e.code === "KeyE" && !e.repeat) return this.sound.talking ? this.sound.next() : this.use();
-      if (e.code === "KeyN" && !e.repeat) return this.notebook();
       if (e.code.startsWith("Arrow") || e.code === "Space") e.preventDefault();
+      if (!e.repeat) {
+        if (e.code === "KeyE") return this.near ? this.use() : this.talk.next();
+        if (e.code === "Enter") return this.talk.next();
+        if (e.code === "KeyH") return this.hint();
+      }
       this.player.keys.add(e.code);
     });
     on(window, "keyup", (e: KeyboardEvent) => this.player.keys.delete(e.code));
@@ -188,9 +327,11 @@ export class Game {
     on(document, "visibilitychange", () => { if (document.hidden && !this.panel.open) this.menu(); });
     on(this.canvas, "webglcontextlost", (e: Event) => {
       e.preventDefault();
-      this.leave({ to: "front", problem: "The graphics card stopped the 3D view. Your progress is saved. Choose Low quality and enter again, or read the mission instead." });
+      this.leave({ to: "front", problem: "The graphics card stopped the 3D view. Your progress is saved. Choose Low picture quality and enter again, or read the mission instead." });
     });
   }
+
+  // --- Each frame
 
   private frame() {
     this.timer.update();
@@ -198,255 +339,299 @@ export class Game {
     const dt = Math.min(real, 0.1);
     if (!this.panel.open) {
       this.seconds += dt;
-      this.player.move(dt, false);
-      this.sound.update(dt);
-      for (const [id, { data, person }] of this.people) {
-        const talking = this.speaker === id;
-        if (talking && !this.people.get(id)!.data.rest) person.turn(Math.atan2(this.player.at.x - person.body.position.x, this.player.at.z - person.body.position.z), 3 * dt);
-        person.play(talking ? (data.speak ?? "talk") : (data.rest ?? "idle"));
-        person.update(dt);
-      }
-      this.player.camera(this.view.camera, dt, false);
-      this.region.update(this.seconds, this.player.at, this.view.camera.position);
-      this.sound.hear(this.view.camera.position, this.player.yaw);
-      this.watch();
-      this.look();
-      this.panel.line(this.sound.cue, this.settings.caption, this.speaker ? this.who(this.speaker) : "", this.sound.talking);
+      this.advance(dt);
+      if (this.off.signal.aborted) return;
       if (real < 1) this.tune(real * 1000);
-      if (this.seconds - this.savedAt > 10) this.keepPlace();
     }
     this.view.draw(this.region.scene);
   }
-  private keepPlace() {
-    this.savedAt = this.seconds;
-    this.state = { ...this.state, at: [this.player.at.x, this.player.at.z, THREE.MathUtils.radToDeg(this.player.yaw)] };
-    saveState(this.state);
+  private advance(dt: number) {
+    const c = this.view.camera;
+    const s = this.step;
+    this.talk.update(dt, this.sound.speaking);
+    const line = this.story ? this.story.line : this.talk.now;
+    c.getWorldDirection(this.forward);
+    const free = !this.story && s?.kind !== "steer";
+    if (free) this.player.move(dt, !!this.busy || !!this.glance);
+    if (this.busy && (this.busy.left -= dt) <= 0) { const { then } = this.busy; this.busy = null; then(); if (this.off.signal.aborted) return; }
+    if (this.busy) this.player.play(this.busy.clip);
+    this.crowd.update(dt, free ? this.m.player : null, line?.who ?? null, line?.feel ?? null, c.position, this.forward);
+
+    if (this.story) {
+      const { story } = this;
+      const shot = story.shot;
+      const more = story.update(dt, c, this.still);
+      if (story.line !== line) { this.sound.voice(story.line?.audio); this.sound.duck(!!story.line); }
+      // A new picture is a new look at the crowd, so nobody is missing in its first frame.
+      if (story.shot !== shot) for (const p of this.crowd.all.values()) p.person.show(true);
+      if (!more) { this.endScene(); if (this.off.signal.aborted) return; }
+    } else if (s?.kind === "steer") this.sail(dt);
+    else if (this.glance) {
+      this.glance.t += dt;
+      this.camera.place(c, this.glance.shot, Math.min(1, this.glance.t / this.glance.shot.seconds), this.still);
+      if (this.glance.t > this.glance.shot.seconds) { this.glance = null; this.back(false); }
+    } else {
+      this.camera.lens(c, FOV);
+      this.player.camera(c, dt, false);
+      this.watch(dt);
+      if (this.off.signal.aborted) return;
+      this.look();
+    }
+    if (this.glide && !this.story) {
+      this.glide.left -= dt;
+      const k = Math.max(0, this.glide.left / 1.4);
+      const e = k * k * (3 - 2 * k);
+      c.position.lerp(this.glide.from, e);
+      c.quaternion.slerp(this.glide.turn, e);
+      this.camera.lens(c, FOV + (this.glide.fov - FOV) * e);
+      if (this.glide.left <= 0) this.glide = null;
+    } else this.glide = null;
+
+    const focus = this.story || s?.kind === "steer" ? this.focus(c) : this.player.at;
+    this.region.update(this.seconds, dt, focus, c.position);
+    this.sound.hear(c.position, this.forward);
+    this.sparks.update(dt);
+    this.shineLights();
+    const now = this.story ? this.story.line : this.talk.now;
+    this.panel.line(now, this.settings.caption, now ? this.who(now.who) : "", !!this.story);
+    this.panel.update(dt);
+    if (this.seconds - this.savedAt > 10 && free) { this.state = { ...this.state, at: this.here() }; this.keep(); }
+  }
+  /** Where the shadows are needed: in front of the camera. */
+  private focus(c: THREE.PerspectiveCamera) {
+    const flat = this.forward.clone().setY(0).normalize();
+    return flat.multiplyScalar(14).add(c.position).setY(0);
+  }
+  private who(id: string) { return id === "narrator" ? "Narrator" : this.m.people.find((p) => p.id === id)!.name; }
+
+  /** At the oar: A and D steer, and the camera stands behind the ship. */
+  private sail(dt: number) {
+    const k = (...c: string[]) => (c.some((x) => this.player.keys.has(x)) ? 1 : 0);
+    const what = this.region.steer(k("KeyD", "ArrowRight") - k("KeyA", "ArrowLeft"), dt);
+    if (what === "good") { this.panel.toast("Well done! Straight into the wave."); this.sound.effect("wave"); this.sound.effect("good"); }
+    if (what === "side") { this.panel.toast("The wave hit the side and slowed us. Turn towards the next one."); this.sound.effect("wave"); }
+    this.panel.steering(this.region.helm());
+    this.player.view.turn((k("KeyQ") - k("KeyR")) * 1.5 * dt);
+    this.player.view.update(dt);
+    const ship = this.region.ship!;
+    const yaw = ship.rotation.y + this.player.yaw;
+    const pitch = Math.max(0.12, this.player.view.pitch);
+    const c = this.view.camera;
+    const far = 15;
+    const at = new THREE.Vector3(ship.position.x - Math.sin(yaw) * Math.cos(pitch) * far, ship.position.y * 0.4 + 2.5 + Math.sin(pitch) * far, ship.position.z - Math.cos(yaw) * Math.cos(pitch) * far);
+    c.position.lerp(at, this.seconds < 0.3 || c.position.distanceTo(at) > 30 ? 1 : 1 - Math.exp(-dt * 4));
+    c.lookAt(ship.position.x + Math.sin(yaw) * 6, ship.position.y * 0.5 + 3, ship.position.z + Math.cos(yaw) * 6);
+    this.camera.lens(c, FOV);
+    this.wait(dt);
+    if (what === "land") this.set(rules.finish(this.m, this.state, this.state.step));
   }
 
   /** Steps that finish by moving, looking or arriving. */
-  private watch() {
+  private watch(dt: number) {
     const s = this.step;
-    if (!s) return;
+    if (!s || this.busy || this.glance) return;
     const p = this.player;
-    if ((s.kind === "move" && p.walked > 2) || (s.kind === "run" && p.ran > 6) || (s.kind === "look" && p.turned > 1.2) || (s.kind === "reach" && Math.hypot(p.at.x - s.x, p.at.z - s.z) < s.radius)) this.set(rules.finish(this.m, this.state, s.id));
+    const far = "radius" in s ? Math.hypot(p.at.x - s.x, p.at.z - s.z) : Infinity;
+    const there = (s.kind === "reach" && far < s.radius) || (s.kind === "help" && far < s.radius && !rules.wanted(this.m, this.state).length);
+    if ((s.kind === "move" && p.walked > 2) || (s.kind === "look" && p.turned > 1.2) || there) {
+      this.sound.effect("goal");
+      return this.set(rules.finish(this.m, this.state, s.id));
+    }
+    this.wait(dt);
+  }
+  private wait(dt: number) {
+    const h = this.step?.hint;
+    if (!h || this.talk.now) return;
+    this.waiting += dt;
+    if (this.waiting > h.seconds && !this.hinted) this.hint();
+  }
+  private hint() {
+    const h = this.step?.hint;
+    if (!h || this.story || this.panel.open) return;
+    if (h.line) { if (this.talk.now !== h.line) this.talk.add([h.line], this.state.step); }
+    this.panel.hint(h.text ?? h.line!.en);
+    this.hinted = true;
+    this.waiting = 0;
   }
 
   /** On Automatic, goes to Low when most frames in the last few seconds were slow. It never moves back up. */
   private tune(ms: number) {
-    if (!this.auto || this.quality === "low" || this.seconds < 2) return;
+    if (this.settings.quality !== "auto" || this.quality === "low" || this.seconds < 2) return;
     this.frames.push(ms);
     if (this.frames.length < 120) return;
     const slow = percentile(this.frames, 0.5) > 28;
     this.frames = [];
     if (!slow) return;
     this.quality = "low";
-    this.applyQuality();
+    this.apply();
   }
 
-  /** Finds what the player can act on. Things the current step needs come first. */
-  private look() {
-    let best = Infinity;
-    let found: typeof this.near = null;
-    if (!this.sound.talking) {
-      const { reach } = places[this.m.region];
-      const consider = (kind: "person" | "evidence" | "stand", id: string, x: number, z: number) => {
-        const far = Math.hypot(this.player.at.x - x, this.player.at.z - z);
-        const score = far - (this.wanted(id) ? 10 : 0);
-        if (far < reach && score < best) { best = score; found = { kind, id }; }
-      };
-      for (const { data } of this.people.values()) if (!data.silent && rules.present(this.state, data)) consider("person", data.id, data.x, data.z);
-      if (this.canTell) { const { id, x, z } = this.m.tellings!.stand; consider("stand", id, x, z); }
-      for (const e of this.m.evidence) if (this.open(e)) consider("evidence", e.id, e.x, e.z);
-    }
-    const now = found as typeof this.near;
-    if (now?.id === this.near?.id) return;
-    this.near = now;
-    if (!now) return this.panel.act(null);
-    if (now.kind === "stand") return this.panel.act(`Press E to use ${this.m.tellings!.stand.label.toLowerCase()}`);
-    const e = this.m.evidence.find((x) => x.id === now.id);
-    if (e) return this.panel.act(`Press E to ${e.verb} ${e.label[0].toLowerCase()}${e.label.slice(1)}`);
-    const { name, figure } = this.people.get(now.id)!.data;
-    this.panel.act(`Press E to talk to ${figure ? name : `the ${name.toLowerCase()}`}`);
-  }
-  /** Captions always say when a figure from a story is speaking. */
-  private who(id: string) {
-    const { name, figure } = this.people.get(id)!.data;
-    return figure ? `${name[0].toUpperCase()}${name.slice(1)}, a figure from the story` : name;
-  }
+  // --- Things to do
 
-  private use() {
-    if (!this.near || this.panel.open) return;
-    if (this.near.kind === "evidence") return this.evidence(this.m.evidence.find((e) => e.id === this.near!.id)!);
-    if (this.near.kind === "stand") return this.choose();
-    const { id } = this.near;
+  private targets(): { id: string; at: THREE.Vector3; reach: number; text: string }[] {
     const s = this.step;
-    const mine = s && "person" in s && s.person === id;
-    if (mine && s.kind === "sort") return this.sort(s);
-    if (mine && s.kind === "question") return this.ask(s);
-    if (mine && s.kind === "talk") return this.talk(id, s.lines, s.audio, () => { this.set(rules.finish(this.m, this.state, s.id)); if (!this.step) this.debrief(); });
-    this.talk(id, [{ en: s ? s.goal : "You have done what you came for.", si: "", claimIds: [] }], undefined, () => {});
+    if (!s || this.story) return [];
+    if (s.kind === "help") return rules.wanted(this.m, this.state).map((id) => ({ id, at: this.crowd.get(id).person.body.position.clone().setY(this.crowd.get(id).person.body.position.y + 1.3), reach: 2.4, text: "Press E to help him stand up" }));
+    const thing = (id: string, text?: string) => { const { at, data } = this.region.things.get(id)!; return { id, at, reach: data.reach ?? 1.9, text: text ?? `Press E to ${data.verb} ${data.label}` }; };
+    if (s.kind === "build") { const [next] = rules.wanted(this.m, this.state); const i = s.stages.indexOf(next); return [{ ...thing(this.state.choice!, `Press E to ${["put up the poles", "lay the roof", "make the beds and the fire"][i] ?? "build"}`), id: next, reach: 4.6 }]; }
+    return rules.wanted(this.m, this.state).map((id) => thing(id));
   }
-
-  private talk(id: string, lines: Parameters<Sound["say"]>[0], audio: string | undefined, done: () => void) {
-    const { person } = this.people.get(id)!;
-    this.speaker = id;
-    this.sound.say(lines, audio, { x: person.body.position.x, y: person.body.position.y + 1.6, z: person.body.position.z }, () => {
-      this.speaker = null;
-      this.show();
-      done();
-    });
-    this.show();
-  }
-
-  /** Changes which source the place is shown after. */
-  private choose() {
-    const { prompt, list } = this.m.tellings!;
-    this.panel.show(prompt, (d, close) => {
-      for (const t of list) {
-        const now = t.id === this.state.telling;
-        el(d, "h3", now ? `${t.name}, shown now` : t.name);
-        el(d, "p", t.note);
-        const wanted = this.step?.kind === "tell" && this.step.telling === t.id;
-        if (!now || wanted) this.panel.button(d, `Show the ${t.name}`, () => { close(); this.set(rules.tell(this.m, this.state, t.id)); });
+  private look() {
+    let best: { id: string; text: string } | null = null;
+    let least = Infinity;
+    if (!this.busy && !this.glance)
+      for (const t of this.targets()) {
+        const far = Math.hypot(this.player.at.x - t.at.x, this.player.at.z - t.at.z);
+        if (far < t.reach && far < least) { least = far; best = t; }
       }
-      this.panel.button(d, "Close", close, "");
-    });
+    this.near = best?.id ?? null;
+    this.panel.act(best?.text ?? null);
   }
-
-  /** A statement with how sure it is, what it cannot tell, and where it comes from. */
-  private claim(d: HTMLElement, id: string) {
-    const c = this.m.claims[id];
-    const box = el(d, "div", "", "claim");
-    el(box, "p", c.statement);
-    el(box, "p", assessments[c.assessment] ?? c.assessment, "tag");
-    el(box, "p", c.limitations, "small");
-    const more = document.createElement("details");
-    box.append(more);
-    el(more, "summary", c.sources.length > 1 ? `${c.sources.length} sources` : "Source");
-    for (const s of c.sources) {
-      const p = el(more, "p", "", "small");
-      const a = el(p, "a", s.title) as HTMLAnchorElement;
-      a.href = s.url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      p.append(`. ${s.locator}`);
+  /** Golden lights on what the step waits for, and on a place once the player asked for a hint. */
+  private shineLights() {
+    const s = this.step;
+    const spots = this.settings.markers && !this.story && !this.glance && !this.busy ? this.targets().map((t) => t.at.clone()) : [];
+    if (s && "radius" in s && !this.story && this.settings.markers && ((s.kind === "help" && !spots.length) || (s.kind === "reach" && this.hinted))) spots.push(new THREE.Vector3(s.x, this.region.height(s.x, s.z) + 0.6, s.z));
+    if (s?.kind === "build" && spots[0]) spots[0].y += 1.6;
+    while (this.lights.length < spots.length) {
+      const group = new THREE.Group();
+      const spot = glow(new THREE.Color(1, 0.74, 0.28), 0.8, false);
+      const column = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 5).translate(0, 2.5, 0), new THREE.MeshBasicMaterial({ map: softDot(), color: new THREE.Color(1, 0.55, 0.12), transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide }));
+      // Only the upper half of the soft dot, so that the light stands on the thing and fades upwards.
+      const uv = column.geometry.attributes.uv as THREE.BufferAttribute;
+      for (let i = 0; i < uv.count; i++) uv.setY(i, 0.5 + uv.getY(i) * 0.5);
+      group.add(spot, column);
+      this.region.scene.add(group);
+      this.lights.push({ group, column, spot });
     }
-  }
-
-  private evidence(e: Evidence) {
-    this.panel.show(e.label, (d, close) => {
-      el(d, "p", e.look);
-      if (e.empty) el(d, "p", e.empty, "empty");
-      for (const id of e.claimIds) this.claim(d, id);
-      this.panel.button(d, this.state.seen.includes(e.id) ? "Close" : "Add to notebook", () => { close(); this.set(rules.see(this.m, this.state, e.id)); });
+    const outside = this.m.region !== "library";
+    this.lights.forEach(({ group, column, spot }, i) => {
+      group.visible = i < spots.length;
+      if (!group.visible) return;
+      group.position.copy(spots[i]);
+      spot.position.y = 0.35 + (this.still ? 0 : Math.sin(this.seconds * 2 + i) * 0.06);
+      // Softer when the camera comes close, or the light would fill the picture.
+      const near = THREE.MathUtils.smoothstep(this.view.camera.position.distanceTo(spots[i]), 1.5, 6);
+      (spot.material as THREE.SpriteMaterial).opacity = 0.25 + 0.75 * near;
+      (column.material as THREE.MeshBasicMaterial).opacity = 0.4 * near;
+      column.visible = outside;
+      column.rotation.y = Math.atan2(this.view.camera.position.x - spots[i].x, this.view.camera.position.z - spots[i].z);
     });
   }
 
-  private notebook() {
-    this.panel.show("Notebook", (d, close) => {
-      const seen = this.m.evidence.filter((e) => this.state.seen.includes(e.id));
-      if (!seen.length) el(d, "p", "Nothing here yet. Evidence you look at is kept in this notebook.");
-      for (const e of seen) { el(d, "h3", e.label); for (const id of e.claimIds) this.claim(d, id); }
-      this.panel.button(d, "Close", close);
-    });
+  /** The player turns to a thing, moves, and then it happens. */
+  private does(clip: string, seconds: number, at: THREE.Vector3, then: () => void) {
+    this.player.face(Math.atan2(at.x - this.player.at.x, at.z - this.player.at.z));
+    this.busy = { clip, left: seconds, then };
+    this.near = null;
+    this.panel.act(null);
+  }
+  private use() {
+    const id = this.near;
+    const s = this.step;
+    if (!id || !s || this.panel.open || this.busy || this.story) return;
+    const at = this.targets().find((t) => t.id === id)!.at;
+    const take = () => this.set(rules.take(this.m, this.state, id));
+    this.panel.hint(null);
+    this.waiting = 0;
+    if (s.kind === "open") return this.book(id, take);
+    if (s.kind === "gather") return this.does("pickup", 0.75, at, () => { this.sound.effect("pick"); take(); });
+    if (s.kind === "help") return this.does("reach", 1.1, at, () => { this.sound.effect("good"); this.crowd.join(id); take(); });
+    if (s.kind === "build") return this.does("work", 1.7, at, () => { this.sound.effect("build"); take(); });
+    if (s.kind === "use" && id === "stream") return this.does("pickup", 1.2, at, () => { this.sparks.burst(at.clone().setY(at.y + 0.5), 40, new THREE.Color(0.6, 0.9, 1), 1.2, 2, 6, 0.9); this.sound.effect("wave"); take(); });
+    if (s.kind === "use" && s.view) { this.glance = { shot: s.view, t: 0 }; this.panel.act(null); }
+    this.sound.effect("goal");
+    take();
   }
 
-  private sort(s: Extract<Step, { kind: "sort" }>) {
-    this.panel.show(s.prompt, (d, close) => {
-      const out = el(d, "p", "", "small");
-      out.setAttribute("role", "status");
-      const rows = s.items.map((i) => {
-        const set = document.createElement("fieldset");
-        el(set, "legend", i.text);
-        for (const l of s.labels) {
-          const label = el(set, "label", "", "pick");
-          const r = document.createElement("input");
-          r.type = "radio";
-          r.name = i.evidence;
-          r.value = l.id;
-          label.append(r, l.text);
-        }
-        const hint = el(set, "p", "", "small");
-        d.append(set);
-        return { i, set, hint };
-      });
-      const check = this.panel.button(d, "Check", () => {
-        const placed = Object.fromEntries(rows.map(({ i, set }) => [i.evidence, set.querySelector<HTMLInputElement>("input:checked")?.value ?? ""]));
-        const r = rules.sort(this.m, this.state, placed);
-        for (const { i, hint } of rows) hint.textContent = placed[i.evidence] ? i.hint : "Choose one.";
-        out.textContent = r.wrong.length ? `${s.items.length - r.wrong.length} of ${s.items.length} fit. Read the hints and try again.` : "All of them fit.";
-        this.set(r.state);
-        if (r.wrong.length) return;
-        for (const { set } of rows) set.disabled = true;
-        check.remove();
-        this.panel.button(d, "Continue", close).focus();
-      });
-    });
-  }
+  // --- Panels
 
-  private ask(s: Extract<Step, { kind: "question" }>) {
-    this.panel.show(s.question.text, (d, close) => {
-      const out = el(d, "p", "");
-      out.setAttribute("role", "status");
-      for (const o of s.question.options)
-        this.panel.button(d, o.text, () => {
-          const r = rules.answer(this.m, this.state, o.id);
-          out.textContent = r.option.feedback;
-          this.set(r.state);
-          if (!r.option.correct) return;
-          d.querySelectorAll(".choice").forEach((b) => b.remove());
-          this.panel.button(d, "See what you know now", close).focus();
-        }, "choice");
-    }, () => { if (!this.step) this.debrief(); });
+  private book(id: string, take: () => void) {
+    const { card } = this.region.things.get(id)!.data;
+    const c = card!;
+    this.panel.show(c.title, (d, close) => {
+      el(d, "p", c.kind, "kind");
+      el(d, "p", c.tells);
+      el(d, "p", c.note, "note");
+      sources(d, this.m.claims, c.claimIds);
+      button(d, "Close the book", close, "main");
+    }, () => {
+      const fresh = this.store.add("books", id);
+      if (fresh) this.sound.effect("item");
+      this.talk.add(c.after);
+      take();
+    }, "leaf book");
   }
-
-  private debrief() {
-    this.panel.show("What you know now", (d, close) => {
-      for (const [title, list] of [["Told in the texts", this.m.debrief.told], ["Supported by evidence", this.m.debrief.known], ["Still open", this.m.debrief.open]] as const) {
-        if (!list.length) continue;
-        el(d, "h3", title);
-        const ul = document.createElement("ul");
-        for (const t of list) el(ul, "li", t.text);
-        d.append(ul);
+  private found(id: string, then: () => void) {
+    const i = this.m.items.find((x) => x.id === id)!;
+    this.store.add("items", id);
+    this.sound.effect("item");
+    this.panel.show("You found something!", (d, close) => {
+      d.insertBefore(icon(i.icon, "icon big"), d.firstChild);
+      el(d, "h3", i.name);
+      el(d, "p", i.text);
+      sources(d, this.m.claims, i.claimIds);
+      button(d, "Keep it", close, "main");
+    }, then, "found");
+  }
+  /** "What the books say", after the story. */
+  private books(closed = () => this.set(rules.finish(this.m, this.state, this.state.step))) {
+    this.panel.show("What the books say", (d, close) => {
+      for (const b of this.m.books) {
+        el(d, "h3", b.title);
+        const ul = el(d, "ul");
+        for (const l of b.lines) el(ul, "li", l.text);
+        sources(d, this.m.claims, [...new Set(b.lines.flatMap((l) => l.claimIds))]);
       }
-      el(d, "p", this.m.reconstruction, "small");
-      if (this.m.soon) el(d, "p", `Next king: ${this.m.soon}. Coming soon.`);
-      if (this.m.next) this.panel.button(d, "Go to the next mission", () => { close(); this.leave({ to: "next" }); });
-      this.panel.button(d, "Keep looking around", close, "");
-      this.panel.button(d, "Leave", () => { close(); this.leave({ to: "front" }); }, "");
-    });
+      button(d, "Continue", close, "main");
+    }, closed, "leaf wide");
+  }
+
+  private finished() {
+    this.box.dataset.step = this.state.step;
+    if (this.m.part === 0) return this.leave({ to: "next" });
+    this.sound.effect("done");
+    this.story = null;
+    this.panel.scene(false);
+    const items = this.m.items;
+    this.panel.show("Mission complete", (d, close) => {
+      d.insertBefore(icon("sun", "icon big"), d.firstChild);
+      el(d, "h3", this.m.done.title);
+      el(d, "p", this.m.done.text);
+      const row = el(d, "div", "", "found-row");
+      for (const i of items) { const s = el(row, "span"); s.append(icon(i.icon), i.name); }
+      el(d, "p", this.store.working ? "Saved on this device." : "This browser does not let the game save.", "small");
+      if (this.m.next) button(d, "Next part", () => this.leave({ to: "next" }), "main");
+      else el(d, "p", `Part ${this.m.part + 1} is coming soon.`, "note");
+      button(d, "What the books say", () => this.books(() => this.finished()));
+      button(d, "Play again", () => this.leave({ to: "again" }));
+      button(d, "Go to the start page", close, this.m.next ? "" : "main");
+    }, () => this.leave({ to: "front" }), "found");
   }
 
   private menu() {
     this.panel.show("Paused", (d, close) => {
-      const keep = () => saveSettings(this.settings);
-      this.panel.choice(d, "Subtitles", this.settings.caption, [["en", "English"], ["si", "Sinhala (draft)"], ["both", "Both"]], (v) => { this.settings.caption = v; keep(); });
-      this.panel.choice(d, "Subtitle size", this.settings.captionSize, [["1", "Normal"], ["1.3", "Large"], ["1.6", "Largest"]], (v) => { this.settings.captionSize = v; this.panel.size(v); keep(); });
-      this.panel.choice(d, "Picture quality", this.quality, [["low", "Low"], ["medium", "Medium"], ["high", "High"]], (v) => { this.auto = false; this.quality = v; this.applyQuality(); });
-      this.panel.choice(d, "Sound", this.settings.muted ? "off" : "on", [["on", "On"], ["off", "Off"]], (v) => { this.settings.muted = v === "off"; this.sound.mute(this.settings.muted); keep(); });
-      this.panel.choice(d, "Goal markers", this.settings.markers ? "on" : "off", [["on", "On"], ["off", "Off"]], (v) => { this.settings.markers = v === "on"; keep(); this.show(); });
-      mouseSettings(d, this.settings, keep);
-      el(d, "p", "Look: click the scene, then move the mouse. Escape lets go of it. Without a mouse: Q and R. Walk: W A S D or arrows. Run: Shift. Act: E. Notebook: N.", "small");
-      this.panel.button(d, "Continue", close);
-      if (!this.step) this.panel.button(d, "What you know now", () => this.debrief(), "");
-      this.panel.button(d, "Start again", () => {
-        const { x, z, heading } = this.m.spawn;
-        this.sound.stop();
-        this.speaker = null;
-        this.player.place(x, z);
-        this.player.face(THREE.MathUtils.degToRad(heading));
-        this.set(rules.start(this.m));
-        close();
-      }, "");
-      this.panel.button(d, "Leave", () => { close(); this.leave({ to: "front" }); }, "");
+      button(d, "Continue", close, "main");
+      if (!this.o.replay) {
+        button(d, "Start this mission again", () => { close(); this.leave({ to: "again" }); });
+        const items = this.m.items.filter((i) => this.store.save.items.includes(i.id));
+        if (items.length) { const row = el(d, "div", "", "found-row"); for (const i of items) { const s = el(row, "span"); s.append(icon(i.icon), i.name); } }
+      }
+      button(d, "Leave", () => { close(); this.leave({ to: this.o.replay ? "story" : "front" }); });
+      const more = el(d, "details");
+      more.open = true;
+      el(more, "summary", "Settings");
+      settingsForm(more, this.settings, () => { this.store.write(); this.apply(); });
+      el(d, "p", "Look: click the picture, then move the mouse. Escape lets go of it. Without a mouse: Q and R. Walk: W A S D or arrows. Run: Shift. Do something: E. Hint: H.", "small");
+      if (!this.store.working) el(d, "p", "This browser does not let the game save.", "note");
     });
   }
 
   private leave(e: Exit) {
     if (this.off.signal.aborted) return;
-    this.keepPlace();
+    if (!this.o.replay && this.step && this.step.kind !== "scene" && this.step.kind !== "steer") { this.state = { ...this.state, at: this.here() }; this.keep(); }
     this.close();
-    this.exit(e);
+    this.o.exit(e);
   }
   close() {
     if (this.off.signal.aborted) return;
@@ -459,5 +644,6 @@ export class Game {
     this.region.dispose();
     this.view.dispose();
     this.box.replaceChildren();
+    this.box.className = "";
   }
 }

@@ -3,19 +3,65 @@ import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { Look } from "./look";
 import type { Region } from "./region";
+import type { Feel } from "./types";
 
+/** How much each point of the skin belongs to a hand, so that red earth can colour the palms and fingers. */
+function markHands(mesh: THREE.SkinnedMesh) {
+  const g = mesh.geometry;
+  if (g.hasAttribute("hand")) return;
+  const isHand = mesh.skeleton.bones.map((b) => (/^(hand|index|middle|ring|pinky|thumb)_/.test(b.name) ? 1 : 0));
+  const { skinIndex, skinWeight } = g.attributes;
+  const out = new Float32Array(skinIndex.count);
+  for (let i = 0; i < out.length; i++) for (let k = 0; k < 4; k++) out[i] += isHand[skinIndex.getComponent(i, k)] * skinWeight.getComponent(i, k);
+  g.setAttribute("hand", new THREE.BufferAttribute(out, 1));
+}
+
+/** A person with a face. People of the same build share one file of movements. */
 export class Person {
   readonly body: THREE.Object3D;
   private readonly mixer: THREE.AnimationMixer;
   private readonly clips = new Map<string, THREE.AnimationAction>();
+  private readonly faces: THREE.Mesh[] = [];
+  private readonly meshes: THREE.Object3D[] = [];
+  private readonly mood = { open: 0, smile: 0, worry: 0, raise: 0 };
+  /** Open fingers, as the model was made. The movements all close them. */
+  private readonly fingers: { bone: THREE.Object3D; open: THREE.Quaternion }[] = [];
+  private readonly arms: { bone: THREE.Object3D; side: number }[] = [];
+  private readonly red = { value: 0 };
   private now = "";
+  private clock = Math.random() * 5;
+  private blinkAt = 1 + Math.random() * 3;
+  /** Set each frame while this person speaks. */
+  talking = false;
+  feel: Feel | null = null;
 
-  constructor(gltf: GLTF, rest = "idle") {
+  constructor(gltf: GLTF, moves: GLTF, rest = "idle") {
     // Several people can share one file, so each gets its own copy of the skeleton.
-    this.body = clone(gltf.scene);
-    this.body.traverse((o) => { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; });
+    this.body = new THREE.Group();
+    this.body.add(clone(gltf.scene));
+    this.body.traverse((o) => {
+      if (/^(index|middle|ring|pinky|thumb)_/.test(o.name)) this.fingers.push({ bone: o, open: o.quaternion.clone() });
+      if (/^lowerarm_/.test(o.name)) this.arms.push({ bone: o, side: o.name.endsWith("_l") ? 1 : -1 });
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      if ((m.material as THREE.Material).name === "skin") {
+        markHands(m as THREE.SkinnedMesh);
+        const own = (m.material as THREE.Material).clone();
+        own.onBeforeCompile = (s) => {
+          s.uniforms.uRed = this.red;
+          s.vertexShader = "attribute float hand;\nvarying float vHand;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vHand = hand;");
+          s.fragmentShader = "uniform float uRed;\nvarying float vHand;\n" + s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\n diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.62, 0.075, 0.02 ), uRed * smoothstep( 0.25, 0.9, vHand ) );");
+        };
+        own.customProgramCacheKey = () => "red hands";
+        m.material = own;
+      }
+      m.castShadow = m.receiveShadow = true;
+      m.frustumCulled = false;
+      this.meshes.push(m);
+      if (m.morphTargetDictionary) this.faces.push(m);
+    });
     this.mixer = new THREE.AnimationMixer(this.body);
-    for (const c of gltf.animations) this.clips.set(c.name, this.mixer.clipAction(c));
+    for (const c of moves.animations) this.clips.set(c.name, this.mixer.clipAction(c));
     this.play(rest);
   }
   /** Speed 1 is normal, and -1 plays the steps backwards. */
@@ -26,10 +72,38 @@ export class Person {
     if (!next) throw new Error(`No animation "${name}"`);
     next.reset().setEffectiveTimeScale(speed).play();
     const before = this.clips.get(this.now);
-    if (before) next.crossFadeFrom(before, 0.22, false);
+    if (before) next.crossFadeFrom(before, 0.28, false);
     this.now = name;
   }
-  update(dt: number) { this.mixer.update(dt); }
+  get playing() { return this.now; }
+  /** People out of sight cost nothing. */
+  show(on: boolean) { for (const m of this.meshes) m.visible = on; }
+  update(dt: number) {
+    this.mixer.update(dt);
+    // Looking at one's hands: open them, turn the palms up, and show the red earth.
+    this.red.value += ((this.now === "hands" ? 1 : 0) - this.red.value) * (1 - Math.exp(-dt * 6));
+    if (this.red.value > 0.01) {
+      for (const f of this.fingers) f.bone.quaternion.slerp(f.open, this.red.value * 0.85);
+      for (const a of this.arms) a.bone.rotateY(a.side * PALM_UP * this.red.value);
+    }
+    this.clock += dt;
+    // Blinks take a fifth of a second. The mouth follows no recording yet, only the length of the line.
+    if (this.clock > this.blinkAt + 0.2) this.blinkAt = this.clock + 1.6 + Math.random() * 3.4;
+    const blink = this.clock > this.blinkAt ? Math.sin(((this.clock - this.blinkAt) / 0.2) * Math.PI) : 0;
+    const t = this.clock;
+    const ease = 1 - Math.exp(-dt * 9);
+    const to = (k: "open" | "smile" | "worry" | "raise", v: number, s = ease) => { this.mood[k] += (v - this.mood[k]) * s; };
+    to("open", this.talking ? 0.12 + 0.5 * Math.abs(Math.sin(t * 8.3) * Math.sin(t * 5.1 + 1)) : 0, 1 - Math.exp(-dt * 22));
+    to("smile", this.feel === "smile" ? 0.75 : this.feel ? 0 : 0.18);
+    to("worry", this.feel === "worry" ? 0.85 : 0);
+    to("raise", this.feel === "raise" ? 0.8 : this.talking ? 0.2 + 0.2 * Math.sin(t * 1.7) : 0);
+    for (const m of this.faces) {
+      const names = m.morphTargetDictionary!;
+      const set = (k: string, v: number) => { if (k in names) m.morphTargetInfluences![names[k]] = v; };
+      set("blink", blink);
+      for (const [k, v] of Object.entries(this.mood)) set(k, v);
+    }
+  }
   /** Turns the shorter way round, in radians per second. */
   turn(to: number, step: number) {
     const d = Math.atan2(Math.sin(to - this.body.rotation.y), Math.cos(to - this.body.rotation.y));
@@ -37,6 +111,7 @@ export class Person {
   }
 }
 
+const PALM_UP = -1.7;
 const RADIUS = 0.38;
 
 export class Player extends Person {
@@ -50,9 +125,11 @@ export class Player extends Person {
   walked = 0;
   ran = 0;
   turned = 0;
+  /** Holding wood, leaves or rope. */
+  carrying = false;
 
-  constructor(gltf: GLTF, private readonly world: Region, spawn: { x: number; z: number; heading: number }) {
-    super(gltf);
+  constructor(gltf: GLTF, moves: GLTF, private readonly world: Region, spawn: { x: number; z: number; heading: number }) {
+    super(gltf, moves);
     this.distance = world.cameraDistance;
     this.place(spawn.x, spawn.z);
     this.face(THREE.MathUtils.degToRad(spawn.heading));
@@ -79,23 +156,22 @@ export class Player extends Person {
     const ahead = k("KeyW", "ArrowUp") - k("KeyS", "ArrowDown");
     const moving = right !== 0 || ahead !== 0;
     if (frozen || !moving) {
-      this.play("idle");
-      return this.update(dt);
+      this.play(this.carrying ? "carry" : "idle");
+      return;
     }
-    const run = ahead > 0 && k("ShiftLeft", "ShiftRight") > 0;
+    const run = !this.carrying && ahead > 0 && k("ShiftLeft", "ShiftRight") > 0;
     const heading = Math.atan2(-right, ahead) + this.yaw;
     const dir = new THREE.Vector3(Math.sin(heading), 0, Math.cos(heading));
     // Models face +z in the engine, and yaw 0 looks along +z.
     const before = this.walked;
-    let left = (run ? 4.6 : 1.9) * dt;
+    let left = (run ? 5 : this.carrying ? 3 : 2.5) * dt;
     while (left > 0) {
       const d = Math.min(left, 0.15);
       left -= d;
       this.stepOnce(dir, d);
     }
     if (run) this.ran += Math.max(0, this.walked - before);
-    this.play(run ? "run" : "walk", ahead < 0 ? -1 : 1);
-    this.update(dt);
+    this.play(this.carrying ? "carrywalk" : run ? "run" : "walk", ahead < 0 ? -1 : this.carrying ? 1.3 : 1);
   }
 
   private stepOnce(dir: THREE.Vector3, d: number) {
@@ -137,7 +213,7 @@ export class Player extends Person {
 
   /** The camera sits behind the shoulder and comes closer when rock or ground is in the way. */
   camera(camera: THREE.PerspectiveCamera, dt: number, still: boolean) {
-    const head = new THREE.Vector3(this.at.x, this.at.y + 1.55, this.at.z);
+    const head = new THREE.Vector3(this.at.x, this.at.y + this.world.eyeHeight, this.at.z);
     const { yaw, pitch } = this.view;
     const back = new THREE.Vector3(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
     const free = this.hits(head, back, this.world.cameraDistance + 0.4);

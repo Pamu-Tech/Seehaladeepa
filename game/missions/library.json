@@ -1,0 +1,559 @@
+{
+ "schemaVersion": 3,
+ "id": "library",
+ "revision": 1,
+ "region": "library",
+ "king": "vijaya",
+ "part": 0,
+ "title": "The history room",
+ "synopsis": "Learn the controls, open four old books and go through the time door.",
+ "goals": [
+  "Learn to look and walk",
+  "Open the four old books",
+  "Go through the time door"
+ ],
+ "minutes": [
+  3,
+  5
+ ],
+ "player": "visitor",
+ "spawn": {
+  "x": 0,
+  "z": 2.5,
+  "heading": 180
+ },
+ "people": [
+  {
+   "id": "visitor",
+   "model": "visitor",
+   "moves": "m",
+   "name": "You",
+   "figure": false
+  },
+  {
+   "id": "guide",
+   "model": "guide",
+   "moves": "f",
+   "name": "Guide",
+   "figure": false
+  }
+ ],
+ "items": [],
+ "things": [
+  {
+   "id": "dipavamsa",
+   "label": "the Dipavamsa",
+   "verb": "open",
+   "x": -3.1,
+   "z": -1.9,
+   "y": 1.05,
+   "model": "book_dipavamsa",
+   "heading": 29,
+   "card": {
+    "title": "Dipavamsa",
+    "kind": "A chronicle in Pali, from about the 4th to early 5th century CE",
+    "tells": "It tells of Vijaya's exile, his voyage, the landing, the first towns, his reign of 38 years, and his message to his brother Sumitta.",
+    "note": "It does not mention Kuveni.",
+    "claimIds": [
+     "dipavamsa-date",
+     "dipavamsa-silence"
+    ],
+    "after": [
+     {
+      "who": "guide",
+      "si": "මේ දීපවංශය. විජයගේ කතාව කියන පරණ පොතක්. හැබැයි මේකේ කුවේණි ගැන නෑ.",
+      "en": "This is the Dipavamsa, an old book that tells Vijaya's story. But it does not mention Kuveni.",
+      "mark": "source",
+      "claimIds": [
+       "dipavamsa-silence"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mahavamsa",
+   "label": "the Mahavamsa",
+   "verb": "open",
+   "x": 3.1,
+   "z": -1.9,
+   "y": 1.05,
+   "model": "book_mahavamsa",
+   "heading": -29,
+   "card": {
+    "title": "Mahavamsa",
+    "kind": "A chronicle in Pali, from about the 5th to 6th century CE",
+    "tells": "Most of our story comes from it. This is also where we meet Kuveni.",
+    "note": "It does not prove that the events happened. It was written hundreds of years later.",
+    "claimIds": [
+     "mahavamsa-date",
+     "kuvanna-meeting"
+    ],
+    "after": [
+     {
+      "who": "guide",
+      "si": "මේ මහාවංශය. අපේ කතාවේ වැඩි කොටසක් එන්නේ මේකෙන්. කුවේණි අපිට හම්බවෙන්නෙත් මේකේ.",
+      "en": "This is the Mahavamsa. Most of our story comes from it. This is also where we meet Kuveni.",
+      "mark": "source",
+      "claimIds": [
+       "kuvanna-meeting"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "commentary",
+   "label": "the Vamsatthappakasini",
+   "verb": "open",
+   "x": -3.1,
+   "z": 1.9,
+   "y": 1.05,
+   "model": "book_commentary",
+   "heading": 151,
+   "card": {
+    "title": "Vamsatthappakasini",
+    "kind": "A later commentary in Pali. Its date still needs review",
+    "tells": "It explains difficult words in the Mahavamsa, and speaks of a place under the ground.",
+    "note": "It explains another book, so it is not a separate witness.",
+    "claimIds": [
+     "commentary-chamber"
+    ],
+    "after": [
+     {
+      "who": "guide",
+      "si": "මේ වංසත්ථප්පකාසිනී. නම දිගයි නේද? මේකෙන් මහාවංශයේ අමාරු වචන තේරුම් කරලා දෙනවා.",
+      "en": "This is the Vamsatthappakasini. A long name, isn't it? It explains the difficult words in the Mahavamsa.",
+      "mark": "source",
+      "claimIds": [
+       "commentary-chamber"
+      ],
+      "feel": "smile"
+     },
+     {
+      "who": "guide",
+      "si": "පොළොව යට තැනක් ගැනත් මේකේ කියනවා. ඒක මතක තියාගන්න!",
+      "en": "It also speaks of a place under the ground. Remember that!",
+      "mark": "source",
+      "claimIds": [
+       "commentary-chamber"
+      ],
+      "feel": "raise"
+     }
+    ]
+   }
+  },
+  {
+   "id": "stories",
+   "label": "the Sihalavatthu",
+   "verb": "open",
+   "x": 3.1,
+   "z": 1.9,
+   "y": 1.05,
+   "model": "book_stories",
+   "heading": -151,
+   "card": {
+    "title": "Sihalavatthu",
+    "kind": "A collection of old Buddhist stories. Its date still needs review",
+    "tells": "It keeps old stories. We will need it for later kings.",
+    "note": "We found no story about Vijaya in it, so we never use it for him.",
+    "claimIds": [
+     "sihalavatthu-no-vijaya"
+    ],
+    "after": [
+     {
+      "who": "guide",
+      "si": "මේ සීහළවත්ථු. පරණ කතා එකතුවක්. මේකේ විජයගේ කතාවක් අපිට හම්බවුණේ නෑ. මේක පස්සේ රජවරුන්ට ඕන වෙයි.",
+      "en": "This is the Sihalavatthu, a collection of old stories. We found no Vijaya story in it. We will need it for later kings.",
+      "mark": "source",
+      "claimIds": [
+       "sihalavatthu-no-vijaya"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "map",
+   "label": "the great map",
+   "verb": "look at",
+   "x": 0,
+   "z": 1.3,
+   "y": 1.0,
+   "reach": 2.2
+  },
+  {
+   "id": "door",
+   "label": "the time door",
+   "verb": "go through",
+   "x": 0,
+   "z": -4.3,
+   "y": 1.6,
+   "reach": 2.1
+  }
+ ],
+ "scenes": [
+  {
+   "id": "welcome",
+   "title": "Welcome to the history room",
+   "about": "The guide welcomes you.",
+   "mark": "invented",
+   "claimIds": [],
+   "shots": [
+    {
+     "seconds": 5.5,
+     "from": [
+      4.6,
+      2.9,
+      3.6
+     ],
+     "look": [
+      -1.5,
+      1.3,
+      -2.5
+     ],
+     "to": [
+      2.4,
+      2.2,
+      3.4
+     ],
+     "lookTo": [
+      -1.6,
+      1.2,
+      -0.6
+     ],
+     "lens": 62
+    },
+    {
+     "seconds": 4.5,
+     "from": [
+      0.45,
+      1.5,
+      1.7
+     ],
+     "look": [
+      0,
+      1.42,
+      0
+     ],
+     "to": [
+      0.25,
+      1.5,
+      1.4
+     ],
+     "lens": 34,
+     "on": "guide"
+    }
+   ],
+   "lines": [
+    {
+     "at": 1.0,
+     "who": "guide",
+     "si": "ආයුබෝවන්! මේ අපේ ඉතිහාස කාමරය. මේ පොත් ඇතුළේ රජවරුන්ගේ කතා හැංගිලා තියෙනවා.",
+     "en": "Welcome! This is our history room. The stories of kings are hidden inside these books.",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "smile"
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "who": "guide",
+     "play": "talk"
+    }
+   ]
+  },
+  {
+   "id": "travel",
+   "title": "The journey into the past",
+   "about": "The pages of the books become a sea, and we meet a ship.",
+   "mark": "invented",
+   "claimIds": [],
+   "shots": [
+    {
+     "seconds": 7.5,
+     "from": [
+      0,
+      2.5,
+      3.6
+     ],
+     "look": [
+      0,
+      1.8,
+      -4
+     ],
+     "to": [
+      0,
+      1.8,
+      -2.2
+     ],
+     "lookTo": [
+      0,
+      1.9,
+      -6
+     ],
+     "lens": 60
+    },
+    {
+     "seconds": 9,
+     "from": [
+      2000,
+      70,
+      70
+     ],
+     "look": [
+      2000,
+      40,
+      -20
+     ],
+     "to": [
+      2000,
+      30,
+      10
+     ],
+     "lookTo": [
+      2000,
+      6,
+      -60
+     ],
+     "lens": 62
+    },
+    {
+     "seconds": 9,
+     "from": [
+      2000,
+      28,
+      6
+     ],
+     "look": [
+      2000,
+      3,
+      -70
+     ],
+     "to": [
+      2013,
+      5.5,
+      -56
+     ],
+     "lookTo": [
+      2000,
+      3,
+      -80
+     ],
+     "lens": 52
+    }
+   ],
+   "lines": [
+    {
+     "at": 1.2,
+     "who": "narrator",
+     "si": "පොත් පිටු රැළි වෙනවා. රැළි මහ මුහුදක් වෙනවා.",
+     "en": "The pages become waves. The waves become a great sea.",
+     "mark": "invented",
+     "claimIds": []
+    },
+    {
+     "at": 15,
+     "who": "narrator",
+     "si": "අපි යනවා, හුඟක් ඈත අතීතයකට.",
+     "en": "We are going to a time long, long ago.",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "event": "pages"
+    },
+    {
+     "at": 0,
+     "who": "guide",
+     "play": "cheer"
+    },
+    {
+     "at": 7.5,
+     "event": "sea"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "welcome",
+   "kind": "scene",
+   "scene": "welcome",
+   "goal": "Meet the guide",
+   "mood": "room",
+   "people": {
+    "guide": {
+     "x": -1.7,
+     "z": 1.5,
+     "heading": 55
+    },
+    "visitor": {
+     "x": 0,
+     "z": 2.5,
+     "heading": 180
+    }
+   }
+  },
+  {
+   "id": "look",
+   "kind": "look",
+   "goal": "Move the mouse to look around",
+   "say": [
+    {
+     "who": "guide",
+     "si": "මවුස් එක හොල්ලලා වටපිට බලන්න.",
+     "en": "Move the mouse to look around.",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ],
+   "hint": {
+    "seconds": 14,
+    "text": "Click the picture first, then move the mouse. You can also turn with Q and R."
+   }
+  },
+  {
+   "id": "walk",
+   "kind": "move",
+   "goal": "Walk with W, A, S and D",
+   "say": [
+    {
+     "who": "guide",
+     "si": "හරි! දැන් W, A, S, D යතුරුවලින් ඇවිදලා බලමු.",
+     "en": "Good! Now let's walk with the W, A, S and D keys.",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "smile"
+    }
+   ],
+   "hint": {
+    "seconds": 14,
+    "text": "Hold down W to walk forward. The arrow keys work too."
+   }
+  },
+  {
+   "id": "books",
+   "kind": "open",
+   "things": [
+    "dipavamsa",
+    "mahavamsa",
+    "commentary",
+    "stories"
+   ],
+   "goal": "Open the four glowing books",
+   "say": [
+    {
+     "who": "guide",
+     "si": "අර දිලිසෙන පොත පේනවද? ළඟට ගිහින් E යතුර ඔබන්න.",
+     "en": "Can you see that glowing book? Go close and press E.",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "raise"
+    }
+   ],
+   "hint": {
+    "seconds": 40,
+    "text": "The four books lie on stands in the corners of the room. Look for the golden lights."
+   }
+  },
+  {
+   "id": "map",
+   "kind": "use",
+   "thing": "map",
+   "goal": "Look at the great map on the table",
+   "say": [
+    {
+     "who": "guide",
+     "si": "බලන්න! පොත් හතරම එකතු වුණා. සිතියම එළිය වෙනවා!",
+     "en": "Look! All four books are together. The map is lighting up!",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "smile"
+    }
+   ],
+   "after": [
+    {
+     "who": "guide",
+     "si": "මේ පොත් ලියලා තියෙන්නේ විජය කුමාරයාගේ කාලෙට අවුරුදු සිය ගණනකට පස්සේ. ඒ නිසා අපි කතාව අහලා, පොත් සසඳලා බලමු.",
+     "en": "These books were written hundreds of years after Prince Vijaya's time. So let's hear the story and compare the books.",
+     "mark": "source",
+     "claimIds": [
+      "writing-gap"
+     ]
+    }
+   ],
+   "hint": {
+    "seconds": 30,
+    "text": "The map is on the big table in the middle of the room."
+   },
+   "view": {
+    "seconds": 9,
+    "from": [
+     0,
+     2.7,
+     1.5
+    ],
+    "to": [
+     0,
+     2.2,
+     0.9
+    ],
+    "look": [
+     0,
+     0.8,
+     -0.15
+    ],
+    "lens": 46
+   }
+  },
+  {
+   "id": "door",
+   "kind": "use",
+   "thing": "door",
+   "goal": "Go to the time door",
+   "say": [
+    {
+     "who": "guide",
+     "si": "ලෑස්තිද? එහෙනම් යමු අතීතයට!",
+     "en": "Ready? Then let's go to the past!",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "smile"
+    }
+   ],
+   "hint": {
+    "seconds": 30,
+    "text": "The time door is the bright arch behind the big table."
+   }
+  },
+  {
+   "id": "travel",
+   "kind": "scene",
+   "scene": "travel",
+   "goal": "Go to the past",
+   "people": {
+    "visitor": {
+     "x": 0,
+     "z": -1.9,
+     "heading": 180
+    },
+    "guide": {
+     "x": -1.9,
+     "z": -2.6,
+     "heading": 60
+    }
+   }
+  }
+ ],
+ "books": [],
+ "done": {
+  "title": "The door is open",
+  "text": "You found all four books."
+ },
+ "next": "vijaya-1"
+}
