@@ -5,6 +5,9 @@ declare const __ASSETS__: Record<string, number>;
 const regions: Record<RegionId, string[]> = {
   library: ["map.json", "library.glb", "guide.glb", "visitor.glb", "moves_m.glb", "moves_f.glb", "ship.glb"],
   landing: ["ship.glb", "nature.glb", "camp.glb", "animals.glb", "vijaya.glb", "holyman.glb", "follower1.glb", "follower2.glb", "follower3.glb", "follower4.glb", "follower5.glb", "moves_m.glb"],
+  forest: ["nature.glb", "camp.glb", "animals.glb", "props.glb", "cave.glb", "vijaya.glb", "kuveni.glb", "follower1.glb", "follower2.glb", "follower3.glb", "follower4.glb", "follower5.glb", "moves_m.glb", "moves_f.glb"],
+  city: ["nature.glb", "camp.glb", "props.glb", "town.glb", "vijaya.glb", "kuveni.glb", "follower1.glb", "follower4.glb", "follower5.glb", "yakkha1.glb", "yakkha2.glb", "yakkha3.glb", "moves_m.glb", "moves_f.glb"],
+  kingdom: ["map.json", "nature.glb", "camp.glb", "animals.glb", "props.glb", "town.glb", "vijaya.glb", "vijaya_old.glb", "kuveni.glb", "son.glb", "daughter.glb", "queen.glb", "upatissa.glb", "messenger.glb", "follower1.glb", "follower2.glb", "follower3.glb", "follower4.glb", "follower5.glb", "moves_m.glb", "moves_f.glb"],
 };
 export function regionFiles(region: RegionId): [string, number][] {
   return regions[region].map((f) => {

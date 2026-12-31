@@ -44,7 +44,7 @@ export class Story {
   shot = -1;
   private readonly acts: Act[];
 
-  constructor(readonly scene: Scene, private readonly crowd: Crowd, private readonly camera: Camera, private readonly event: (name: string) => void) {
+  constructor(readonly scene: Scene, private readonly crowd: Crowd, private readonly camera: Camera, private readonly event: (a: Act) => void) {
     this.acts = [...scene.acts].sort((a, b) => a.at - b.at);
   }
   get share() { return this.t / lengthOf(this.scene); }
@@ -60,12 +60,13 @@ export class Story {
     return this.t < lengthOf(this.scene);
   }
   private act(a: Act) {
-    if (a.event) this.event(a.event);
+    if (a.event || a.title || a.mood) this.event(a);
     if (!a.who) return;
     const p = this.crowd.get(a.who);
     if (a.to) this.crowd.lead(a.who, a.to, a.seconds ?? 0);
     if (a.heading !== undefined) p.person.body.rotation.y = THREE.MathUtils.degToRad(a.heading);
     if (a.play) { p.goal = null; p.rest = a.play; p.person.play(a.play); }
     if (a.feel) p.feel = a.feel;
+    if (a.holds !== undefined) this.crowd.hold(a.who, a.holds);
   }
 }

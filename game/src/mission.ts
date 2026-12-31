@@ -19,19 +19,32 @@ export function finish(m: MissionFile, s: State, id: string): State {
 export function wanted(m: MissionFile, s: State): string[] {
   const step = current(m, s);
   if (!step) return [];
-  const all = step.kind === "open" || step.kind === "gather" || step.kind === "choose" ? step.things : step.kind === "use" ? [step.thing] : step.kind === "help" ? step.men : step.kind === "build" ? step.stages : [];
-  return all.filter((x) => !s.got.includes(x));
+  if (step.kind === "turn") return step.things.filter((x) => turned(s, x) !== step.turns[x]);
+  if (step.kind === "trail") return step.points.map((_, i) => `point-${i}`).slice(s.got.length, s.got.length + 1);
+  if (step.kind === "post" && s.got.length >= step.men.length) return [];
+  const all = "things" in step ? step.things : step.kind === "use" ? [step.thing] : step.kind === "help" || step.kind === "meet" ? step.men : step.kind === "build" ? step.stages : [];
+  const left = all.filter((x) => !s.got.includes(x));
+  return step.kind === "find" && step.ordered ? left.slice(0, 1) : left;
 }
 /** Opens, helps, picks up or builds one thing. Anything the step does not wait for changes nothing. */
 export function take(m: MissionFile, s: State, id: string): State {
   const step = current(m, s);
+  // A stone can be turned on after it was right, and four quarters are none.
+  if (step?.kind === "turn" && step.things.includes(id)) {
+    const next = { ...s, got: turned(s, id) === 3 ? s.got.filter((x) => x !== id) : [...s.got, id] };
+    return wanted(m, next).length ? next : finish(m, next, step.id);
+  }
   if (!step || !wanted(m, s).includes(id)) return s;
+  if (step.kind === "pick") return id === step.right ? finish(m, s, step.id) : s;
+  if (step.kind === "order" && step.things[s.got.length] !== id) return s.got.length ? { ...s, got: [] } : s;
   if (step.kind === "choose") return finish(m, { ...s, choice: id }, step.id);
   if (step.kind === "build" && wanted(m, s)[0] !== id) return s; // The poles come before the roof.
   const next = { ...s, got: [...s.got, id] };
   // Helped men must still be led into the shade, so that step ends when they arrive.
   return step.kind !== "help" && !wanted(m, next).length ? finish(m, next, step.id) : next;
 }
+/** Quarter turns that a stone has made. */
+export const turned = (s: State, id: string) => s.got.filter((x) => x === id).length;
 /** Parts of the camp that stand by now. */
 export function built(m: MissionFile, s: State): string[] {
   const now = s.step === END ? m.steps.length : m.steps.findIndex((x) => x.id === s.step);
@@ -45,6 +58,19 @@ export function peopleAt(m: MissionFile, step: string): Record<string, Place | n
 export function moodAt(m: MissionFile, step: string) {
   const last = m.steps.findIndex((x) => x.id === step);
   return m.steps.slice(0, (last < 0 ? m.steps.length : last) + 1).findLast((x) => x.mood)?.mood ?? "clear";
+}
+
+/** What the player holds and how they walk at a step. */
+export function manner(m: MissionFile, step: string): { holds: string | null; gait: "sneak" | null } {
+  const last = m.steps.findIndex((x) => x.id === step);
+  const upTo = m.steps.slice(0, (last < 0 ? m.steps.length : last) + 1);
+  return { holds: upTo.findLast((x) => x.holds !== undefined)?.holds ?? null, gait: upTo.findLast((x) => x.gait !== undefined)?.gait ?? null };
+}
+/** Whether a thing is there at a step. */
+export function present(m: MissionFile, t: { from?: string; until?: string }, step: string) {
+  const at = (id: string) => m.steps.findIndex((x) => x.id === id);
+  const now = at(step) < 0 ? m.steps.length : at(step);
+  return (!t.from || now >= at(t.from)) && (!t.until || now < at(t.until));
 }
 
 const strings = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === "string");

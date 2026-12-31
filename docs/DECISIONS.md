@@ -93,3 +93,13 @@ Technical choice, 31 December 2026, after measuring. On the owner's Intel chip e
 
 ## G18. Elara is not on the kings' road
 Asked for by the owner on 31 December 2026. **It replaces row 6 of the kings' table in `docs/VIJAYA_MISSION_PROMPT.md`.** The road is one shared list (`web/content/fixtures/campaign.json`), so Elara is gone from the game and from the website's journey. Dutugemunu now follows Devanampiyatissa. The owner's documents keep their wording.
+
+## G19. How the hard parts of Parts 2 to 5 are told
+Decided while building, for the owner to confirm. The outcome of every scene is the one in the Mahavamsa.
+- **The noose and the sword** are named by the narrator, not shown. The rice from the ships of "devoured" traders is told on the source card, as something the book says about yakkhas and not as true.
+- **The attack on Sirisavatthu** is shown as drums that stop and lights that go out. The guests are families at a wedding. The narrator says that many lost their lives, and that only the winners' story has come down to us.
+- **Kuveni's farewell** shows Vijaya asking her to leave the children, as in VII.59 to 62. Her death and the flight of the children are only told.
+- **Invented and marked so:** the tracks, thread door, turning stones, watchmen, things left behind, the spindle, Vijaya's regret, the closeness of the villages and the look of everything.
+
+## G20. New kinds of steps
+Technical choice. Missions stay data: `find`, `order`, `pick`, `turn`, `meet`, `trail`, `post` and `map` were added to the step kinds, and `scripts/build-content.mjs` checks each of them. The chamber under the ground lies far to the east in the forest's own world, so that a scene can cut to it without a second download. Only the nearest three flames are real lights.

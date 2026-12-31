@@ -108,6 +108,19 @@ export class Panel {
     say(this.wave, w, w, w === "up" ? "Big wave! Hold the ship like this" : `Big wave! Turn ${w} (${w === "left" ? "A" : "D"})`);
   }
 
+  /** Where a call comes from, for players who do not hear it. `angle` is in radians, more than 0 to the left. */
+  call(name: string | null, angle: number) {
+    this.helm.hidden = !name;
+    this.wave.hidden = true;
+    if (!name) return;
+    const a = Math.atan2(Math.sin(angle), Math.cos(angle));
+    const way = Math.abs(a) < 0.5 ? "ahead" : Math.abs(a) > 2.3 ? "behind you" : a > 0 ? "to the left" : "to the right";
+    const text = `${name} calls: ${way}`;
+    if (this.light.dataset.key === text) return;
+    this.light.dataset.key = text;
+    this.light.replaceChildren(icon(way === "ahead" ? "up" : way === "to the left" ? "left" : way === "to the right" ? "right" : "down"), text);
+  }
+
   line(l: Line | null, mode: Settings["caption"], who: string, story: boolean) {
     this.nextButton.hidden = !l || story;
     const id = l && mode !== "off" ? `${mode}${who}${l.en}` : "";

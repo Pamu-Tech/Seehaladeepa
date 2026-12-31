@@ -23,7 +23,7 @@ ONLY = ARGS[ARGS.index("--only") + 1].split(",") if "--only" in ARGS else None
 
 SKIN = {"light": (0.80, 0.60, 0.47), "warm": (0.66, 0.46, 0.34), "brown": (0.54, 0.36, 0.26), "deep": (0.42, 0.27, 0.19)}
 BLACK, GREY, WHITE = (0.022, 0.016, 0.014), (0.30, 0.28, 0.27), (0.80, 0.78, 0.74)
-GOLD = (0.86, 0.55, 0.14)
+GOLD, COPPER = (0.86, 0.55, 0.14), (0.72, 0.28, 0.12)
 PEOPLE = {
     # The player. A young prince in worn finery.
     "vijaya": dict(base="M", skin="warm", height=1.0, head=1.24, eyes=1.46, slim=0.86, chest=0.90, jaw=0.95, hair="long", band=GOLD, cloth=(0.50, 0.055, 0.05), trim=GOLD, sash=(0.78, 0.40, 0.09), hem=0.42, jewels=True),
@@ -34,6 +34,20 @@ PEOPLE = {
     "follower5": dict(base="M", skin="warm", height=0.98, head=1.22, eyes=1.36, slim=0.88, chest=0.92, jaw=1.0, hair="tied", hairColour=GREY, moustache=GREY, cloth=(0.33, 0.12, 0.23), trim=(0.74, 0.62, 0.40), hem=0.44),
     "holyman": dict(base="M", skin="brown", height=0.97, head=1.24, eyes=1.34, slim=0.80, chest=0.86, jaw=0.96, hair="jata", hairColour=WHITE, beard=(WHITE, 0.24), brows=WHITE, cloth=(0.80, 0.36, 0.06), trim=(0.62, 0.24, 0.04), sash=(0.80, 0.36, 0.06), hem=0.30),
     "guide": dict(base="F", skin="warm", height=0.97, head=1.24, eyes=1.36, slim=0.98, chest=1.0, jaw=1.0, hair="bun", blouse=(0.70, 0.42, 0.10), cloth=(0.05, 0.20, 0.26), trim=GOLD, sash=(0.05, 0.20, 0.26), hem=0.10, earrings=True),
+    # Kuveni and the Yakkha people of Sirisavatthu. Leaf, bark and indigo colours, copper, and flowers. People with homes, not monsters.
+    # The upper cloth has one colour, so that it reads as a wrapped cloth. Sewn blouses came much later.
+    "kuveni": dict(base="F", skin="deep", height=1.0, head=1.23, eyes=1.44, slim=0.94, chest=0.98, jaw=0.94, hair="long", band=COPPER, blouse=(0.36, 0.090, 0.150), cloth=(0.045, 0.200, 0.115), trim=COPPER, sash=(0.36, 0.090, 0.150), hem=0.12, jewels=True, metal=COPPER),
+    "yakkha1": dict(base="M", skin="deep", height=1.05, head=1.22, eyes=1.32, slim=1.02, chest=1.04, jaw=1.08, hair="topknot", beard=(BLACK, 0.05), cloth=(0.060, 0.070, 0.210), trim=COPPER, sash=(0.55, 0.32, 0.08), hem=0.40, jewels=True, metal=COPPER),
+    "yakkha2": dict(base="F", skin="brown", height=0.96, head=1.25, eyes=1.40, slim=1.0, chest=1.0, jaw=1.0, hair="bun", blouse=(0.060, 0.070, 0.210), cloth=(0.060, 0.070, 0.210), trim=(0.75, 0.60, 0.30), sash=(0.060, 0.070, 0.210), hem=0.12, earrings=True, metal=COPPER),
+    "yakkha3": dict(base="M", skin="deep", height=0.97, head=1.28, eyes=1.46, slim=0.84, chest=0.88, jaw=0.92, hair="curly", cloth=(0.40, 0.20, 0.05), trim=(0.06, 0.16, 0.12), hem=0.52, earrings=True, metal=COPPER),
+    # Vijaya after many years as king, his chaplain Upatissa, the queen from Madhura, and the man who carries the last letter.
+    "vijaya_old": dict(base="M", skin="warm", height=0.99, head=1.24, eyes=1.38, slim=0.95, chest=0.95, jaw=1.0, hair="long", hairColour=(0.44, 0.42, 0.40), beard=((0.50, 0.48, 0.46), 0.06), brows=(0.38, 0.36, 0.34), band=GOLD, cloth=(0.62, 0.55, 0.42), trim=GOLD, sash=(0.42, 0.050, 0.045), hem=0.24, jewels=True),
+    "upatissa": dict(base="M", skin="brown", height=0.99, head=1.23, eyes=1.32, slim=0.90, chest=0.92, jaw=1.0, hair="tied", beard=(BLACK, 0.12), cloth=(0.76, 0.72, 0.62), trim=(0.62, 0.36, 0.08), sash=(0.76, 0.72, 0.62), hem=0.28),
+    "queen": dict(base="F", skin="warm", height=0.98, head=1.24, eyes=1.44, slim=0.96, chest=0.98, jaw=0.96, hair="bun", blouse=(0.80, 0.46, 0.08), cloth=(0.55, 0.05, 0.07), trim=GOLD, sash=(0.80, 0.46, 0.08), hem=0.10, jewels=True),
+    "messenger": dict(base="M", skin="deep", height=1.0, head=1.24, eyes=1.38, slim=0.88, chest=0.92, jaw=0.98, hair="short", moustache=BLACK, cloth=(0.10, 0.24, 0.27), trim=(0.78, 0.62, 0.34), sash=(0.72, 0.42, 0.10), hem=0.52),
+    # Kuveni's son and daughter.
+    "son": dict(base="M", skin="brown", height=0.68, head=1.56, eyes=1.56, slim=0.90, chest=0.80, jaw=0.96, hair="curly", cloth=(0.40, 0.20, 0.05), trim=COPPER, hem=0.50),
+    "daughter": dict(base="F", skin="brown", height=0.60, head=1.62, eyes=1.56, slim=0.94, chest=0.84, jaw=0.94, hair="bun", blouse=(0.36, 0.090, 0.150), cloth=(0.36, 0.090, 0.150), trim=COPPER, sash=(0.36, 0.090, 0.150), hem=0.30),
     # The young visitor whom the player moves in the library.
     "visitor": dict(base="M", skin="warm", height=0.80, head=1.42, eyes=1.45, slim=0.86, chest=0.80, jaw=0.88, hair="parted", shirt=(0.88, 0.62, 0.20), shorts=(0.10, 0.17, 0.30), satchel=(0.33, 0.16, 0.07)),
 }
@@ -44,6 +58,8 @@ MOVES = {
     "carry": ("Idle_Loop", {"arms": "carry"}), "carrywalk": ("Walk_Loop", {"arms": "carry"}),
     "point": ("Idle_Loop", {"arms": "point"}), "hands": ("Idle_Loop", {"arms": "hands"}), "steer": ("Idle_Loop", {"arms": "steer"}),
     "sit": ("Idle_Loop", {"legs": "crossed", "arms": "knees"}), "tired": ("Idle_Loop", {"legs": "slump", "arms": "slump"}), "sad": ("Idle_Loop", {"arms": "sad"}),
+    "lamp": ("Idle_Loop", {"arms": "lamp"}), "lampwalk": ("Walk_Loop", {"arms": "lamp"}), "sneak": ("Crouch_Fwd_Loop", {}), "push": ("Push_Loop", {}), "bow": ("Idle_Loop", {"arms": "bow"}),
+    "spin": ("Idle_Loop", {"legs": "crossed", "arms": "spin"}), "sitwork": ("Fixing_Kneeling", {"legs": "crossed"}), "eat": ("Idle_Loop", {"legs": "crossed", "arms": "eat"}),
 }
 
 
@@ -737,7 +753,7 @@ def dress(b):
                 pts = [(-160, 1.03, 0.0), (-130, 1.07, 0.0), (-105, 1.17, 0.0), (-88, 1.29, 0.05), (-85, H - 0.07, 0.10), (-70, H - 0.01, 0.13), (70, H - 0.01, 0.13), (85, H - 0.10, 0.10), (110, 1.2, 0.02), (150, 1.04, 0.0)]
             strip(b, pts, wide, s["sash"], s["trim"], offset=0.012 if "blouse" not in s else 0.016)
     if s.get("jewels"):
-        g = material("gold", GOLD, 0.32, 0.85)
+        g = material("gold", s.get("metal", GOLD), 0.32, 0.85)
         ring = []
         for a in np.linspace(0, 2 * math.pi, 41):
             front = 0.5 - 0.5 * math.sin(a)
@@ -758,7 +774,7 @@ def dress(b):
                 v, f = tube(ring, 0.007, 6)
                 make("armband", v, f, g, b.rig, [{f"{bone}_{side}": 1.0}] * len(v))
     if s.get("jewels") or s.get("earrings"):
-        g = material("gold2", GOLD, 0.32, 0.85)
+        g = material("gold2", s.get("metal", GOLD), 0.32, 0.85)
         lobe = b.co[(b.head_w > 0.9) & (abs(b.co[:, 0]) > b.co[b.head_w > 0.9][:, 0].max() * 0.90) & (b.co[:, 2] < b.eye[1][2] - 0.01 * s["head"])]
         if len(lobe):
             q = lobe[lobe[:, 2].argmin()]
@@ -826,6 +842,10 @@ ARMS = {
     "steer": {"upperarm_l": (0.20, -0.70, -0.65), "lowerarm_l": (-0.10, -0.98, 0.0), "upperarm_r": (-0.20, -0.70, -0.65), "lowerarm_r": (0.10, -0.98, 0.0)},
     "knees": {"upperarm_l": (0.42, -0.30, -0.85), "lowerarm_l": (0.10, -0.85, -0.40), "upperarm_r": (-0.42, -0.30, -0.85), "lowerarm_r": (-0.10, -0.85, -0.40)},
     "slump": {"upperarm_l": (0.25, -0.62, -0.72), "lowerarm_l": (-0.30, -0.85, -0.25), "upperarm_r": (-0.25, -0.62, -0.72), "lowerarm_r": (0.30, -0.85, -0.25), "spine_02": (0, -0.35, 0.93), "neck_01": (0, -0.65, 0.75), "Head": (0, -0.45, 0.88)},
+    "lamp": {"upperarm_r": (-0.30, -0.55, -0.78), "lowerarm_r": (-0.02, -0.88, 0.48)},
+    "bow": {"upperarm_l": (0.28, -0.50, -0.82), "lowerarm_l": (-0.42, -0.62, 0.66), "upperarm_r": (-0.28, -0.50, -0.82), "lowerarm_r": (0.42, -0.62, 0.66), "spine_02": (0, -0.38, 0.92), "neck_01": (0, -0.55, 0.83), "Head": (0, -0.40, 0.91)},
+    "spin": {"upperarm_l": (0.40, -0.72, -0.15), "lowerarm_l": (-0.20, -0.55, 0.80), "upperarm_r": (-0.35, -0.45, -0.82), "lowerarm_r": (0.15, -0.95, -0.10), "Head": (0.05, -0.28, 0.95)},
+    "eat": {"upperarm_r": (-0.35, -0.62, -0.68), "lowerarm_r": (0.35, -0.30, 0.88), "upperarm_l": (0.40, -0.40, -0.82), "lowerarm_l": (-0.45, -0.88, 0.05)},
     "sad": {"neck_01": (0, -0.55, 0.83), "Head": (0, -0.35, 0.93)},
 }
 LEGS = {

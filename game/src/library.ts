@@ -47,7 +47,7 @@ export class Library extends Region {
     this.collider = model.getObjectByName("library_solid") as THREE.Mesh;
     this.collider.removeFromParent();
     this.collider.matrixWorldAutoUpdate = false;
-    this.put(model, m.things);
+    this.put(m.things);
     for (const t of m.things) if (t.model) model.getObjectByName(t.model)?.removeFromParent();
     model.traverse((o) => { o.castShadow = o.receiveShadow = true; });
     this.room.add(model);

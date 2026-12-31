@@ -48,6 +48,8 @@ nav button, nav a.button { font-size: 1.25rem; text-align: left; padding: .7rem 
 .king.ready { background: var(--leaf); border-color: var(--gold); color: #33200a; }
 .king.ready:hover { background: #f7e2b3; }
 .king.ready > .icon { color: #a24a1c; }
+.king.glows { border-color: var(--gold); box-shadow: 0 0 1.1rem #f2c14e88; }
+.king.glows > .icon { color: var(--gold); }
 .king.ready small { color: #6b4517; font-weight: 700; }
 dl { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.2rem; margin: .5rem 0; }
 dt { color: var(--gold); font-weight: 700; }
@@ -131,3 +133,4 @@ dialog ul { margin: .3rem 0; padding-left: 1.3rem; }
 @media (max-width: 44rem) { .keys { display: none; } .setting > span { flex-basis: 100%; } }
 @media (max-height: 30rem) { .hint { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; transition: none !important; } }
+.journey-map { width: 100%; max-height: 46vh; display: block; background: #a9c6c4; border-radius: .8rem; border: 2px solid #8a6a38; }

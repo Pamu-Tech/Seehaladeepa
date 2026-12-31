@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { Sound } from "./audio";
 import { Crowd } from "./crowd";
 import { button, el, icon, settingsForm, sources } from "./dom";
+import { drawMap } from "./map";
 import * as rules from "./mission";
 import { Mouse } from "./mouse";
 import { Panel } from "./panel";
@@ -13,7 +14,7 @@ import { Camera, Story } from "./scene";
 import { glow, Sparks, softDot } from "./sparks";
 import { percentile } from "./stats";
 import { Talk } from "./talk";
-import { presets, type MissionFile, type Quality, type Scene, type Shot, type Step } from "./types";
+import { presets, type Act, type Line, type MissionFile, type Quality, type Scene, type Shot, type Step } from "./types";
 import { View } from "./view";
 
 export type Exit = { to: "front" | "next" | "again" | "story"; problem?: string };
@@ -50,6 +51,11 @@ export class Game {
   /** A movement of the player that must end before play goes on. */
   private busy: { clip: string; left: number; then: () => void } | null = null;
   private near: string | null = null;
+  /** What comes next, once the last words of a step were said. */
+  private held: (() => void) | null = null;
+  /** Following a call: when it sounds again, and where the player began. */
+  private trail = { call: 0, from: [0, 0] as [number, number], rings: [] as THREE.Mesh[] };
+  private readonly turning = new Map<THREE.Object3D, number>();
   private waiting = 0;
   private hinted = false;
   private seconds = 0;
@@ -88,8 +94,7 @@ export class Game {
     this.region.scene.add(this.sparks.points);
     this.bundle.position.set(0, 1.06, 0.42);
     this.player.body.add(this.bundle);
-    const stream = this.region.things.get("stream")?.at ?? null;
-    this.sound = new Sound(o.base, m.region, stream);
+    this.sound = new Sound(o.base, m.region, this.region.things.get("stream")?.at ?? null, this.region.music);
     this.talk = new Talk((l) => { this.sound.voice(l?.audio); this.sound.duck(!!l); });
     this.panel = new Panel(box, this.canvas, {
       act: () => this.use(),
@@ -127,7 +132,10 @@ export class Game {
         helm: () => this.region.helm(),
         drawn: () => this.view.drawn,
         near: () => this.near,
-        scene: this.region.scene,
+        region: this.region,
+        todo: () => this.targets().map((t) => ({ id: t.id, x: t.at.x, z: t.at.z, reach: t.reach })),
+        /** Lets the story run on without waiting, in steps of a tenth of a second. */
+        run: (seconds: number) => { const id = this.state.step; for (let t = 0; t < seconds && !this.panel.open && !this.off.signal.aborted && this.state.step === id; t += 0.1) { this.seconds += 0.1; this.advance(0.1); } },
       };
     }
   }
@@ -152,9 +160,13 @@ export class Game {
     }
     this.keep(true);
     const go = () => (this.step ? this.enter(false) : this.finished());
-    if (before?.gives) this.found(before.gives, go);
-    else go();
+    const on = () => (before?.gives ? this.found(before.gives, go) : go());
+    // A scene or a panel waits until everybody has finished speaking.
+    if (this.talk.now && before?.kind !== "scene" && (!this.step || ["scene", "card", "map"].includes(this.step.kind))) { this.held = on; this.quiet(); } else on();
   }
+  /** Nothing to do while the last words are said. */
+  private quiet() { this.near = null; this.panel.act(null); this.panel.hint(null); this.panel.call(null, 0); this.clearRings(); }
+  private past = (id: string) => { const at = (x: string) => this.m.steps.findIndex((s) => s.id === x); return at(id) >= 0 && (!this.step || at(id) < at(this.step.id)); };
   private here(): [number, number, number] { return [this.player.at.x, this.player.at.z, deg(this.player.yaw)]; }
   private keep(tell = false) {
     if (this.o.replay) return;
@@ -176,11 +188,11 @@ export class Game {
     this.panel.hint(null);
     this.panel.untitle();
     this.player.walked = this.player.ran = this.player.turned = 0;
-    if (s.id === "map" && this.m.part === 0) this.o.soon();
+    if (this.m.part === 0 ? s.id === "map" : this.m.steps.indexOf(s) === this.m.steps.length - 4) this.o.soon();
     if (["door", "map"].includes(s.id) && this.m.part === 0 && !cold) this.sound.effect("portal");
 
-    if (cut) this.region.settle(s.id);
-    else if (this.m.region === "library") this.region.settle(s.id);
+    if (cut || this.m.region === "library") this.region.settle(s.id, this.past);
+    this.region.passed(this.past);
     const mood = rules.moodAt(this.m, s.id);
     this.region.mood(mood, cut);
     this.sound.mood(mood);
@@ -192,6 +204,11 @@ export class Game {
       if (id === this.m.player && !cut) continue;
       this.crowd.put(id, place, cut);
     }
+    const { holds, gait } = rules.manner(this.m, s.id);
+    this.crowd.hold(this.m.player, s.kind === "scene" ? (rules.peopleAt(this.m, s.id)[this.m.player]?.holds ?? null) : holds);
+    this.player.sneaking = gait === "sneak";
+    this.quiet();
+    if (s.kind === "post") this.state.got.forEach((id, i) => this.place(s.men[i], id, true));
     if (s.kind === "help") for (const id of this.state.got) this.crowd.join(id);
     if (cut && s.kind !== "steer") {
       const { body } = this.player;
@@ -203,18 +220,20 @@ export class Game {
       // Followers start near the player, and do not run in from far away.
       for (const p of this.crowd.all.values()) if (p.follow >= 0 && cold) { const b = p.person.body.position; b.set(this.player.at.x + 1.2 - p.follow, 0, this.player.at.z + 1.6); b.y = this.region.height(b.x, b.z); }
     }
+    if (s.kind === "trail") { this.trail = { call: 1, from: [this.player.at.x, this.player.at.z], rings: [] }; this.watchers(s); }
     if (s.kind === "steer") { this.player.face(0); this.player.view.pitch = 0.3; this.player.view.stop(); }
 
     if (s.kind === "scene") {
       this.talk.clear();
       const scene = this.m.scenes.find((x) => x.id === s.scene)!;
-      this.story = new Story(scene, this.crowd, this.camera, (n) => this.event(n, scene));
+      this.story = new Story(scene, this.crowd, this.camera, (act) => this.event(act, scene));
       if (this.m.part === 0 && scene.id === "travel") this.sound.effect("portal");
       this.panel.cover();
     } else if (wasScene) this.back(this.m.region === "library" || !this.closeBy());
     this.talk.add(s.say, s.id);
     this.show();
     if (s.kind === "card") this.books();
+    if (s.kind === "map") this.map(s);
   }
   private closeBy() { return this.view.camera.position.distanceTo(this.player.at) < 45 && this.step?.kind !== "steer"; }
   /** From a scene to the player: a glide when near, and a short veil when far. */
@@ -224,8 +243,13 @@ export class Game {
     else this.glide = { from: c.position.clone(), turn: c.quaternion.clone(), fov: c.fov, left: 1.4 };
   }
 
-  private event(name: string, scene: Scene) {
-    if (name === "name") return this.panel.title("Tambapanni", "තම්බපණ්ණි");
+  private event({ event: name, title, who, mood }: Act, scene: Scene) {
+    if (mood) { this.region.mood(mood, true); this.sound.mood(mood); }
+    if (title) this.panel.title(...title);
+    if (!name) return;
+    if (name === "untitle") return this.panel.untitle();
+    if (name === "shine") return this.shine(who ?? this.m.player, 60, new THREE.Color(1, 0.72, 0.3));
+    if (name === "drums" || name === "hush") return this.sound.drums(name === "drums" ? 1 : 0);
     if (name === "thread") return this.shine(this.m.player, 26, new THREE.Color(1, 0.72, 0.3));
     if (name === "vanish") { this.shine("holyman", 150, new THREE.Color(1, 0.86, 0.5)); this.crowd.put("holyman", null, true); return; }
     this.region.event(name);
@@ -256,19 +280,24 @@ export class Game {
     this.box.dataset.step = this.state.step;
     this.panel.scene(!!this.story);
     if (!s) return;
-    const all = s.kind === "gather" || s.kind === "open" ? s.things.length : s.kind === "help" ? s.men.length : s.kind === "build" ? s.stages.length : 0;
-    this.panel.goal(s.goal, all ? `${all - left.length} of ${all}` : "");
+    const all = s.kind === "gather" || s.kind === "open" ? s.things.length : s.kind === "help" ? s.men.length : s.kind === "build" ? s.stages.length : s.kind === "find" || s.kind === "order" || s.kind === "turn" ? s.things.length : s.kind === "meet" || s.kind === "post" ? s.men.length : s.kind === "trail" ? s.points.length : 0;
+    const have = s.kind === "turn" ? all - left.length : s.kind === "trail" || s.kind === "post" || s.kind === "find" ? this.state.got.length : all - left.length;
+    this.panel.goal(s.goal, all ? `${have} of ${all}` : "");
     this.region.camp(this.state.choice, rules.built(this.m, this.state));
     // Things that were picked up are gone, also after the page is opened again.
     const now = this.m.steps.indexOf(s);
     this.bundle.clear();
     const built = this.m.steps.findIndex((x) => x.kind === "build");
+    for (const t of this.region.things.values()) if (t.model) t.model.visible = rules.present(this.m, t.data, s.id);
     for (const [i, x] of this.m.steps.entries()) {
+      // Threads that were pulled hang lower, and turned stones stay turned.
+      if (x.kind === "order") for (const id of x.things) { const t = this.region.things.get(id)!; if (t.model) t.model.position.y = t.at.y - (i < now || (i === now && !left.includes(id)) ? 0.42 : 0); }
+      if (x.kind === "turn") for (const id of x.things) { const t = this.region.things.get(id)!; const need = i < now ? 0 : i === now ? x.turns[id] - rules.turned(this.state, id) : x.turns[id]; if (t.model) this.turning.set(t.model.children[0], (need * Math.PI) / 2); }
       if (x.kind !== "gather") continue;
       for (const id of x.things) {
         const t = this.region.things.get(id)!;
         const taken = i < now || (i === now && !left.includes(id));
-        if (t.model) t.model.visible = !taken;
+        if (t.model) t.model.visible = !taken && rules.present(this.m, t.data, s.id);
         if (!taken || !t.model || now > built || (now === built && this.state.got.length)) continue;
         const c = t.model.children[0].clone();
         const size = new THREE.Box3().setFromObject(c).getSize(new THREE.Vector3());
@@ -283,7 +312,10 @@ export class Game {
     this.player.carrying = this.bundle.children.length > 0;
     this.near = null;
     this.panel.act(null);
-    this.panel.steering(s.kind === "steer" ? this.region.helm() : null);
+    if (s.kind === "steer") this.panel.steering(this.region.helm());
+    else if (s.kind !== "trail") this.panel.steering(null);
+    // The guide goes ahead to the next point and waits there.
+    if (s.kind === "trail") { const p = s.points[Math.min(this.state.got.length, s.points.length - 1)]; const back = s.points[this.state.got.length - 1] ?? this.trail.from; this.crowd.put(s.guide, { x: p[0], z: p[1], heading: deg(Math.atan2(back[0] - p[0], back[1] - p[1])) }, false); }
   }
 
   // --- Settings and input
@@ -349,6 +381,8 @@ export class Game {
     const c = this.view.camera;
     const s = this.step;
     this.talk.update(dt, this.sound.speaking);
+    if (this.held && !this.talk.now) { const on = this.held; this.held = null; on(); if (this.panel.open || this.off.signal.aborted) return; }
+    for (const [o, to] of this.turning) { const d = Math.atan2(Math.sin(to - o.rotation.z), Math.cos(to - o.rotation.z)); o.rotation.z = Math.abs(d) < 0.004 ? to : o.rotation.z + d * Math.min(1, dt * 7); }
     const line = this.story ? this.story.line : this.talk.now;
     c.getWorldDirection(this.forward);
     const free = !this.story && s?.kind !== "steer";
@@ -429,8 +463,10 @@ export class Game {
   /** Steps that finish by moving, looking or arriving. */
   private watch(dt: number) {
     const s = this.step;
-    if (!s || this.busy || this.glance) return;
+    if (!s || this.busy || this.glance || this.held) return;
     const p = this.player;
+    if (s.kind === "trail") this.follow(s, dt);
+    if (this.step !== s) return;
     const far = "radius" in s ? Math.hypot(p.at.x - s.x, p.at.z - s.z) : Infinity;
     const there = (s.kind === "reach" && far < s.radius) || (s.kind === "help" && far < s.radius && !rules.wanted(this.m, this.state).length);
     if ((s.kind === "move" && p.walked > 2) || (s.kind === "look" && p.turned > 1.2) || there) {
@@ -439,6 +475,42 @@ export class Game {
     }
     this.wait(dt);
   }
+  /** Walking after a call in the dark. Nobody is hurt when a torch finds the player: the walk goes on from the last point. */
+  private follow(s: Extract<Step, { kind: "trail" }>, dt: number) {
+    const guide = this.crowd.get(s.guide).person.body.position;
+    const here = this.player.at;
+    const [x, z] = s.points[Math.min(this.state.got.length, s.points.length - 1)];
+    this.trail.call -= dt;
+    if (this.trail.call <= 0) { this.trail.call = 3.4; this.sound.call(guide); this.sparks.burst(guide.clone().setY(guide.y + 1.7), 8, new THREE.Color(0.55, 0.8, 1), 0.7, 0.5, -0.2, 1.3); }
+    this.panel.call(this.who(s.guide), Math.atan2(guide.x - here.x, guide.z - here.z) - this.player.yaw);
+    s.watchers?.forEach((w, i) => {
+      const { body } = this.crowd.get(w.who).person;
+      const ring = this.trail.rings[i];
+      ring.position.set(body.position.x, body.position.y + 0.05, body.position.z);
+      (ring.material as THREE.MeshBasicMaterial).opacity = 0.13 + 0.04 * Math.sin(this.seconds * 3);
+      if (Math.hypot(body.position.x - here.x, body.position.z - here.z) > w.reach) return;
+      const at = s.points[this.state.got.length - 1] ?? this.trail.from;
+      this.panel.cover();
+      this.player.place(...at);
+      this.player.keys.clear();
+      if (this.talk.now !== s.caught) this.talk.add([s.caught!], s.id);
+    });
+    if (Math.hypot(x - here.x, z - here.z) < 2.4) { this.sound.effect("goal"); this.set(rules.take(this.m, this.state, `point-${this.state.got.length}`)); }
+  }
+  /** Shows how far each torch shines, and starts the walk of those who carry them. */
+  private watchers(s: Extract<Step, { kind: "trail" }>) {
+    for (const w of s.watchers ?? []) {
+      const ring = new THREE.Mesh(new THREE.CircleGeometry(w.reach, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: softDot(), color: new THREE.Color(1, 0.5, 0.15), transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+      ring.scale.setScalar(1.25);
+      this.region.scene.add(ring);
+      this.trail.rings.push(ring);
+      if (w.walk) this.crowd.pace(w.who, w.walk, w.seconds ?? 8);
+    }
+  }
+  private clearRings() { for (const r of this.trail.rings) { r.removeFromParent(); r.geometry.dispose(); (r.material as THREE.Material).dispose(); } this.trail.rings = []; }
+  /** Sends somebody to the place that the player chose. */
+  private place(who: string, thing: string, atOnce: boolean) { const { data } = this.region.things.get(thing)!; this.crowd.put(who, { x: data.x, z: data.z, heading: data.heading ?? 0 }, atOnce); }
+
   private wait(dt: number) {
     const h = this.step?.hint;
     if (!h || this.talk.now) return;
@@ -470,10 +542,16 @@ export class Game {
 
   private targets(): { id: string; at: THREE.Vector3; reach: number; text: string }[] {
     const s = this.step;
-    if (!s || this.story) return [];
+    if (!s || this.story || this.held) return [];
+    if (s.kind === "meet") return rules.wanted(this.m, this.state).map((id) => { const { position: p } = this.crowd.get(id).person.body; return { id, at: p.clone().setY(p.y + 1.5), reach: 2.6, text: `Press E to talk to ${this.who(id)}` }; });
+    if (s.kind === "trail") return [];
     if (s.kind === "help") return rules.wanted(this.m, this.state).map((id) => ({ id, at: this.crowd.get(id).person.body.position.clone().setY(this.crowd.get(id).person.body.position.y + 1.3), reach: 2.4, text: "Press E to help him stand up" }));
     const thing = (id: string, text?: string) => { const { at, data } = this.region.things.get(id)!; return { id, at, reach: data.reach ?? 1.9, text: text ?? `Press E to ${data.verb} ${data.label}` }; };
-    if (s.kind === "build") { const [next] = rules.wanted(this.m, this.state); const i = s.stages.indexOf(next); return [{ ...thing(this.state.choice!, `Press E to ${["put up the poles", "lay the roof", "make the beds and the fire"][i] ?? "build"}`), id: next, reach: 4.6 }]; }
+    if (s.kind === "build") { const [next] = rules.wanted(this.m, this.state); const i = s.stages.indexOf(next); return [{ ...thing(s.thing ?? this.state.choice!, `Press E to ${s.verbs[i]}`), id: next, reach: 4.6 }]; }
+    if (s.kind === "post") { const man = this.who(s.men[this.state.got.length]); return rules.wanted(this.m, this.state).map((id) => thing(id, `Press E to send ${man} ${this.region.things.get(id)!.data.label}`)); }
+    // All stones can be turned, also those that are right already.
+    if (s.kind === "turn") return s.things.map((id) => thing(id));
+    if (s.kind === "order") return s.things.filter((id) => !this.state.got.includes(id)).map((id) => thing(id));
     return rules.wanted(this.m, this.state).map((id) => thing(id));
   }
   private look() {
@@ -535,6 +613,28 @@ export class Game {
     this.panel.hint(null);
     this.waiting = 0;
     if (s.kind === "open") return this.book(id, take);
+    const speak = (lines: Line[]) => { this.talk.clear(); this.talk.add(lines); };
+    if (s.kind === "meet") {
+      const { person } = this.crowd.get(id);
+      person.body.rotation.y = Math.atan2(this.player.at.x - person.body.position.x, this.player.at.z - person.body.position.z);
+      return this.does("talk", 0.5, at, () => { speak(s.says[id]); this.sound.effect("good"); take(); });
+    }
+    if (s.kind === "find") {
+      return this.does(this.region.things.get(id)!.at.y > this.player.at.y + 0.7 ? "reach" : "pickup", 0.8, at, () => {
+        speak(s.says[id]);
+        this.sound.effect("item");
+        const view = s.views?.[id];
+        if (view) { this.glance = { shot: view, t: 0 }; this.panel.act(null); }
+        take();
+      });
+    }
+    if (s.kind === "pick") return this.does("idle", 0.9, at, () => { speak(s.says[id]); this.sound.effect(id === s.right ? "good" : "click"); take(); });
+    if (s.kind === "order") {
+      const right = s.things[this.state.got.length] === id;
+      return this.does("reach", 0.6, at, () => { if (!right) speak(s.wrong); this.sound.effect(right ? "good" : "click"); this.sparks.burst(at.clone(), right ? 30 : 6, new THREE.Color(1, 0.75, 0.35), 0.7, 0.6, 0.4, 1); take(); });
+    }
+    if (s.kind === "turn") return this.does("push", 0.55, at, () => { this.sound.effect("stone"); const had = rules.wanted(this.m, this.state).length; take(); if (this.step !== s || rules.wanted(this.m, this.state).length < had) this.sound.effect("good"); });
+    if (s.kind === "post") return this.does("point", 0.8, at, () => { this.place(s.men[this.state.got.length], id, false); this.sound.effect("good"); take(); });
     if (s.kind === "gather") return this.does("pickup", 0.75, at, () => { this.sound.effect("pick"); take(); });
     if (s.kind === "help") return this.does("reach", 1.1, at, () => { this.sound.effect("good"); this.crowd.join(id); take(); });
     if (s.kind === "build") return this.does("work", 1.7, at, () => { this.sound.effect("build"); take(); });
@@ -558,7 +658,7 @@ export class Game {
     }, () => {
       const fresh = this.store.add("books", id);
       if (fresh) this.sound.effect("item");
-      this.talk.add(c.after);
+      this.talk.clear(); this.talk.add(c.after);
       take();
     }, "leaf book");
   }
@@ -581,10 +681,20 @@ export class Game {
         el(d, "h3", b.title);
         const ul = el(d, "ul");
         for (const l of b.lines) el(ul, "li", l.text);
-        sources(d, this.m.claims, [...new Set(b.lines.flatMap((l) => l.claimIds))]);
+        if (b.lines.some((l) => l.claimIds.length)) sources(d, this.m.claims, [...new Set(b.lines.flatMap((l) => l.claimIds))]);
       }
       button(d, "Continue", close, "main");
     }, closed, "leaf wide");
+  }
+
+  /** A journey on the map. The line grows, and then the story goes on. */
+  private map(s: Extract<Step, { kind: "map" }>) {
+    this.panel.show(s.title, (d, close) => {
+      el(d, "p", s.text);
+      const go = drawMap(d, this.o.assets.json["map.json"] as { land: string }, s, this.still);
+      const b = button(d, s.button, () => { b.disabled = true; this.sound.effect("portal"); go(() => { b.disabled = false; b.textContent = "Continue"; b.onclick = close; b.focus(); }); }, "main");
+      sources(d, this.m.claims, s.claimIds);
+    }, () => this.set(rules.finish(this.m, this.state, s.id)), "leaf wide");
   }
 
   private finished() {
@@ -601,8 +711,9 @@ export class Game {
       const row = el(d, "div", "", "found-row");
       for (const i of items) { const s = el(row, "span"); s.append(icon(i.icon), i.name); }
       el(d, "p", this.store.working ? "Saved on this device." : "This browser does not let the game save.", "small");
+      if (this.m.done.last) { el(d, "p", this.m.done.last, "note"); }
       if (this.m.next) button(d, "Next part", () => this.leave({ to: "next" }), "main");
-      else el(d, "p", `Part ${this.m.part + 1} is coming soon.`, "note");
+      else if (!this.m.done.last) el(d, "p", `Part ${this.m.part + 1} is coming soon.`, "note");
       button(d, "What the books say", () => this.books(() => this.finished()));
       button(d, "Play again", () => this.leave({ to: "again" }));
       button(d, "Go to the start page", close, this.m.next ? "" : "main");

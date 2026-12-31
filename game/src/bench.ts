@@ -29,7 +29,7 @@ export async function benchmark(box: HTMLElement, mission: MissionFile, a: Asset
   const world = new places[mission.region](view.renderer, a, mission);
   const player = new Person(a.models[mission.player], a.models.moves_m);
   const crowd = new Crowd(mission, a, world, player);
-  world.settle("tree");
+  world.settle("tree", () => true);
   world.mood("clear", true);
   world.camp("camp-trees", ["shelter_1", "shelter_2", "shelter_3"]);
   crowd.site.copy(world.things.get("camp-trees")!.at);

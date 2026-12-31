@@ -952,5 +952,305 @@
       "status": "draft",
       "reviewer": null
     }
+  },
+  {
+    "id": "mahavamsa-footsteps",
+    "revision": 1,
+    "statement": "In the Mahāvaṃsa, the men disappear one by one. Vijaya finds a pond where footsteps go in and none come out, and Kuvaṇṇā sitting there.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "The story contains supernatural events, and the Dīpavaṃsa does not tell it.",
+    "evidence": [
+      {
+        "passageId": "mhv-7-footsteps",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "mahavamsa-oath",
+    "revision": 1,
+    "statement": "The Mahāvaṃsa says Vijaya threatened Kuvaṇṇā with a noose and a sword, and that she swore an oath and brought his men back.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "This is the chronicle's telling, from the side of Vijaya. The game shows it more gently.",
+    "evidence": [
+      {
+        "passageId": "mhv-7-oath",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "mahavamsa-food",
+    "revision": 1,
+    "statement": "The Mahāvaṃsa says Kuvaṇṇā gave the men rice and goods from the ships of traders whom she had devoured.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "A dark and supernatural detail. It shows how the chronicle wanted yakkhas to be seen, and is not a record of what happened.",
+    "evidence": [
+      {
+        "passageId": "mhv-7-food",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "mahavamsa-partner",
+    "revision": 1,
+    "statement": "In the Mahāvaṃsa, Vijaya takes Kuvaṇṇā as his partner. The same night they hear music, and she fears that the yakkhas will kill her for helping him.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "The Dīpavaṃsa does not mention Kuvaṇṇā.",
+    "evidence": [
+      {
+        "passageId": "mhv-7-partner",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "mahavamsa-city",
+    "revision": 1,
+    "statement": "The Mahāvaṃsa names a yakkha city, Sirīsavatthu, where a wedding brought many people together for a feast of seven days.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "The place of the city is not known. What the chronicle meant by yakkhas should not be matched with any modern community.",
+    "evidence": [
+      {
+        "passageId": "mhv-7-city",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "mahavamsa-attack",
+    "revision": 1,
+    "statement": "The Mahāvaṃsa says that Kuvaṇṇā told Vijaya to attack and to strike where he heard her voice, that he killed the yakkhas, and that he put on the garments of their king.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "This is the story of the side that won. No independent record of these events is known to us, and the chronicle gives no number of the dead.",
+    "evidence": [
+      {
+        "passageId": "mhv-7-city",
+        "relation": "supports"
+      },
+      {
+        "passageId": "mhv-7-attack",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "mahavamsa-towns",
+    "revision": 1,
+    "statement": "In the Mahāvaṃsa, Vijaya founds Tambapaṇṇi, and his ministers found Anurādhagāma, Upatissagāma, Ujjenī, Uruvelā and Vijita.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "It names rivers near two of them. It does not say what the settlements looked like.",
+    "evidence": [
+      {
+        "passageId": "mhv-7-towns",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "dipavamsa-towns",
+    "revision": 1,
+    "statement": "In the Dīpavaṃsa, Vijita founds both Vijita and Uruvelā, Accutagāmi founds Ujjenī, Upatissa founds Upatissa's town, and a minister named after the star group Anurādhā founds Anurādhapura.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "The two chronicles share older material, and differ here in the names of the founders.",
+    "evidence": [
+      {
+        "passageId": "dpv-9-founders",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "mahavamsa-queen",
+    "revision": 1,
+    "statement": "The Mahāvaṃsa says Vijaya refused to be consecrated without a queen of noble family, so his ministers sent envoys with gifts to Madhurā, and the Paṇḍu king sent his daughter with many families of craftsmen.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "The Dīpavaṃsa's chapter on Vijaya does not tell this. The map uses the modern city of Madurai, which is how Madhurā is usually understood. This still needs review.",
+    "evidence": [
+      {
+        "passageId": "mhv-7-queen",
+        "relation": "supports"
+      },
+      {
+        "passageId": "dpv-9-whole",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "mahavamsa-sent-away",
+    "revision": 1,
+    "statement": "The Mahāvaṃsa says Vijaya told Kuvaṇṇā to go and to leave their son and daughter with him, and that she took the children with her.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "The chronicle tells this briefly and gives Kuvaṇṇā few words. What she felt is not recorded.",
+    "evidence": [
+      {
+        "passageId": "mhv-7-sent-away",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "mahavamsa-children",
+    "revision": 1,
+    "statement": "The Mahāvaṃsa says Kuvaṇṇā was killed in the yakkha city, and that her two children fled to Sumanakūṭa and lived in the hill country.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "No conclusion about any modern community should be drawn from this story.",
+    "evidence": [
+      {
+        "passageId": "mhv-7-children",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "mahavamsa-consecration",
+    "revision": 1,
+    "statement": "The Mahāvaṃsa says the ministers consecrated Vijaya as king with a great festival, and that he consecrated the Paṇḍu king's daughter as queen.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "The chronicle does not describe the ceremony. The hall and the clothes in the game are invented.",
+    "evidence": [
+      {
+        "passageId": "mhv-7-crown",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "mahavamsa-peace",
+    "revision": 1,
+    "statement": "The Mahāvaṃsa says Vijaya gave up his former evil way of life and ruled in peace for thirty-eight years.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "The Dīpavaṃsa also gives thirty-eight years. The two chronicles share older material.",
+    "evidence": [
+      {
+        "passageId": "mhv-7-peace",
+        "relation": "supports"
+      },
+      {
+        "passageId": "dpv-9-founders",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "mahavamsa-letter",
+    "revision": 1,
+    "statement": "The Mahāvaṃsa says Vijaya was old and had no son to follow him, sent a letter to his brother Sumitta in Sīhapura, and died soon after.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "The words of the letter in the game are invented. The place of Sīhapura is not agreed on.",
+    "evidence": [
+      {
+        "passageId": "mhv-8-letter",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "dipavamsa-letter",
+    "revision": 1,
+    "statement": "In the Dīpavaṃsa, Vijaya sends a messenger to Sumitta: one of them should come quickly, because he hands the island over.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "The two chronicles share older material.",
+    "evidence": [
+      {
+        "passageId": "dpv-9-letter",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
+  },
+  {
+    "id": "mahavamsa-successor",
+    "revision": 1,
+    "statement": "The Mahāvaṃsa says the ministers ruled for a year after Vijaya's death, and that Sumitta's youngest son Paṇḍuvāsudeva came and became king.",
+    "assessment": "attested-in-text",
+    "eventDate": null,
+    "limitations": "This is told in the next chapter of the chronicle and belongs to the next king's story.",
+    "evidence": [
+      {
+        "passageId": "mhv-8-successor",
+        "relation": "supports"
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "reviewer": null
+    }
   }
 ]

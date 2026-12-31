@@ -1,5 +1,48 @@
 # Progress
 
+## 31 December 2026: Vijaya Parts 2 to 5
+**Branch:** `feature/mission-vijaya`. Not pushed. The whole Vijaya chapter can now be played from "New game" to the last page.
+
+**Works**
+- **Part 2, The Missing Friends:** tracks through the forest, the pond, Kuveni at her thread, three threads that open a hidden door, an underground chamber with echoes and turning stones, the promise, and a shared meal.
+- **Part 3, Kuveni's Alliance:** a night walk after Kuveni's voice, watchmen with torches, the wedding in Sirisavatthu, places for the men, and the attack told by drums, darkness and the narrator. No fight is shown and nothing is scored. The next morning the player finds what was left behind.
+- **Part 4, Building a Kingdom:** choosing land, building the first house, meeting the ministers, six named places, the two chronicles compared, gifts and the journey to Madhura on the map, Kuveni's farewell, and the crown. The game says that the buildings are imagined.
+- **Part 5, The King's Last Message:** old friends, three memories, the letter to Sumitta, the map to Sihapura, and the sunset. Then the page of Panduvasudeva glows on the kings' road.
+- Elara is no longer on the road (G18).
+- 16 new claims and 16 new passages in the library, all drafts. The verse numbers were read online in the text of the 1912 translation, not on its page images.
+- Drums and a flute, made by the computer to our own tune. Cave echoes, night insects and stone sounds.
+- Fixed on the way: in the history room, the lines of all four books piled up, and a fast player had to wait for them at the time door.
+
+**Missing or still a placeholder**
+- **No recorded voices.** Every line shows "Voice not recorded yet". Amazon Polly has no Sinhala voice.
+- All people, clothes, houses and places are our own invention and have not been approved. Vijaya's clothes do not change when the narrator says that he put on the Yakkha king's clothes, or when he is crowned.
+- Fingers are closed in most movements, and feet slide in a sidestep.
+- The stairs of the hidden chamber are only spoken of. The scene cuts from the door to the room below.
+
+**Needs review:** all Sinhala text, the marks `source`, `simplified` and `invented`, the verse numbers against the page images, Madhura as modern Madurai on the map, and how the Yakkhas and Kuveni are shown. No historian or Sinhala speaker has checked anything.
+
+**Checks**
+| Check | Result |
+|---|---|
+| Game: unit tests, types, build | Passed, 35 tests |
+| Game: play tests in Chromium with the Intel chip | All 17 passed, run in groups. In Parts 2 to 5 the test looks for a real way on foot to every goal, by the game's rules for walls, water and slopes, then jumps there and uses the keyboard |
+| Game: the whole chapter in one run | Passed in 5 and a half minutes, with skipped scenes. No errors |
+| Website: lint, types, build, unit tests | Passed, 60 tests |
+| Website: browser tests | 52 of 53 passed. **Failed: "the story stays smooth on a slow phone".** The slowest reaction took 136 to 520 ms and the limit is 200 ms. With the library files from before this work it took 280 to 424 ms, so these changes are not the cause. The computer was also running other programs. It has to be measured again on a quiet computer |
+
+**Voice samples:** the open voice SinhalaVITS M2 runs on this computer at no cost. Three samples were made for the owner to judge. None is in the game. Its licence note and the words "non-commercial initiative" on the maker's news page do not fit together, so the rights must be cleared first.
+
+**Speed in play** on the owner's computer, Intel UHD Graphics, Chromium, 1280 by 720, five places in Parts 2 to 5, 8 seconds each while turning around
+| Quality | Average fps | Slowest 5% over | Worst frame | Most triangles | Draw calls |
+|---|---|---|---|---|---|
+| Low | 60 | 16.8 ms | 17 ms | 572,000 | 201 |
+| Medium | 56 to 60 | 16.8 ms | 600 ms, once in Part 3 | 1,408,000 | 353 |
+| High | 18 to 25 | 16.8 ms | 2,883 ms | 1,982,000 | 367 |
+
+60 is the screen's own limit. **High still stops for up to three seconds on this chip**, and "Automatic" never chooses it. The downloads are 6.5 MB (Part 2), 6.9 MB (Part 3) and 8.3 MB (Parts 4 and 5), code included. From this computer's own disk each part started in about 1 to 1.5 seconds.
+
+**Not checked:** a person playing by hand, the real length in minutes, the new parts with software drawing, the NVIDIA card, Firefox, Safari, Edge, a slow connection, screen readers in 3D, and the GitHub checks.
+
 ## 31 December 2026: history room, time travel and Vijaya Part 1
 **Branch:** `feature/mission-vijaya`, from `dev`. Not pushed. **Stopped here for the owner's approval of look, voice and controls.**
 

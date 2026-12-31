@@ -1,0 +1,1846 @@
+{
+ "schemaVersion": 3,
+ "id": "vijaya-4",
+ "revision": 1,
+ "region": "kingdom",
+ "king": "vijaya",
+ "part": 4,
+ "title": "Building a Kingdom",
+ "synopsis": "Find good land, build the first villages, and see what a crown can cost.",
+ "goals": [
+  "Choose places with water, soil and shade",
+  "Compare two old books",
+  "Say goodbye to Kuveni",
+  "Become king"
+ ],
+ "minutes": [
+  8,
+  11
+ ],
+ "player": "vijaya",
+ "spawn": {
+  "x": -18.6,
+  "z": 16.2,
+  "heading": 150
+ },
+ "people": [
+  {
+   "id": "vijaya",
+   "model": "vijaya",
+   "moves": "m",
+   "name": "Vijaya",
+   "figure": true
+  },
+  {
+   "id": "kuveni",
+   "model": "kuveni",
+   "moves": "f",
+   "name": "Kuveni",
+   "figure": true
+  },
+  {
+   "id": "upatissa",
+   "model": "upatissa",
+   "moves": "m",
+   "name": "Upatissa",
+   "figure": false
+  },
+  {
+   "id": "queen",
+   "model": "queen",
+   "moves": "f",
+   "name": "The queen",
+   "figure": false
+  },
+  {
+   "id": "son",
+   "model": "son",
+   "moves": "m",
+   "name": "Son",
+   "figure": false
+  },
+  {
+   "id": "daughter",
+   "model": "daughter",
+   "moves": "f",
+   "name": "Daughter",
+   "figure": false
+  },
+  {
+   "id": "follower1",
+   "model": "follower1",
+   "moves": "m",
+   "name": "Sailor",
+   "figure": false
+  },
+  {
+   "id": "follower2",
+   "model": "follower2",
+   "moves": "m",
+   "name": "Cheerful man",
+   "figure": false
+  },
+  {
+   "id": "follower3",
+   "model": "follower3",
+   "moves": "m",
+   "name": "Curious man",
+   "figure": false
+  },
+  {
+   "id": "follower4",
+   "model": "follower4",
+   "moves": "m",
+   "name": "Young man",
+   "figure": false
+  },
+  {
+   "id": "follower5",
+   "model": "follower5",
+   "moves": "m",
+   "name": "Quiet man",
+   "figure": false
+  }
+ ],
+ "things": [
+  {
+   "id": "site-marsh",
+   "label": "this place",
+   "verb": "look at",
+   "x": -34.4,
+   "z": -7,
+   "y": 0,
+   "model": "marker",
+   "heading": 200,
+   "reach": 2.9
+  },
+  {
+   "id": "site-rock",
+   "label": "this place",
+   "verb": "look at",
+   "x": 34,
+   "z": 20,
+   "y": 0,
+   "model": "marker",
+   "heading": 200,
+   "reach": 2.9
+  },
+  {
+   "id": "site-river",
+   "label": "this place",
+   "verb": "look at",
+   "x": 18,
+   "z": -0.4,
+   "y": 0,
+   "model": "marker",
+   "heading": 200,
+   "reach": 2.9
+  },
+  {
+   "id": "site-north",
+   "label": "this place",
+   "verb": "look at",
+   "x": 14,
+   "z": -46,
+   "y": 0,
+   "model": "marker",
+   "heading": 200,
+   "reach": 2.9
+  },
+  {
+   "id": "site-dry",
+   "label": "this place",
+   "verb": "look at",
+   "x": 44,
+   "z": -33,
+   "y": 0,
+   "model": "marker",
+   "heading": 200,
+   "reach": 2.9
+  },
+  {
+   "id": "wood",
+   "label": "the wood",
+   "verb": "take",
+   "x": 10.4,
+   "z": -3.4,
+   "model": "wood",
+   "heading": 30,
+   "from": "timber"
+  },
+  {
+   "id": "leaves",
+   "label": "the leaves",
+   "verb": "take",
+   "x": 23.4,
+   "z": 3.4,
+   "model": "leaves",
+   "from": "timber"
+  },
+  {
+   "id": "rope",
+   "label": "the rope",
+   "verb": "take",
+   "x": 12.4,
+   "z": 5.4,
+   "model": "rope",
+   "from": "timber"
+  },
+  {
+   "id": "mat-1",
+   "label": "",
+   "verb": "",
+   "x": -16.6,
+   "z": 20.4,
+   "model": "mat"
+  },
+  {
+   "id": "mat-2",
+   "label": "",
+   "verb": "",
+   "x": -14.4,
+   "z": 20.4,
+   "model": "mat"
+  },
+  {
+   "id": "leaf-m",
+   "label": "the Mahavamsa",
+   "verb": "read",
+   "x": -16.6,
+   "z": 20.4,
+   "y": 0.04,
+   "model": "palm_leaf",
+   "heading": 10,
+   "reach": 2,
+   "card": {
+    "title": "The Mahavamsa",
+    "kind": "Palm-leaf book, as we imagine it",
+    "tells": "Anuradha, Upatissa and three other ministers founded the villages. It names Anuradhagama, Upatissagama, Ujjeni, Uruvela and Vijita.",
+    "note": "It tells us about two rivers, but nothing about the houses.",
+    "claimIds": [
+     "mahavamsa-towns"
+    ],
+    "after": [
+     {
+      "who": "vijaya",
+      "si": "ගම් පහ. ඇමතිවරු පස් දෙනෙක්.",
+      "en": "Five villages, and five ministers.",
+      "mark": "source",
+      "claimIds": [
+       "mahavamsa-towns"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "leaf-d",
+   "label": "the Dipavamsa",
+   "verb": "read",
+   "x": -14.4,
+   "z": 20.4,
+   "y": 0.04,
+   "model": "palm_leaf",
+   "heading": 10,
+   "reach": 2,
+   "card": {
+    "title": "The Dipavamsa",
+    "kind": "Palm-leaf book, as we imagine it",
+    "tells": "Vijita founded two places, Vijita and Uruvela. Accutagami founded Ujjeni. The minister named after the stars Anuradha founded Anuradhapura.",
+    "note": "The older book agrees on many names, but not on who built what.",
+    "claimIds": [
+     "dipavamsa-towns"
+    ],
+    "after": [
+     {
+      "who": "vijaya",
+      "si": "නම් එකයි. ඒත් හදපු අය වෙනස්.",
+      "en": "The names are the same. But the builders are different.",
+      "mark": "source",
+      "claimIds": [
+       "mahavamsa-towns",
+       "dipavamsa-towns"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pearls",
+   "label": "the pearls",
+   "verb": "take",
+   "x": -45.6,
+   "z": 17.6,
+   "model": "pearls",
+   "from": "gifts"
+  },
+  {
+   "id": "jewels",
+   "label": "the jewels",
+   "verb": "take",
+   "x": -8.6,
+   "z": 16.2,
+   "model": "jewels",
+   "from": "gifts"
+  },
+  {
+   "id": "cloth",
+   "label": "the fine cloth",
+   "verb": "take",
+   "x": -33.6,
+   "z": 17.6,
+   "model": "cloth_rolls",
+   "from": "gifts"
+  },
+  {
+   "id": "spindle",
+   "label": "the spindle",
+   "verb": "pick up",
+   "x": -0.5,
+   "z": 8.8,
+   "y": 0.06,
+   "model": "spindle",
+   "from": "spindle"
+  }
+ ],
+ "items": [
+  {
+   "id": "spindle",
+   "name": "Kuveni's spindle",
+   "text": "The Mahavamsa says Kuveni sat spinning when Vijaya met her. We made up that she left her spindle behind.",
+   "mark": "invented",
+   "claimIds": [],
+   "icon": "thread"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "founding",
+   "title": "A new land",
+   "about": "Vijaya and his people begin to build their first town.",
+   "mark": "simplified",
+   "claimIds": [
+    "mahavamsa-red-hands",
+    "mahavamsa-towns"
+   ],
+   "shots": [
+    {
+     "seconds": 6.6,
+     "from": [
+      -44,
+      9,
+      2
+     ],
+     "look": [
+      -20,
+      2,
+      24
+     ],
+     "to": [
+      -36,
+      7,
+      4
+     ],
+     "lens": 52
+    },
+    {
+     "seconds": 6,
+     "from": [
+      -14.6,
+      1.8,
+      13.2
+     ],
+     "look": [
+      -18.4,
+      1.35,
+      16.6
+     ],
+     "to": [
+      -15.0,
+      1.75,
+      13.7
+     ],
+     "lens": 46
+    },
+    {
+     "seconds": 6,
+     "from": [
+      -20.6,
+      1.7,
+      14.4
+     ],
+     "look": [
+      -16.6,
+      1.4,
+      17.2
+     ],
+     "to": [
+      -20.2,
+      1.7,
+      14.8
+     ],
+     "lens": 44
+    },
+    {
+     "seconds": 6,
+     "from": [
+      -6,
+      5,
+      8
+     ],
+     "look": [
+      14,
+      1,
+      -6
+     ],
+     "to": [
+      -2,
+      6,
+      6
+     ],
+     "lookTo": [
+      20,
+      1,
+      -8
+     ],
+     "lens": 52
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "narrator",
+     "si": "දවස් කීපයකට පස්සේ විජය තම්බපණ්ණි නගරය හැදුවා කියලා මහාවංශය කියනවා.",
+     "en": "A few days later, the Mahavamsa says, Vijaya founded the town of Tambapanni.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-towns"
+     ]
+    },
+    {
+     "at": 7.3,
+     "who": "vijaya",
+     "si": "දැන් හැමෝටම ගෙවල් ඕනේ. කුඹුරුත් ඕනේ.",
+     "en": "Now everyone needs a home. And we need fields.",
+     "mark": "invented",
+     "claimIds": []
+    },
+    {
+     "at": 12.0,
+     "who": "upatissa",
+     "si": "මම උපතිස්ස. ගංගා දෙකක් ළඟ හොඳ ඉඩම් තියෙනවා, රජතුමනි.",
+     "en": "I am Upatissa. There is good land beside two rivers, my lord.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-towns"
+     ]
+    },
+    {
+     "at": 17.5,
+     "who": "vijaya",
+     "si": "එහෙනම් හොඳම තැන හොයමු.",
+     "en": "Then let us find the best place.",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "smile"
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "title": [
+      "Tambapanni",
+      "තම්බපණ්ණි"
+     ]
+    },
+    {
+     "at": 7.3,
+     "event": "untitle"
+    },
+    {
+     "at": 12.0,
+     "who": "upatissa",
+     "play": "point"
+    }
+   ]
+  },
+  {
+   "id": "grow",
+   "title": "Six places on the map",
+   "about": "The settlements grow beside the rivers and in the forest.",
+   "mark": "simplified",
+   "claimIds": [
+    "mahavamsa-towns",
+    "dipavamsa-towns"
+   ],
+   "shots": [
+    {
+     "seconds": 6,
+     "from": [
+      8,
+      8,
+      6
+     ],
+     "look": [
+      28,
+      1,
+      -2
+     ],
+     "to": [
+      12,
+      9,
+      12
+     ],
+     "lens": 52
+    },
+    {
+     "seconds": 6,
+     "from": [
+      0,
+      9,
+      -36
+     ],
+     "look": [
+      14,
+      1,
+      -52
+     ],
+     "to": [
+      6,
+      10,
+      -34
+     ],
+     "lens": 52
+    },
+    {
+     "seconds": 5.4,
+     "from": [
+      52,
+      10,
+      -26
+     ],
+     "look": [
+      66,
+      1,
+      -40
+     ],
+     "to": [
+      54,
+      9,
+      -24
+     ],
+     "lens": 52
+    },
+    {
+     "seconds": 5.4,
+     "from": [
+      60,
+      9,
+      24
+     ],
+     "look": [
+      70,
+      1,
+      8
+     ],
+     "to": [
+      57,
+      10,
+      22
+     ],
+     "lens": 52
+    },
+    {
+     "seconds": 6,
+     "from": [
+      36,
+      10,
+      34
+     ],
+     "look": [
+      52,
+      1,
+      46
+     ],
+     "to": [
+      38,
+      12,
+      31
+     ],
+     "lens": 52
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "narrator",
+     "si": "එකින් එක ගම් හැදුණා. වතුරයි හොඳ පසුයි තිබුණු තැන්වල.",
+     "en": "One by one, the villages grew where there was water and good soil.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-towns"
+     ]
+    },
+    {
+     "at": 6.7,
+     "who": "narrator",
+     "si": "පොත් දෙකෙන්ම කියන්නේ මේවායේ නම්.",
+     "en": "The old books give us their names.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-towns",
+      "dipavamsa-towns"
+     ]
+    },
+    {
+     "at": 10.6,
+     "who": "narrator",
+     "si": "ගෙවල් පෙනුණු විදිය පොත්වල නෑ. මේ පෙන්නන්නේ අපි හිතලා හදපු දේවල්.",
+     "en": "The books do not say how the houses looked. What you see here is imagined.",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "title": [
+      "Anuradhagama",
+      "අනුරාධගම"
+     ]
+    },
+    {
+     "at": 6,
+     "title": [
+      "Upatissagama",
+      "උපතිස්සගම"
+     ]
+    },
+    {
+     "at": 12,
+     "title": [
+      "Ujjeni",
+      "උජ්ජේනි"
+     ]
+    },
+    {
+     "at": 17.4,
+     "title": [
+      "Uruvela",
+      "උරුවේලා"
+     ]
+    },
+    {
+     "at": 22.8,
+     "title": [
+      "Vijita",
+      "විජිත"
+     ]
+    },
+    {
+     "at": 28.4,
+     "event": "untitle"
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "title": "A king needs a queen",
+   "about": "The ministers want to make Vijaya king. Kuveni hears it too.",
+   "mark": "simplified",
+   "claimIds": [
+    "mahavamsa-queen"
+   ],
+   "shots": [
+    {
+     "seconds": 6,
+     "from": [
+      -18,
+      2.5,
+      22.4
+     ],
+     "look": [
+      -18,
+      1.2,
+      30.4
+     ],
+     "to": [
+      -18,
+      2.4,
+      23.6
+     ],
+     "lens": 48
+    },
+    {
+     "seconds": 6.8,
+     "from": [
+      -15.4,
+      1.6,
+      27.4
+     ],
+     "look": [
+      -18.2,
+      1.4,
+      30.8
+     ],
+     "to": [
+      -15.8,
+      1.6,
+      27.8
+     ],
+     "lens": 42
+    },
+    {
+     "seconds": 6,
+     "from": [
+      -19.6,
+      1.7,
+      30.2
+     ],
+     "look": [
+      -16.6,
+      1.4,
+      28.2
+     ],
+     "to": [
+      -19.4,
+      1.7,
+      30.0
+     ],
+     "lens": 46
+    },
+    {
+     "seconds": 6.6,
+     "from": [
+      -26.8,
+      1.6,
+      21.6
+     ],
+     "look": [
+      -28.6,
+      1.2,
+      23.4
+     ],
+     "to": [
+      -27.1,
+      1.55,
+      21.9
+     ],
+     "lens": 42
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "upatissa",
+     "si": "රජතුමනි, අපි ඔබව අභිෂේක කරන්න කැමතියි.",
+     "en": "My lord, we want to consecrate you as our king.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-queen"
+     ]
+    },
+    {
+     "at": 5.5,
+     "who": "vijaya",
+     "si": "රජ පවුලක බිසවක් නැතුව මම අභිෂේක වෙන්නේ නෑ.",
+     "en": "Not without a queen from a royal family.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-queen"
+     ]
+    },
+    {
+     "at": 9.8,
+     "who": "upatissa",
+     "si": "එහෙනම් අපි මධුරාවට තෑගි යවමු. පඬි රජතුමාගෙන් අහමු.",
+     "en": "Then we will send gifts to Madhura, and ask the Pandu king.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-queen"
+     ]
+    },
+    {
+     "at": 15.3,
+     "who": "narrator",
+     "si": "ඒ වෙද්දී විජයටයි කුවේණිටයි පුතෙකුයි දුවෙකුයි හිටියා.",
+     "en": "By then, Vijaya and Kuveni had a son and a daughter.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-sent-away"
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "who": "upatissa",
+     "play": "bow"
+    },
+    {
+     "at": 2,
+     "who": "upatissa",
+     "play": "talk"
+    },
+    {
+     "at": 0,
+     "who": "kuveni",
+     "play": "sad",
+     "feel": "worry"
+    }
+   ]
+  },
+  {
+   "id": "leaves",
+   "title": "Kuveni has to go",
+   "about": "Vijaya sends Kuveni away. She takes her children with her.",
+   "mark": "simplified",
+   "claimIds": [
+    "mahavamsa-sent-away"
+   ],
+   "shots": [
+    {
+     "seconds": 6.6,
+     "from": [
+      -4.6,
+      2.0,
+      14.8
+     ],
+     "look": [
+      -1.4,
+      1.2,
+      9.6
+     ],
+     "to": [
+      -4.2,
+      1.9,
+      14.2
+     ],
+     "lens": 46
+    },
+    {
+     "seconds": 5.2,
+     "from": [
+      -0.3,
+      1.6,
+      11.7
+     ],
+     "look": [
+      -2.6,
+      1.42,
+      10.7
+     ],
+     "to": [
+      -0.6,
+      1.6,
+      11.6
+     ],
+     "lens": 40
+    },
+    {
+     "seconds": 6,
+     "from": [
+      -1.7,
+      1.5,
+      11.4
+     ],
+     "look": [
+      -0.6,
+      1.32,
+      9.2
+     ],
+     "to": [
+      -1.6,
+      1.5,
+      11.2
+     ],
+     "lens": 42
+    },
+    {
+     "seconds": 5.2,
+     "from": [
+      -1.9,
+      1.25,
+      11.5
+     ],
+     "look": [
+      0.0,
+      0.9,
+      9.3
+     ],
+     "to": [
+      -1.7,
+      1.2,
+      11.2
+     ],
+     "lens": 46
+    },
+    {
+     "seconds": 9.4,
+     "from": [
+      -3.8,
+      1.9,
+      12.4
+     ],
+     "look": [
+      4,
+      1.0,
+      -2
+     ],
+     "to": [
+      -4.4,
+      2.6,
+      13.6
+     ],
+     "lens": 44
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "narrator",
+     "si": "පඬි රජුගේ දුව එනවා කියලා ආරංචි වුණාම, විජය කුවේණිට යන්න කිව්වා කියලා මහාවංශය කියනවා.",
+     "en": "When news came that the princess was on her way, the Mahavamsa says, Vijaya told Kuveni to go.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-sent-away"
+     ]
+    },
+    {
+     "at": 8.4,
+     "who": "vijaya",
+     "si": "ඔයා යන්න ඕනේ. දරුවෝ දෙන්නා මෙහෙ ඉන්න දෙන්න.",
+     "en": "You must go now. Leave the two children here.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-sent-away"
+     ],
+     "feel": "worry"
+    },
+    {
+     "at": 13.0,
+     "who": "kuveni",
+     "si": "මම ඔබට බලය දුන්නා. දැන් මට ඉන්න තැනක් නෑ.",
+     "en": "I gave you power. Now there is no place for me.",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "worry"
+    },
+    {
+     "at": 17.7,
+     "who": "kuveni",
+     "si": "එන්න දරුවනේ. අම්මා ළඟින්ම ඉන්න.",
+     "en": "Come, my children. Stay close to me.",
+     "mark": "invented",
+     "claimIds": []
+    },
+    {
+     "at": 21.8,
+     "who": "narrator",
+     "si": "විජයට උදව් කරපු කුවේණියට යන්න සිද්ධ වුණා. මේක කතාවේ දුක්බරම කොටසක්.",
+     "en": "Kuveni, who had helped Vijaya, had to leave. This is one of the saddest parts of the story.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-sent-away"
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "who": "kuveni",
+     "play": "idle",
+     "feel": "worry"
+    },
+    {
+     "at": 8.4,
+     "who": "vijaya",
+     "play": "talk"
+    },
+    {
+     "at": 13.0,
+     "who": "kuveni",
+     "play": "talk"
+    },
+    {
+     "at": 13.0,
+     "who": "vijaya",
+     "play": "sad"
+    },
+    {
+     "at": 17.7,
+     "who": "kuveni",
+     "play": "reach"
+    },
+    {
+     "at": 21.8,
+     "who": "kuveni",
+     "to": [
+      6,
+      -11
+     ],
+     "seconds": 13
+    },
+    {
+     "at": 22.1,
+     "who": "son",
+     "to": [
+      5.0,
+      -10.2
+     ],
+     "seconds": 13
+    },
+    {
+     "at": 22.1,
+     "who": "daughter",
+     "to": [
+      7.0,
+      -9.8
+     ],
+     "seconds": 13
+    }
+   ]
+  },
+  {
+   "id": "crown",
+   "title": "King Vijaya",
+   "about": "Vijaya is made king, with the princess from Madhura as his queen.",
+   "mark": "simplified",
+   "claimIds": [
+    "mahavamsa-consecration"
+   ],
+   "shots": [
+    {
+     "seconds": 6.4,
+     "from": [
+      -18,
+      2.6,
+      17.4
+     ],
+     "look": [
+      -18,
+      1.4,
+      29
+     ],
+     "to": [
+      -18,
+      2.4,
+      19.2
+     ],
+     "lens": 50
+    },
+    {
+     "seconds": 6,
+     "from": [
+      -15.8,
+      1.7,
+      27.0
+     ],
+     "look": [
+      -18.1,
+      1.45,
+      30.0
+     ],
+     "to": [
+      -16.1,
+      1.7,
+      27.4
+     ],
+     "lens": 44
+    },
+    {
+     "seconds": 5.6,
+     "from": [
+      -22.4,
+      2.0,
+      22.2
+     ],
+     "look": [
+      -17,
+      1.1,
+      26.6
+     ],
+     "to": [
+      -21.8,
+      2.0,
+      22.6
+     ],
+     "lens": 48
+    },
+    {
+     "seconds": 6.4,
+     "from": [
+      -19.2,
+      1.6,
+      27.7
+     ],
+     "look": [
+      -18.4,
+      1.45,
+      29.9
+     ],
+     "to": [
+      -19.1,
+      1.6,
+      28.0
+     ],
+     "lens": 42
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "narrator",
+     "si": "ලොකු උත්සවයක් කරලා ඇමතිවරු විජයව රජ කළා කියලා මහාවංශය කියනවා.",
+     "en": "The Mahavamsa says that the ministers made Vijaya king with a great festival.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-consecration"
+     ]
+    },
+    {
+     "at": 7.4,
+     "who": "narrator",
+     "si": "පඬි රජුගේ දුව බිසව වුණා. පොතේ ඇගේ නම නෑ.",
+     "en": "The daughter of the Pandu king became queen. The chapter does not give her name.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-consecration"
+     ]
+    },
+    {
+     "at": 14.1,
+     "who": "follower2",
+     "si": "අපේ රජතුමාට ජයවේවා! දැන් කමුද?",
+     "en": "Long live our king! Can we eat now?",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "smile"
+    },
+    {
+     "at": 18.1,
+     "who": "vijaya",
+     "si": "මම කරපු වැරදි මට මතකයි. දැන් මම හොඳ රජෙක් වෙන්න ඕනේ.",
+     "en": "I remember the wrong I have done. Now I must be a good king.",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "title": [
+      "King Vijaya",
+      "විජය රජතුමා"
+     ]
+    },
+    {
+     "at": 7.4,
+     "event": "untitle"
+    },
+    {
+     "at": 0.6,
+     "event": "petals"
+    },
+    {
+     "at": 0.8,
+     "who": "upatissa",
+     "play": "bow"
+    },
+    {
+     "at": 6.6,
+     "event": "petals"
+    },
+    {
+     "at": 14.1,
+     "who": "follower2",
+     "play": "cheer"
+    },
+    {
+     "at": 15.1,
+     "who": "follower1",
+     "play": "cheer"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "founding",
+   "kind": "scene",
+   "goal": "A new land",
+   "scene": "founding",
+   "mood": "clear",
+   "people": {
+    "vijaya": {
+     "x": -18.6,
+     "z": 16.2,
+     "heading": 150
+    },
+    "upatissa": {
+     "x": -16.6,
+     "z": 17.0,
+     "heading": -110
+    },
+    "follower1": {
+     "x": -21.6,
+     "z": 18.4,
+     "heading": 120
+    },
+    "follower2": {
+     "x": -13.6,
+     "z": 18.6,
+     "heading": -120
+    },
+    "follower3": {
+     "x": -22.4,
+     "z": 14.6,
+     "heading": 90
+    },
+    "follower4": {
+     "x": -14.2,
+     "z": 12.4,
+     "heading": -60
+    },
+    "follower5": {
+     "x": -20.4,
+     "z": 20.2,
+     "heading": 140
+    },
+    "kuveni": {
+     "x": -24.6,
+     "z": 20.4,
+     "heading": 120
+    },
+    "son": null,
+    "daughter": null,
+    "queen": null
+   }
+  },
+  {
+   "id": "site",
+   "kind": "pick",
+   "goal": "Find a good place for the first village",
+   "things": [
+    "site-marsh",
+    "site-rock",
+    "site-river"
+   ],
+   "right": "site-river",
+   "hint": {
+    "seconds": 45,
+    "text": "Look for a flag near the river, where the ground is dry and flat"
+   },
+   "people": {
+    "upatissa": {
+     "x": 0,
+     "z": 0,
+     "heading": 0,
+     "play": "follow"
+    },
+    "follower1": {
+     "x": 14.4,
+     "z": 0.6,
+     "heading": 140
+    },
+    "follower4": {
+     "x": 22.4,
+     "z": 0.4,
+     "heading": -140
+    }
+   },
+   "say": [
+    {
+     "who": "upatissa",
+     "si": "වතුරයි, හොඳ පසුයි, හෙවණයි. මේ තුනම තියෙන තැනක් ඕනේ.",
+     "en": "Water, good soil and shade. We need a place with all three.",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ],
+   "says": {
+    "site-marsh": [
+     {
+      "who": "upatissa",
+      "si": "මෙතන පොළොව හරිම තෙතයි. වැස්සට ගෙවල් යට වෙයි.",
+      "en": "The ground is too wet here. The houses would flood in the rain.",
+      "mark": "invented",
+      "claimIds": []
+     }
+    ],
+    "site-rock": [
+     {
+      "who": "upatissa",
+      "si": "මෙතන ගල් විතරයි. වී වගා කරන්න බෑ.",
+      "en": "There is only rock here. Rice will not grow.",
+      "mark": "invented",
+      "claimIds": []
+     }
+    ],
+    "site-river": [
+     {
+      "who": "upatissa",
+      "si": "නියමයි! ගඟ ළඟයි, පස කළුයි, ගස් හෙවණත් තියෙනවා.",
+      "en": "Perfect! The river is near, the soil is dark, and the trees give shade.",
+      "mark": "simplified",
+      "claimIds": [
+       "mahavamsa-towns"
+      ],
+      "feel": "smile"
+     }
+    ]
+   }
+  },
+  {
+   "id": "timber",
+   "kind": "gather",
+   "goal": "Bring wood, leaves and rope",
+   "things": [
+    "wood",
+    "leaves",
+    "rope"
+   ],
+   "hint": {
+    "seconds": 35,
+    "text": "They lie around the flag beside the river"
+   }
+  },
+  {
+   "id": "build",
+   "kind": "build",
+   "goal": "Build the first house of Anuradhagama",
+   "stages": [
+    "hut_1",
+    "hut_2",
+    "hut_3"
+   ],
+   "verbs": [
+    "set up the posts",
+    "make the walls",
+    "put on the roof"
+   ],
+   "thing": "site-river",
+   "hint": {
+    "seconds": 20,
+    "text": "Press E at the flag, three times"
+   },
+   "after": [
+    {
+     "who": "upatissa",
+     "si": "මේක අනුරාධගම. ඒ නම දුන්නේ අනුරාධ ඇමතිතුමා නිසා.",
+     "en": "This is Anuradhagama. It is named after the minister Anuradha.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-towns"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "north",
+   "kind": "pick",
+   "goal": "Find a place for the second village, across the river",
+   "things": [
+    "site-north",
+    "site-dry"
+   ],
+   "right": "site-north",
+   "hint": {
+    "seconds": 45,
+    "text": "Walk through the shallow river and go north to the next river"
+   },
+   "people": {
+    "follower1": {
+     "x": 8.4,
+     "z": -41.6,
+     "heading": 140
+    },
+    "follower4": {
+     "x": 17.6,
+     "z": -41.0,
+     "heading": -150
+    },
+    "follower5": {
+     "x": 12.6,
+     "z": -39.6,
+     "heading": 180
+    }
+   },
+   "say": [
+    {
+     "who": "upatissa",
+     "si": "මට ගම්භීර ගඟ ළඟ ගමක් හදන්න ඕනේ. ඒ උතුරු පැත්තේ.",
+     "en": "I want to build a village by the Gambhira river, in the north.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-towns"
+     ]
+    }
+   ],
+   "says": {
+    "site-dry": [
+     {
+      "who": "upatissa",
+      "si": "මෙතන ළඟපාත වතුර නෑ. හැමදාම ළිඳට දුවන්න වෙයි.",
+      "en": "There is no water near here. We would carry it all day long.",
+      "mark": "invented",
+      "claimIds": []
+     }
+    ],
+    "site-north": [
+     {
+      "who": "upatissa",
+      "si": "මෙතන තමයි! මේක උපතිස්සගම.",
+      "en": "This is the place! We will call it Upatissagama.",
+      "mark": "simplified",
+      "claimIds": [
+       "mahavamsa-towns"
+      ],
+      "feel": "smile"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ministers",
+   "kind": "meet",
+   "goal": "Hear what the other ministers have found",
+   "men": [
+    "follower1",
+    "follower4",
+    "follower5"
+   ],
+   "hint": {
+    "seconds": 30,
+    "text": "Three men stand near the flag"
+   },
+   "says": {
+    "follower1": [
+     {
+      "who": "follower1",
+      "si": "අපි උජ්ජේනි කියන ගම පටන් ගත්තා.",
+      "en": "We have started a village called Ujjeni.",
+      "mark": "simplified",
+      "claimIds": [
+       "mahavamsa-towns"
+      ]
+     }
+    ],
+    "follower4": [
+     {
+      "who": "follower4",
+      "si": "අපේ ගම උරුවේලා. මම වැඩිය හැදුවේ කුඹුරු!",
+      "en": "Ours is Uruvela. I mostly made rice fields!",
+      "mark": "simplified",
+      "claimIds": [
+       "mahavamsa-towns"
+      ],
+      "feel": "smile"
+     }
+    ],
+    "follower5": [
+     {
+      "who": "follower5",
+      "si": "විජිත. ඒක කැලේ මැද, හරිම නිස්කලංකයි.",
+      "en": "Vijita. It is in the forest, and very quiet.",
+      "mark": "simplified",
+      "claimIds": [
+       "mahavamsa-towns"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "grow",
+   "kind": "scene",
+   "goal": "Six places on the map",
+   "scene": "grow"
+  },
+  {
+   "id": "leaves-read",
+   "kind": "open",
+   "goal": "Read the two old books about the villages",
+   "things": [
+    "leaf-m",
+    "leaf-d"
+   ],
+   "hint": {
+    "seconds": 30,
+    "text": "Two palm leaves lie on the mats in front of the hall"
+   },
+   "people": {
+    "vijaya": {
+     "x": -18,
+     "z": 17.6,
+     "heading": 0
+    },
+    "upatissa": {
+     "x": -22,
+     "z": 22.4,
+     "heading": 120
+    },
+    "follower1": null,
+    "follower2": null,
+    "follower3": null,
+    "follower4": null,
+    "follower5": null,
+    "kuveni": null
+   }
+  },
+  {
+   "id": "asked",
+   "kind": "scene",
+   "goal": "A king needs a queen",
+   "scene": "asked",
+   "mood": "evening",
+   "people": {
+    "vijaya": {
+     "x": -18.3,
+     "z": 30.3,
+     "heading": 180
+    },
+    "upatissa": {
+     "x": -17.4,
+     "z": 28.0,
+     "heading": -15
+    },
+    "follower1": {
+     "x": -19.8,
+     "z": 27.8,
+     "heading": 20
+    },
+    "follower5": {
+     "x": -15.6,
+     "z": 28.6,
+     "heading": -40
+    },
+    "kuveni": {
+     "x": -28.6,
+     "z": 23.4,
+     "heading": 95
+    },
+    "son": {
+     "x": -29.4,
+     "z": 24.2,
+     "heading": 95
+    },
+    "daughter": {
+     "x": -28.0,
+     "z": 24.3,
+     "heading": 95
+    },
+    "follower2": null,
+    "follower3": null,
+    "follower4": null
+   }
+  },
+  {
+   "id": "gifts",
+   "kind": "gather",
+   "goal": "Prepare gifts for the king in Madhura",
+   "things": [
+    "pearls",
+    "jewels",
+    "cloth"
+   ],
+   "mood": "clear",
+   "hint": {
+    "seconds": 30,
+    "text": "The gifts are kept near the houses of Tambapanni"
+   },
+   "people": {
+    "vijaya": {
+     "x": -18,
+     "z": 20,
+     "heading": 180
+    },
+    "upatissa": {
+     "x": -20.6,
+     "z": 16.4,
+     "heading": 100
+    },
+    "follower1": {
+     "x": -52,
+     "z": 12.6,
+     "heading": -90
+    },
+    "follower5": {
+     "x": -52,
+     "z": 15.4,
+     "heading": -90
+    },
+    "kuveni": null,
+    "son": null,
+    "daughter": null
+   },
+   "after": [
+    {
+     "who": "upatissa",
+     "si": "නැව ලෑස්තියි. අපි මුහුදෙන් එහා මධුරාවට යනවා.",
+     "en": "The ship is ready. We sail across the sea to Madhura.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-queen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "map",
+   "kind": "map",
+   "goal": "Send the envoys to Madhura",
+   "title": "To Madhura, and back",
+   "text": "The envoys sail to southern India with pearls, jewels and fine cloth. The Pandu king sends his daughter. With her come many families who know a craft, and they land at Mahatittha.",
+   "button": "Send the ship",
+   "path": [
+    [
+     316.2,
+     517.7
+    ],
+    [
+     303,
+     508
+    ],
+    [
+     290,
+     494
+    ],
+    [
+     271.9,
+     478.3
+    ]
+   ],
+   "marks": [
+    {
+     "at": [
+      316.2,
+      517.7
+     ],
+     "name": "Tambapanni",
+     "unsure": true
+    },
+    {
+     "at": [
+      319.3,
+      502.6
+     ],
+     "name": "Mahatittha"
+    },
+    {
+     "at": [
+      271.9,
+      478.3
+     ],
+     "name": "Madhura"
+    }
+   ],
+   "claimIds": [
+    "mahavamsa-queen"
+   ]
+  },
+  {
+   "id": "leaves",
+   "kind": "scene",
+   "goal": "Kuveni has to go",
+   "scene": "leaves",
+   "mood": "dusk",
+   "people": {
+    "vijaya": {
+     "x": -2.6,
+     "z": 10.8,
+     "heading": 125
+    },
+    "kuveni": {
+     "x": -0.7,
+     "z": 9.2,
+     "heading": -55
+    },
+    "son": {
+     "x": -0.1,
+     "z": 10.0,
+     "heading": -60
+    },
+    "daughter": {
+     "x": 0.3,
+     "z": 8.7,
+     "heading": -70
+    },
+    "upatissa": null,
+    "follower1": null,
+    "follower2": null,
+    "follower3": null,
+    "follower4": null,
+    "follower5": null
+   }
+  },
+  {
+   "id": "spindle",
+   "kind": "find",
+   "goal": "Go to the place where Kuveni stood",
+   "things": [
+    "spindle"
+   ],
+   "gives": "spindle",
+   "hint": {
+    "seconds": 25,
+    "text": "Something small lies beside the path to the north"
+   },
+   "people": {
+    "vijaya": {
+     "x": -3.4,
+     "z": 11.6,
+     "heading": 140
+    },
+    "kuveni": null,
+    "son": null,
+    "daughter": null
+   },
+   "says": {
+    "spindle": [
+     {
+      "who": "vijaya",
+      "si": "කුවේණිගේ නූල් ඉද්ද. එයා මේක දාලා ගිහින්.",
+      "en": "Kuveni's spindle. She left it behind.",
+      "mark": "invented",
+      "claimIds": [],
+      "feel": "worry"
+     },
+     {
+      "who": "narrator",
+      "si": "කුවේණි ආපහු ගියේ යක්ඛ නගරයට. එහේදී ඇයව මරා දැම්මා කියලා මහාවංශය කියනවා.",
+      "en": "Kuveni went back to the Yakkha city. The Mahavamsa says that she was killed there.",
+      "mark": "source",
+      "claimIds": [
+       "mahavamsa-children"
+      ]
+     },
+     {
+      "who": "narrator",
+      "si": "දරුවෝ දෙන්නා සුමනකූටයට පැනලා ගියා. පස්සේ කඳුකරේ ජීවත් වුණා.",
+      "en": "Her two children fled to Sumanakuta. Later they lived in the hill country.",
+      "mark": "source",
+      "claimIds": [
+       "mahavamsa-children"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "crown",
+   "kind": "scene",
+   "goal": "King Vijaya",
+   "scene": "crown",
+   "mood": "golden",
+   "people": {
+    "vijaya": {
+     "x": -18.8,
+     "z": 30.4,
+     "heading": 180
+    },
+    "queen": {
+     "x": -17.3,
+     "z": 30.4,
+     "heading": 180
+    },
+    "upatissa": {
+     "x": -20.6,
+     "z": 29.2,
+     "heading": 130
+    },
+    "follower1": {
+     "x": -21.4,
+     "z": 22.8,
+     "heading": 20
+    },
+    "follower2": {
+     "x": -14.8,
+     "z": 22.4,
+     "heading": -20
+    },
+    "follower3": {
+     "x": -19.8,
+     "z": 21.4,
+     "heading": 10
+    },
+    "follower4": {
+     "x": -16.4,
+     "z": 20.8,
+     "heading": -5
+    },
+    "follower5": {
+     "x": -23,
+     "z": 24.4,
+     "heading": 35
+    },
+    "kuveni": null,
+    "son": null,
+    "daughter": null
+   }
+  },
+  {
+   "id": "books",
+   "kind": "card",
+   "goal": "What the books say"
+  }
+ ],
+ "books": [
+  {
+   "title": "The Mahavamsa says",
+   "lines": [
+    {
+     "text": "Vijaya founded Tambapanni. His ministers founded Anuradhagama, Upatissagama, Ujjeni, Uruvela and Vijita.",
+     "claimIds": [
+      "mahavamsa-towns"
+     ]
+    },
+    {
+     "text": "He would not be made king without a queen of a royal family. Envoys went to Madhura, and the Pandu king sent his daughter.",
+     "claimIds": [
+      "mahavamsa-queen"
+     ]
+    },
+    {
+     "text": "Vijaya told Kuveni to go. She was killed in the Yakkha city, and her two children fled to Sumanakuta.",
+     "claimIds": [
+      "mahavamsa-sent-away",
+      "mahavamsa-children"
+     ]
+    },
+    {
+     "text": "Then the ministers made him king.",
+     "claimIds": [
+      "mahavamsa-consecration"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Dipavamsa says",
+   "lines": [
+    {
+     "text": "Other people founded some of the villages. It does not tell of Kuveni.",
+     "claimIds": [
+      "dipavamsa-towns",
+      "dipavamsa-silence"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "We made up",
+   "lines": [
+    {
+     "text": "How every house, field and the hall looks, how close the villages are to each other, how the places were chosen, the spindle, and most of what people say.",
+     "claimIds": []
+    }
+   ]
+  }
+ ],
+ "done": {
+  "title": "The kingdom begins",
+  "text": "You built the first villages and became king. But Kuveni, who helped you, is gone."
+ },
+ "next": "vijaya-5"
+}

@@ -12,7 +12,7 @@ const from = process.argv[2];
 const to = fileURLToPath(new URL("../public/assets/", import.meta.url));
 await Promise.all([MeshoptEncoder.ready, MeshoptSimplifier.ready]);
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ "meshopt.encoder": MeshoptEncoder });
-const all = ["guide", "visitor", "vijaya", "holyman", "follower1", "follower2", "follower3", "follower4", "follower5", "moves_m", "moves_f", "library", "ship", "nature", "camp", "animals"];
+const all = ["guide", "visitor", "vijaya", "holyman", "follower1", "follower2", "follower3", "follower4", "follower5", "moves_m", "moves_f", "library", "ship", "nature", "camp", "animals", "kuveni", "yakkha1", "yakkha2", "yakkha3", "vijaya_old", "upatissa", "queen", "messenger", "son", "daughter", "props", "cave", "town"];
 for (const name of process.argv.length > 3 ? process.argv.slice(3) : all) {
   const doc = await io.read(join(from, `${name}.glb`));
   // Round leaves and flowers look the same with far fewer triangles. There are hundreds of them.

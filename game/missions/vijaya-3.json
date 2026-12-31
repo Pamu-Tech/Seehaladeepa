@@ -1,0 +1,1538 @@
+{
+ "schemaVersion": 3,
+ "id": "vijaya-3",
+ "revision": 1,
+ "region": "city",
+ "king": "vijaya",
+ "part": 3,
+ "title": "Kuveni's Alliance",
+ "synopsis": "Follow Kuveni's voice through the dark forest to Sirisavatthu, on the night of a wedding.",
+ "goals": [
+  "Follow Kuveni's voice in the dark",
+  "Keep out of the torchlight",
+  "See what power costs"
+ ],
+ "minutes": [
+  6,
+  9
+ ],
+ "player": "vijaya",
+ "spawn": {
+  "x": -55.4,
+  "z": 21.4,
+  "heading": 100
+ },
+ "people": [
+  {
+   "id": "vijaya",
+   "model": "vijaya",
+   "moves": "m",
+   "name": "Vijaya",
+   "figure": true
+  },
+  {
+   "id": "kuveni",
+   "model": "kuveni",
+   "moves": "f",
+   "name": "Kuveni",
+   "figure": true
+  },
+  {
+   "id": "follower1",
+   "model": "follower1",
+   "moves": "m",
+   "name": "Sailor",
+   "figure": false
+  },
+  {
+   "id": "follower4",
+   "model": "follower4",
+   "moves": "m",
+   "name": "Young man",
+   "figure": false
+  },
+  {
+   "id": "follower5",
+   "model": "follower5",
+   "moves": "m",
+   "name": "Quiet man",
+   "figure": false
+  },
+  {
+   "id": "guest1",
+   "model": "yakkha1",
+   "moves": "m",
+   "name": "Guest",
+   "figure": false
+  },
+  {
+   "id": "guest2",
+   "model": "yakkha2",
+   "moves": "f",
+   "name": "Guest",
+   "figure": false
+  },
+  {
+   "id": "guest3",
+   "model": "yakkha3",
+   "moves": "m",
+   "name": "Guest",
+   "figure": false
+  },
+  {
+   "id": "guest4",
+   "model": "yakkha2",
+   "moves": "f",
+   "name": "Guest",
+   "figure": false
+  },
+  {
+   "id": "guest5",
+   "model": "yakkha1",
+   "moves": "m",
+   "name": "Guest",
+   "figure": false
+  },
+  {
+   "id": "guest6",
+   "model": "yakkha3",
+   "moves": "m",
+   "name": "Guest",
+   "figure": false
+  }
+ ],
+ "things": [
+  {
+   "id": "at-rock",
+   "label": "to the big rock",
+   "verb": "send",
+   "x": 22.4,
+   "z": -15.4,
+   "y": 1.1,
+   "heading": 80,
+   "reach": 2.6
+  },
+  {
+   "id": "at-hedge",
+   "label": "behind the bushes",
+   "verb": "send",
+   "x": 18.8,
+   "z": -6.6,
+   "y": 1.1,
+   "heading": 88,
+   "reach": 2.6
+  },
+  {
+   "id": "at-leaves",
+   "label": "behind the wide leaves",
+   "verb": "send",
+   "x": 20.8,
+   "z": 9.8,
+   "y": 1.1,
+   "heading": 96,
+   "reach": 2.6
+  },
+  {
+   "id": "at-bushes",
+   "label": "beside the path in the north",
+   "verb": "send",
+   "x": 26.2,
+   "z": 17.0,
+   "y": 1.1,
+   "heading": 115,
+   "reach": 2.6
+  },
+  {
+   "id": "at-tree",
+   "label": "to the edge of the forest",
+   "verb": "send",
+   "x": 30.4,
+   "z": -20.4,
+   "y": 1.1,
+   "heading": 70,
+   "reach": 2.6
+  },
+  {
+   "id": "signal",
+   "label": "for Kuveni's voice",
+   "verb": "listen",
+   "x": 22,
+   "z": 1.4,
+   "y": 1.1,
+   "reach": 2.8
+  },
+  {
+   "id": "left-drum",
+   "label": "the drum",
+   "verb": "look at",
+   "x": 47.4,
+   "z": -4.4,
+   "model": "drum",
+   "heading": 30,
+   "from": "morning"
+  },
+  {
+   "id": "left-garland",
+   "label": "the garland",
+   "verb": "look at",
+   "x": 53.8,
+   "z": 1.0,
+   "model": "garland",
+   "heading": 70,
+   "from": "morning"
+  },
+  {
+   "id": "left-toy",
+   "label": "the toy",
+   "verb": "look at",
+   "x": 46.0,
+   "z": 5.4,
+   "model": "toy",
+   "heading": -30,
+   "from": "morning"
+  }
+ ],
+ "items": [],
+ "scenes": [
+  {
+   "id": "drums",
+   "title": "Drums in the night",
+   "about": "Kuveni tells of a city in the forest where a wedding is held tonight.",
+   "mark": "simplified",
+   "claimIds": [
+    "mahavamsa-partner",
+    "mahavamsa-city"
+   ],
+   "shots": [
+    {
+     "seconds": 6.4,
+     "from": [
+      -49.6,
+      1.9,
+      24.4
+     ],
+     "look": [
+      -55,
+      1.0,
+      20.4
+     ],
+     "to": [
+      -50.4,
+      1.8,
+      23.8
+     ],
+     "lens": 48
+    },
+    {
+     "seconds": 5.6,
+     "from": [
+      -54.6,
+      1.35,
+      22.8
+     ],
+     "look": [
+      -56.5,
+      0.8,
+      20.0
+     ],
+     "to": [
+      -54.7,
+      1.3,
+      22.5
+     ],
+     "lens": 40
+    },
+    {
+     "seconds": 7.4,
+     "from": [
+      -53.6,
+      1.4,
+      18.6
+     ],
+     "look": [
+      -55.4,
+      1.05,
+      21.2
+     ],
+     "to": [
+      -53.9,
+      1.35,
+      18.9
+     ],
+     "lens": 40
+    },
+    {
+     "seconds": 6,
+     "from": [
+      -51.2,
+      1.7,
+      17.0
+     ],
+     "look": [
+      -55.6,
+      1.0,
+      20.8
+     ],
+     "to": [
+      -51.8,
+      1.6,
+      17.6
+     ],
+     "lens": 44
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "narrator",
+     "si": "එදා රෑ විජයට ඈතින් සංගීතයක් ඇහුණා.",
+     "en": "That night, Vijaya heard music far away.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-partner"
+     ]
+    },
+    {
+     "at": 5.1,
+     "who": "vijaya",
+     "si": "ඒ බෙර සද්දේ එන්නේ කොහෙන්ද?",
+     "en": "Where are those drums?",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "raise"
+    },
+    {
+     "at": 8.2,
+     "who": "kuveni",
+     "si": "සිරිසවත්ථු නගරෙන්. අද එහේ මඟුල් උත්සවයක්.",
+     "en": "From the city of Sirisavatthu. There is a wedding feast.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-city"
+     ]
+    },
+    {
+     "at": 13.5,
+     "who": "kuveni",
+     "si": "මම ඔබට උදව් කළා. දැන් මගේ අයම මාව මරයි කියලා බයයි.",
+     "en": "I helped you. Now I am afraid that my own people will kill me.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-partner"
+     ],
+     "feel": "worry"
+    },
+    {
+     "at": 19.2,
+     "who": "vijaya",
+     "si": "එහෙනම් අපි එකට යමු.",
+     "en": "Then we go together.",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "event": "drums"
+    }
+   ]
+  },
+  {
+   "id": "overlook",
+   "title": "The city below",
+   "about": "From the ridge they see lamps, houses and dancing.",
+   "mark": "simplified",
+   "claimIds": [
+    "mahavamsa-city"
+   ],
+   "shots": [
+    {
+     "seconds": 6.6,
+     "from": [
+      6.6,
+      6.4,
+      5.8
+     ],
+     "look": [
+      40,
+      1.6,
+      0
+     ],
+     "to": [
+      8.4,
+      6.0,
+      4.6
+     ],
+     "lens": 52
+    },
+    {
+     "seconds": 6.4,
+     "from": [
+      36.6,
+      2.4,
+      4.6
+     ],
+     "look": [
+      47,
+      1.2,
+      -0.6
+     ],
+     "to": [
+      38.2,
+      2.2,
+      5.6
+     ],
+     "lens": 46
+    },
+    {
+     "seconds": 6.4,
+     "from": [
+      13.6,
+      2.0,
+      1.4
+     ],
+     "look": [
+      10.8,
+      1.45,
+      3.4
+     ],
+     "to": [
+      13.3,
+      1.95,
+      1.7
+     ],
+     "lens": 42
+    },
+    {
+     "seconds": 6,
+     "from": [
+      13.2,
+      1.9,
+      6.2
+     ],
+     "look": [
+      10.9,
+      1.45,
+      3.5
+     ],
+     "to": [
+      12.9,
+      1.9,
+      5.8
+     ],
+     "lens": 42
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "narrator",
+     "si": "මහාවංශය මේ අයට කියන්නේ යක්ඛ කියලා. අපි පෙන්නන්නේ ගෙවල් දොරවල් තියෙන මිනිස්සු විදියට.",
+     "en": "The Mahavamsa calls them Yakkhas. We show them as people with homes and families.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-city"
+     ]
+    },
+    {
+     "at": 7.6,
+     "who": "kuveni",
+     "si": "මම හැදුණෙත් මේ එළි මැද.",
+     "en": "I grew up among these lights.",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "worry"
+    },
+    {
+     "at": 11.2,
+     "who": "vijaya",
+     "si": "වෙන විදියක් නැද්ද?",
+     "en": "Is there no other way?",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "worry"
+    },
+    {
+     "at": 14.4,
+     "who": "kuveni",
+     "si": "අද රෑම වෙන්න ඕනේ. මගේ හඬ ඇහෙනකොට එන්න.",
+     "en": "It must be tonight. When you hear my voice, come.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-attack"
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "mood": "feast"
+    },
+    {
+     "at": 7.6,
+     "who": "kuveni",
+     "play": "point"
+    }
+   ]
+  },
+  {
+   "id": "night",
+   "title": "That night",
+   "about": "The drums stop, and the lights go out.",
+   "mark": "simplified",
+   "claimIds": [
+    "mahavamsa-attack"
+   ],
+   "shots": [
+    {
+     "seconds": 5.2,
+     "from": [
+      39.8,
+      1.9,
+      5.2
+     ],
+     "look": [
+      47,
+      1.2,
+      -1
+     ],
+     "to": [
+      41,
+      1.8,
+      4.4
+     ],
+     "lens": 46
+    },
+    {
+     "seconds": 4.4,
+     "from": [
+      33.4,
+      1.5,
+      1.8
+     ],
+     "look": [
+      36.2,
+      1.45,
+      0
+     ],
+     "to": [
+      33.7,
+      1.5,
+      1.6
+     ],
+     "lens": 36
+    },
+    {
+     "seconds": 6.2,
+     "from": [
+      18,
+      3.2,
+      -4
+     ],
+     "look": [
+      30,
+      1.2,
+      2
+     ],
+     "to": [
+      20,
+      2.9,
+      -3
+     ],
+     "lens": 48
+    },
+    {
+     "seconds": 6.4,
+     "from": [
+      30,
+      7.5,
+      14
+     ],
+     "look": [
+      48,
+      2.4,
+      0
+     ],
+     "to": [
+      28,
+      10.5,
+      16
+     ],
+     "lens": 50
+    },
+    {
+     "seconds": 8,
+     "from": [
+      28,
+      10.5,
+      16
+     ],
+     "look": [
+      46,
+      8,
+      -6
+     ],
+     "to": [
+      26,
+      12,
+      18
+     ],
+     "lookTo": [
+      40,
+      22,
+      -26
+     ],
+     "lens": 50
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "narrator",
+     "si": "මඟුල් බෙර වාදනය වෙද්දී කුවේණි නගරයට ගියා.",
+     "en": "While the wedding drums played, Kuveni went into the city.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-attack"
+     ]
+    },
+    {
+     "at": 6.2,
+     "who": "kuveni",
+     "si": "දැන්!",
+     "en": "Now!",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-attack"
+     ],
+     "feel": "raise"
+    },
+    {
+     "at": 9.3,
+     "who": "narrator",
+     "si": "මහාවංශය කියනවා, විජය ඒ හඬ පස්සේ ගිහින් යක්ඛයන්ට පහර දුන්නා කියලා.",
+     "en": "The Mahavamsa says that Vijaya followed her voice and attacked the Yakkhas.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-attack"
+     ]
+    },
+    {
+     "at": 15.7,
+     "who": "narrator",
+     "si": "බෙර නැවතුණා. එළි නිවුණා.",
+     "en": "The drums stopped. The lights went out.",
+     "mark": "invented",
+     "claimIds": []
+    },
+    {
+     "at": 20.0,
+     "who": "narrator",
+     "si": "මේක දිනපු අයගේ කතාව. පරාද වුණ අයගේ කතාව අපිට ඉතිරි වෙලා නෑ.",
+     "en": "This is the story of those who won. The other side of it has not come down to us.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-attack"
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "mood": "feast"
+    },
+    {
+     "at": 6.2,
+     "who": "kuveni",
+     "play": "point"
+    },
+    {
+     "at": 9.5,
+     "who": "vijaya",
+     "to": [
+      34,
+      1.5
+     ],
+     "seconds": 5
+    },
+    {
+     "at": 9.8,
+     "who": "follower1",
+     "to": [
+      35,
+      8
+     ],
+     "seconds": 5
+    },
+    {
+     "at": 10.1,
+     "who": "follower4",
+     "to": [
+      33,
+      -6
+     ],
+     "seconds": 5
+    },
+    {
+     "at": 10.4,
+     "who": "follower5",
+     "to": [
+      36,
+      -10
+     ],
+     "seconds": 5
+    },
+    {
+     "at": 6.9,
+     "who": "guest1",
+     "play": "idle",
+     "feel": "worry"
+    },
+    {
+     "at": 6.9,
+     "who": "guest2",
+     "play": "idle",
+     "feel": "worry"
+    },
+    {
+     "at": 6.9,
+     "who": "guest3",
+     "play": "idle",
+     "feel": "worry"
+    },
+    {
+     "at": 6.9,
+     "who": "guest4",
+     "play": "idle",
+     "feel": "worry"
+    },
+    {
+     "at": 6.9,
+     "who": "guest5",
+     "play": "idle",
+     "feel": "worry"
+    },
+    {
+     "at": 6.9,
+     "who": "guest6",
+     "play": "idle",
+     "feel": "worry"
+    },
+    {
+     "at": 15.7,
+     "event": "hush"
+    },
+    {
+     "at": 16.2,
+     "event": "lights-out",
+     "mood": "night"
+    },
+    {
+     "at": 16.3,
+     "who": "guest1",
+     "to": [
+      70,
+      -20
+     ],
+     "seconds": 3
+    },
+    {
+     "at": 16.3,
+     "who": "guest2",
+     "to": [
+      72,
+      -12
+     ],
+     "seconds": 3
+    },
+    {
+     "at": 16.4,
+     "who": "guest3",
+     "to": [
+      74,
+      -4
+     ],
+     "seconds": 3
+    },
+    {
+     "at": 16.4,
+     "who": "guest4",
+     "to": [
+      76,
+      4
+     ],
+     "seconds": 3
+    },
+    {
+     "at": 16.5,
+     "who": "guest5",
+     "to": [
+      78,
+      12
+     ],
+     "seconds": 3
+    },
+    {
+     "at": 16.6,
+     "who": "guest6",
+     "to": [
+      80,
+      20
+     ],
+     "seconds": 3
+    }
+   ]
+  },
+  {
+   "id": "power",
+   "title": "After the night",
+   "about": "Vijaya has power now, and Kuveni looks back at her city.",
+   "mark": "source",
+   "claimIds": [
+    "mahavamsa-attack"
+   ],
+   "shots": [
+    {
+     "seconds": 6.8,
+     "from": [
+      40.2,
+      1.9,
+      4.6
+     ],
+     "look": [
+      44.6,
+      1.2,
+      -0.4
+     ],
+     "to": [
+      40.8,
+      1.8,
+      4.0
+     ],
+     "lens": 46
+    },
+    {
+     "seconds": 6.8,
+     "from": [
+      30,
+      6.8,
+      9
+     ],
+     "look": [
+      48,
+      1,
+      0
+     ],
+     "to": [
+      26,
+      8.6,
+      11
+     ],
+     "lens": 52
+    },
+    {
+     "seconds": 6,
+     "from": [
+      30.8,
+      1.6,
+      2.8
+     ],
+     "look": [
+      33.0,
+      1.42,
+      0.4
+     ],
+     "to": [
+      31.0,
+      1.6,
+      2.6
+     ],
+     "lens": 38
+    },
+    {
+     "seconds": 6.6,
+     "from": [
+      30.4,
+      1.6,
+      3.4
+     ],
+     "look": [
+      27.6,
+      1.3,
+      1.0
+     ],
+     "to": [
+      24.4,
+      1.9,
+      3.2
+     ],
+     "lookTo": [
+      29.4,
+      1.2,
+      0.8
+     ],
+     "lens": 46
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "narrator",
+     "si": "යක්ඛ රජුගේ ඇඳුම් විජය ඇඳගත්තා කියලා මහාවංශයේ තියෙනවා.",
+     "en": "The Mahavamsa says that Vijaya put on the clothes of the Yakkha king.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-attack"
+     ]
+    },
+    {
+     "at": 6.9,
+     "who": "narrator",
+     "si": "විජයට බලය ලැබුණා. ඒත් එදා රෑ බොහෝ අයට ජීවිත අහිමි වුණා.",
+     "en": "Vijaya gained power. But many people lost their lives that night.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-attack"
+     ]
+    },
+    {
+     "at": 12.7,
+     "who": "kuveni",
+     "si": "මේක මගේ නගරය.",
+     "en": "This was my city.",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "worry"
+    },
+    {
+     "at": 15.8,
+     "who": "vijaya",
+     "si": "මම අද දවස අමතක කරන්නේ නෑ.",
+     "en": "I will not forget this day.",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "worry"
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "who": "vijaya",
+     "play": "sad"
+    },
+    {
+     "at": 0,
+     "who": "follower1",
+     "play": "sad"
+    },
+    {
+     "at": 0,
+     "who": "kuveni",
+     "play": "sad"
+    },
+    {
+     "at": 14.3,
+     "who": "kuveni",
+     "to": [
+      27.4,
+      1.2
+     ],
+     "seconds": 3.4
+    },
+    {
+     "at": 17.3,
+     "who": "kuveni",
+     "play": "sad",
+     "heading": 92
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "drums",
+   "kind": "scene",
+   "goal": "Drums in the night",
+   "scene": "drums",
+   "mood": "night",
+   "people": {
+    "vijaya": {
+     "x": -55.4,
+     "z": 21.4,
+     "heading": 130,
+     "play": "sit"
+    },
+    "kuveni": {
+     "x": -56.6,
+     "z": 20.0,
+     "heading": 70,
+     "play": "sit"
+    },
+    "follower1": {
+     "x": -53.4,
+     "z": 23.2,
+     "heading": 200,
+     "play": "sit"
+    },
+    "follower4": {
+     "x": -51.6,
+     "z": 20.6,
+     "heading": -90,
+     "play": "sit"
+    },
+    "follower5": {
+     "x": -56.0,
+     "z": 23.6,
+     "heading": 150,
+     "play": "sit"
+    },
+    "guest1": null,
+    "guest2": null,
+    "guest3": null,
+    "guest4": null,
+    "guest5": null,
+    "guest6": null
+   }
+  },
+  {
+   "id": "voice",
+   "kind": "trail",
+   "goal": "Follow Kuveni's voice",
+   "guide": "kuveni",
+   "points": [
+    [
+     -46,
+     10
+    ],
+    [
+     -37,
+     21
+    ],
+    [
+     -25,
+     13
+    ],
+    [
+     -12,
+     27
+    ]
+   ],
+   "call": "kuveni",
+   "gait": "sneak",
+   "hint": {
+    "seconds": 30,
+    "text": "The arrow shows where her voice comes from"
+   },
+   "people": {
+    "follower1": {
+     "x": 0,
+     "z": 0,
+     "heading": 0,
+     "play": "follow"
+    },
+    "follower4": {
+     "x": 0,
+     "z": 0,
+     "heading": 0,
+     "play": "follow"
+    },
+    "follower5": {
+     "x": 0,
+     "z": 0,
+     "heading": 0,
+     "play": "follow"
+    }
+   },
+   "say": [
+    {
+     "who": "kuveni",
+     "si": "මගේ හඬ අහගෙන එන්න. පරිස්සමෙන්.",
+     "en": "Follow my voice. Carefully.",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ]
+  },
+  {
+   "id": "watchmen",
+   "kind": "trail",
+   "goal": "Keep out of the torchlight",
+   "guide": "kuveni",
+   "points": [
+    [
+     0,
+     34
+    ],
+    [
+     10,
+     26
+    ],
+    [
+     10,
+     5
+    ]
+   ],
+   "call": "kuveni",
+   "gait": "sneak",
+   "hint": {
+    "seconds": 40,
+    "text": "Wait until the watchman has walked to the far side. Then go"
+   },
+   "people": {
+    "guest1": {
+     "x": -7,
+     "z": 24,
+     "heading": 90,
+     "play": "lamp",
+     "holds": "torch"
+    },
+    "guest3": {
+     "x": 2,
+     "z": 16,
+     "heading": 90,
+     "play": "lamp",
+     "holds": "torch"
+    }
+   },
+   "watchers": [
+    {
+     "who": "guest1",
+     "reach": 3.6,
+     "walk": [
+      [
+       -9,
+       22
+      ],
+      [
+       0,
+       26
+      ]
+     ],
+     "seconds": 8
+    },
+    {
+     "who": "guest3",
+     "reach": 3.8,
+     "walk": [
+      [
+       2,
+       15.5
+      ],
+      [
+       16,
+       16.5
+      ]
+     ],
+     "seconds": 9
+    }
+   ],
+   "caught": {
+    "who": "kuveni",
+    "si": "පරිස්සමෙන්! එයාලා දැක්කොත් ඉවරයි. ආයෙත් එන්න.",
+    "en": "Careful! They must not see you. Come again.",
+    "mark": "invented",
+    "claimIds": []
+   },
+   "say": [
+    {
+     "who": "kuveni",
+     "si": "මුරකාරයෝ ඉන්නවා. පන්දම් එළියට අහුවෙන්න එපා.",
+     "en": "There are watchmen. Stay out of the torchlight.",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ]
+  },
+  {
+   "id": "overlook",
+   "kind": "scene",
+   "goal": "The city below",
+   "scene": "overlook",
+   "gait": null,
+   "mood": "feast",
+   "people": {
+    "vijaya": {
+     "x": 10.2,
+     "z": 4.4,
+     "heading": 85
+    },
+    "kuveni": {
+     "x": 11.2,
+     "z": 3.0,
+     "heading": 85
+    },
+    "follower1": {
+     "x": 7.6,
+     "z": 5.6,
+     "heading": 85
+    },
+    "follower4": {
+     "x": 7.4,
+     "z": 3.4,
+     "heading": 85
+    },
+    "follower5": {
+     "x": 8.2,
+     "z": 7.2,
+     "heading": 85
+    },
+    "guest1": {
+     "x": 47.6,
+     "z": 2.7,
+     "heading": 200,
+     "play": "cheer"
+    },
+    "guest2": {
+     "x": 43.2,
+     "z": -2.6,
+     "heading": 40,
+     "play": "cheer"
+    },
+    "guest3": {
+     "x": 50.6,
+     "z": -5.9,
+     "heading": -40,
+     "play": "work"
+    },
+    "guest4": {
+     "x": 56.8,
+     "z": 1.0,
+     "heading": -90,
+     "play": "sit"
+    },
+    "guest5": {
+     "x": 56.8,
+     "z": -1.0,
+     "heading": -90,
+     "play": "sit"
+    },
+    "guest6": {
+     "x": 42.4,
+     "z": 2.2,
+     "heading": 110,
+     "play": "cheer"
+    }
+   }
+  },
+  {
+   "id": "places",
+   "kind": "post",
+   "goal": "Choose where your men will stand",
+   "men": [
+    "follower1",
+    "follower4",
+    "follower5"
+   ],
+   "things": [
+    "at-rock",
+    "at-hedge",
+    "at-leaves",
+    "at-bushes",
+    "at-tree"
+   ],
+   "hint": {
+    "seconds": 35,
+    "text": "Walk to a gold light on the slope and press E. There are five places for three men"
+   },
+   "people": {
+    "follower1": {
+     "x": 0,
+     "z": 0,
+     "heading": 0,
+     "play": "follow"
+    },
+    "follower4": {
+     "x": 0,
+     "z": 0,
+     "heading": 0,
+     "play": "follow"
+    },
+    "follower5": {
+     "x": 0,
+     "z": 0,
+     "heading": 0,
+     "play": "follow"
+    }
+   },
+   "say": [
+    {
+     "who": "vijaya",
+     "si": "අපි බෙදිලා ඉමු. කවුද කොහෙද ඉන්නේ කියලා මම කියන්නම්.",
+     "en": "We will spread out. I will say who stands where.",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ],
+   "after": [
+    {
+     "who": "follower5",
+     "si": "කුමාරයාණෙනි, එතන ළමයිනුත් ඉන්නවා.",
+     "en": "My prince, there are children there too.",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "worry"
+    },
+    {
+     "who": "vijaya",
+     "si": "දන්නවා. ළමයින්ට කවුරුත් අත තියන්න එපා.",
+     "en": "I know. Nobody touches the children.",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "worry"
+    }
+   ]
+  },
+  {
+   "id": "signal",
+   "kind": "use",
+   "goal": "Wait for Kuveni's voice",
+   "thing": "signal",
+   "hint": {
+    "seconds": 25,
+    "text": "Go to the light in the middle of the slope"
+   },
+   "people": {
+    "kuveni": {
+     "x": 36.2,
+     "z": 0,
+     "heading": -60
+    }
+   }
+  },
+  {
+   "id": "night",
+   "kind": "scene",
+   "goal": "That night",
+   "scene": "night",
+   "people": {
+    "vijaya": {
+     "x": 22,
+     "z": 1.4,
+     "heading": 90
+    },
+    "kuveni": {
+     "x": 36.2,
+     "z": 0,
+     "heading": -60
+    },
+    "guest1": {
+     "x": 47.6,
+     "z": 2.7,
+     "heading": 200,
+     "play": "cheer"
+    },
+    "guest2": {
+     "x": 43.2,
+     "z": -2.6,
+     "heading": 40,
+     "play": "cheer"
+    },
+    "guest3": {
+     "x": 50.6,
+     "z": -5.9,
+     "heading": -40,
+     "play": "work"
+    },
+    "guest4": {
+     "x": 56.8,
+     "z": 1.0,
+     "heading": -90,
+     "play": "sit"
+    },
+    "guest5": {
+     "x": 56.8,
+     "z": -1.0,
+     "heading": -90,
+     "play": "sit"
+    },
+    "guest6": {
+     "x": 42.4,
+     "z": 2.2,
+     "heading": 110,
+     "play": "cheer"
+    }
+   }
+  },
+  {
+   "id": "morning",
+   "kind": "find",
+   "goal": "Walk through the city",
+   "things": [
+    "left-drum",
+    "left-garland",
+    "left-toy"
+   ],
+   "mood": "dawn",
+   "hint": {
+    "seconds": 35,
+    "text": "Three things lie in the middle of the city"
+   },
+   "people": {
+    "vijaya": {
+     "x": 33,
+     "z": 1.4,
+     "heading": 90
+    },
+    "kuveni": null,
+    "follower1": {
+     "x": 39.4,
+     "z": 6.6,
+     "heading": 200,
+     "play": "sad"
+    },
+    "follower4": {
+     "x": 38.4,
+     "z": -7,
+     "heading": 20,
+     "play": "sad"
+    },
+    "follower5": {
+     "x": 50,
+     "z": 7.6,
+     "heading": -120,
+     "play": "sad"
+    },
+    "guest1": null,
+    "guest2": null,
+    "guest3": null,
+    "guest4": null,
+    "guest5": null,
+    "guest6": null
+   },
+   "says": {
+    "left-drum": [
+     {
+      "who": "vijaya",
+      "si": "ඊයේ රෑ මේ බෙරෙන් මඟුල් ගීත වාදනය කළා.",
+      "en": "Last night this drum played wedding songs.",
+      "mark": "invented",
+      "claimIds": [],
+      "feel": "worry"
+     }
+    ],
+    "left-garland": [
+     {
+      "who": "vijaya",
+      "si": "මඟුල් මාලාවක්. කාටද මේක හැදුවේ?",
+      "en": "A wedding garland. Who was it made for?",
+      "mark": "invented",
+      "claimIds": [],
+      "feel": "worry"
+     }
+    ],
+    "left-toy": [
+     {
+      "who": "vijaya",
+      "si": "ළමයෙක්ගේ සෙල්ලම් බඩුවක්. ඒ ළමයා බේරෙන්න ඇති කියලා හිතනවා.",
+      "en": "A child's toy. I hope that child got away.",
+      "mark": "invented",
+      "claimIds": [],
+      "feel": "worry"
+     }
+    ]
+   }
+  },
+  {
+   "id": "power",
+   "kind": "scene",
+   "goal": "After the night",
+   "scene": "power",
+   "people": {
+    "vijaya": {
+     "x": 44.4,
+     "z": 0.6,
+     "heading": -70
+    },
+    "kuveni": {
+     "x": 33.0,
+     "z": 0.4,
+     "heading": 70
+    },
+    "follower1": {
+     "x": 39.4,
+     "z": 4.4,
+     "heading": 130
+    },
+    "follower4": {
+     "x": 39.6,
+     "z": -3.4,
+     "heading": 60
+    },
+    "follower5": {
+     "x": 47.4,
+     "z": 4.0,
+     "heading": -120
+    }
+   }
+  },
+  {
+   "id": "books",
+   "kind": "card",
+   "goal": "What the books say"
+  }
+ ],
+ "books": [
+  {
+   "title": "The Mahavamsa says",
+   "lines": [
+    {
+     "text": "At night Vijaya heard music. Kuveni told him of the Yakkha city Sirisavatthu, where a wedding feast lasted seven days.",
+     "claimIds": [
+      "mahavamsa-partner",
+      "mahavamsa-city"
+     ]
+    },
+    {
+     "text": "She told him to attack that same day, and to strike where he heard her voice. He killed the Yakkhas and put on the clothes of their king.",
+     "claimIds": [
+      "mahavamsa-attack"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "What we do not know",
+   "lines": [
+    {
+     "text": "Where the city was, how many people died, or how the Yakkhas would have told this story.",
+     "claimIds": [
+      "mahavamsa-city",
+      "mahavamsa-attack"
+     ]
+    },
+    {
+     "text": "We do not know who the Yakkhas were. Nobody today should be called by that name because of this story.",
+     "claimIds": [
+      "mahavamsa-city"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Dipavamsa says nothing about this night",
+   "lines": [
+    {
+     "text": "Its chapter on Vijaya has no Kuveni and no attack on this city.",
+     "claimIds": [
+      "dipavamsa-silence"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "We made up",
+   "lines": [
+    {
+     "text": "The walk through the forest, the watchmen, the places of the men, how the city looks, the things left behind, and most of what people say.",
+     "claimIds": []
+    }
+   ]
+  }
+ ],
+ "done": {
+  "title": "A night that changed the island",
+  "text": "Vijaya has power now. Many families lost everything, and Kuveni lost her city."
+ },
+ "next": "vijaya-4"
+}

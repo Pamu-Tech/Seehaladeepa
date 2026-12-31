@@ -558,7 +558,10 @@
     },
     {
      "at": 10.5,
-     "event": "name"
+     "title": [
+      "Tambapanni",
+      "තම්බපණ්ණි"
+     ]
     }
    ]
   },
@@ -1431,7 +1434,12 @@
    "hint": {
     "seconds": 25,
     "text": "Stand next to the camp and press E three times: poles, roof, beds."
-   }
+   },
+   "verbs": [
+    "put up the poles",
+    "lay the roof",
+    "make the beds and the fire"
+   ]
   },
   {
    "id": "tree",
@@ -1632,5 +1640,5 @@
   "title": "You brought them safely to land",
   "text": "The ship is on the shore, the men have water and a camp, and the holy man's thread is on your wrist."
  },
- "next": null
+ "next": "vijaya-2"
 }

@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { regionFiles } from "./files";
+import type { Flames } from "./flames";
 import { presets, type Mood, type Preset, type Quality, type RegionId, type Thing } from "./types";
 
 export type Assets = { models: Record<string, GLTF>; textures: Record<string, THREE.Texture>; json: Record<string, unknown>; data: Record<string, ArrayBuffer> };
@@ -60,6 +61,7 @@ export abstract class Region {
   readonly eyeHeight: number = 1.55;
   /** How far from the centre the player can walk. */
   readonly edge: number = 95;
+  outside(x: number, z: number) { return Math.hypot(x, z) > this.edge; }
   /** Trunks and people, as circles. */
   readonly solid: { x: number; z: number; r: number; off?: boolean }[] = [];
   /** Water that is too deep to walk in. */
@@ -106,17 +108,40 @@ export abstract class Region {
   /** Shows the parts of the camp that are built, at the chosen place. */
   camp(_place: string | null, _built: string[]): void {}
   /** Makes the place fit a step, whatever a scene moved before. */
-  settle(_step: string) {}
+  settle(_step: string, _past: (id: string) => boolean) {}
+  /** A step has begun without a cut. `past` tells which steps are done. */
+  passed(_past: (id: string) => boolean) {}
+  /** Where people play drums and flutes. */
+  readonly music: { x: number; y: number; z: number } | null = null;
+  /** Fires and lamps, in places that have them. */
+  readonly flames: Flames | null = null;
 
-  protected put(kit: THREE.Object3D, list: Thing[]) {
+  /** A model from any of the place's files. */
+  model(name: string) {
+    for (const g of Object.values(this.a.models)) { const o = g.scene.getObjectByName(name); if (o) return o; }
+    throw new Error(`No model "${name}"`);
+  }
+  /** Something for a hand. A lamp or a torch burns. */
+  carry(name: string): THREE.Object3D {
+    const g = new THREE.Group();
+    g.add(this.model(name).clone());
+    if (["lamp", "torch"].includes(name)) {
+      g.add(this.model(`${name}_flame`).clone());
+      const at = new THREE.Group();
+      at.name = "flame";
+      if (name === "lamp") { at.position.set(0, 0.16, 0.14); this.flames?.add(at, 0.9, 7); } else { at.position.set(0, 0.44, 0); this.flames?.add(at, 1.7, 11); }
+      g.add(at);
+    }
+    if (["letter", "spindle"].includes(name)) g.rotation.set(0, Math.PI / 2, 0);
+    return g;
+  }
+  protected put(list: Thing[]) {
     for (const data of list) {
       const at = new THREE.Vector3(data.x, this.height(data.x, data.z) + (data.y ?? 0), data.z);
       let model: THREE.Object3D | null = null;
       if (data.model) {
-        const o = kit.getObjectByName(data.model);
-        if (!o) throw new Error(`No model "${data.model}"`);
         model = new THREE.Group();
-        model.add(o.clone());
+        model.add(this.model(data.model).clone());
         model.position.copy(at);
         model.rotation.y = THREE.MathUtils.degToRad(data.heading ?? 0);
         model.traverse((m) => { m.castShadow = m.receiveShadow = true; });

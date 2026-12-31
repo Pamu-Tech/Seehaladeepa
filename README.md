@@ -7,7 +7,7 @@ An evidence-led history of Sri Lanka, as a 3D adventure and as a light website. 
 | Folder | What it is |
 |---|---|
 | `web/` | The light website: one mission to read and click through, the library, sources, timeline and map |
-| `game/` | The 3D game in the browser: the history room, then Vijaya, Part 1. `game/retired/` holds earlier missions that are not used |
+| `game/` | The 3D game in the browser: the history room, then the five parts of Vijaya. `game/retired/` holds earlier missions that are not used |
 | `tools/` | Scripts that make the land, models, textures and sound |
 | `assets-source/manifest.json` | Where every asset came from, its rights and its review state |
 | `docs/` | The owner's plan (`00` to `10`), and our `PLAN.md` and `DECISIONS.md` |

@@ -78,22 +78,28 @@ function kingMap() {
   for (const [i, k] of kings.entries()) {
     const mine = missions.filter((m) => m.king === k.id);
     const parts = mine.filter((m) => m.part > 0);
-    const b = button(el(list, "li"), "", () => (mine.length ? kingPage(k) : soon(k)), mine.length ? "king ready" : "king");
+    // When a story is finished, the next page on the road begins to glow.
+    const glows = !mine.length && i > 0 && storyDone(kings[i - 1]);
+    const b = button(el(list, "li"), "", () => (mine.length ? kingPage(k) : soon(k, glows)), mine.length ? "king ready" : glows ? "king glows" : "king");
     b.append(icon(k.icon));
     const words = el(b, "span");
     el(words, "b", `${i + 1}. ${k.title}`);
     el(words, "span", k.idea);
     const done = parts.filter((m) => store.isDone(m.id)).length;
-    el(words, "small", mine.length ? (done ? `${done} of ${PARTS} parts finished` : "Ready to play") : "Coming soon");
+    el(words, "small", mine.length ? (storyDone(k) ? "Complete" : done ? `${done} of ${PARTS} parts finished` : "Ready to play") : glows ? "Next on the road. Coming soon" : "Coming soon");
     if (!mine.length) b.append(icon("lock", "icon lock"));
   }
 }
-function soon(k: King) {
+function storyDone(k: King) {
+  const parts = missions.filter((m) => m.king === k.id && m.part > 0);
+  return parts.length === PARTS && parts.every((m) => store.isDone(m.id));
+}
+function soon(k: King, next = false) {
   const d = el(document.body, "dialog", "", "found");
   d.append(icon(k.icon, "icon big"));
   el(d, "h2", k.title);
   el(d, "h3", k.idea);
-  el(d, "p", "This story is not built yet. It comes after the kings before it on the road.");
+  el(d, "p", next ? "You have reached this page of the road. The story is not built yet." : "This story is not built yet. It comes after the kings before it on the road.");
   button(d, "Close", () => d.close(), "main");
   d.onclose = () => d.remove();
   d.showModal();
@@ -113,7 +119,7 @@ function kingPage(k: King) {
     const w = el(b, "span");
     el(w, "b", part ? `Part ${part}: ${m.title}` : m.title);
     el(w, "span", m.synopsis);
-    el(w, "small", store.isDone(m.id) ? "Finished. You can play it again" : open ? "Ready to play" : "Opens after the history room");
+    el(w, "small", store.isDone(m.id) ? "Finished. You can play it again" : open ? "Ready to play" : part === 1 ? "Opens after the history room" : `Opens after Part ${part - 1}`);
   }
 }
 
@@ -133,13 +139,14 @@ function brief(m: Listed) {
     button(row, half ? "Continue" : store.isDone(m.id) ? "Play again" : "Start", () => void play(m), "main");
     if (half) button(row, "Start this mission again", () => { store.again(m.id); void play(m); });
   } else {
-    el(s, "p", "Visit the history room first. You learn the controls there, and it takes a few minutes.", "note");
-    button(row, "Go to the history room", () => void play(missions.find((x) => x.next === m.id)!), "main");
+    const before = missions.find((x) => x.next === m.id)!;
+    el(s, "p", before.part ? `Play Part ${before.part} first: ${before.title}.` : "Visit the history room first. You learn the controls there, and it takes a few minutes.", "note");
+    if (store.isOpen(missions, before.id)) button(row, before.part ? `Go to Part ${before.part}` : "Go to the history room", () => void play(before), "main");
   }
   button(row, "Read it instead", () => void read(m));
   el(s, "h2", "Controls");
   const keys = el(s, "dl");
-  for (const [key, what] of [["Mouse", "Look around. Click the picture first"], ["W A S D", "Walk, or steer the ship"], ["Shift", "Run"], ["E", "Open, pick up, help or build"], ["H", "Ask for a hint"], ["Esc", "Pause"]]) { el(keys, "dt", key); el(keys, "dd", what); }
+  for (const [key, what] of [["Mouse", "Look around. Click the picture first"], ["W A S D", "Walk, or steer the ship"], ["Shift", "Run"], ["E", "Open, pick up, talk, turn or build"], ["H", "Ask for a hint"], ["Esc", "Pause"]]) { el(keys, "dt", key); el(keys, "dd", what); }
 }
 
 /** Finished scenes can be watched again, and collected books opened. */
@@ -255,10 +262,14 @@ async function read(m: Listed) {
     el(s, "h2", step.goal);
     step.say?.forEach(say);
     if (step.kind === "open") for (const id of step.things) { const c = f.things.find((t) => t.id === id)!.card!; el(s, "h3", c.title); for (const t of [c.kind, c.tells, c.note]) el(s, "p", t); sources(s, f.claims, c.claimIds); }
+    if ("says" in step) for (const lines of Object.values(step.says)) lines.forEach(say);
+    if ("wrong" in step) step.wrong.forEach(say);
+    if ("caught" in step && step.caught) say(step.caught);
+    if (step.kind === "map") { el(s, "p", step.text); sources(s, f.claims, step.claimIds); }
     step.after?.forEach(say);
   }
   if (f.books.length) el(s, "h2", "What the books say");
-  for (const b of f.books) { el(s, "h3", b.title); const ul = el(s, "ul"); for (const l of b.lines) el(ul, "li", l.text); sources(s, f.claims, [...new Set(b.lines.flatMap((l) => l.claimIds))]); }
+  for (const b of f.books) { el(s, "h3", b.title); const ul = el(s, "ul"); for (const l of b.lines) el(ul, "li", l.text); if (b.lines.some((l) => l.claimIds.length)) sources(s, f.claims, [...new Set(b.lines.flatMap((l) => l.claimIds))]); }
 }
 
 const speed = (): Promise<void> => load("landing", "Speed test", async (signal, progress) => {

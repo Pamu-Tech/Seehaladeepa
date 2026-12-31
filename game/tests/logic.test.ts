@@ -14,7 +14,8 @@ const file = (n: string) => readFileSync(new URL(n, import.meta.url));
 const json = (n: string) => JSON.parse(file(n).toString());
 const room: MissionFile = json("../public/data/library.json");
 const landing: MissionFile = json("../public/data/vijaya-1.json");
-const all = [room, landing];
+const [forest, city, villages, last]: MissionFile[] = [2, 3, 4, 5].map((n) => json(`../public/data/vijaya-${n}.json`));
+const all = [room, landing, forest, city, villages, last];
 const listed: Listed[] = json("../public/data/missions.json").missions;
 
 /** Plays to a step the short way. */
@@ -22,7 +23,8 @@ function until(m: MissionFile, id: string): State {
   let s = start(m);
   for (let i = 0; i < 60 && s.step !== id; i++) {
     const step = current(m, s)!;
-    const [next] = wanted(m, s);
+    const [first] = wanted(m, s);
+    const next = step.kind === "pick" ? step.right : first;
     s = next ? take(m, s, next) : finish(m, s, step.id);
   }
   expect(s.step).toBe(id);
@@ -67,6 +69,41 @@ describe("mission rules", () => {
   });
 });
 
+describe("the steps of Parts 2 to 5", () => {
+  it("start the row again after a wrong thread, and show the tracks one by one", () => {
+    let s = until(forest, "threads");
+    s = take(forest, s, "hank-red");
+    expect(take(forest, s, "hank-gold")).toMatchObject({ step: "threads", got: [] });
+    const t = until(forest, "tracks");
+    expect(wanted(forest, t)).toEqual(["prints-1"]);
+    expect(take(forest, t, "flute")).toBe(t);
+  });
+  it("stay when the wrong tunnel or place is picked, and go on with the right one", () => {
+    const s = until(forest, "listen");
+    expect(take(forest, s, "tunnel-left").step).toBe("listen");
+    expect(take(forest, s, "tunnel-right").step).toBe("stones");
+    const t = until(villages, "site");
+    expect(take(villages, t, "site-marsh").step).toBe("site");
+    expect(take(villages, t, "site-river").step).toBe("timber");
+  });
+  it("open the stone door only when all pictures stand upright, also after a turn too many", () => {
+    let s = until(forest, "stones");
+    for (const id of ["disc-fish", "disc-fish", "disc-lotus", "disc-lotus", "disc-bird", "disc-bird", "disc-bird"]) s = take(forest, s, id);
+    expect(s.step).toBe("stones");
+    for (let i = 0; i < 3; i++) s = take(forest, s, "disc-fish");
+    expect(s.step).toBe("found");
+  });
+  it("accept any three places for the men", () => {
+    let s = until(city, "places");
+    for (const id of ["at-tree", "at-leaves", "at-rock"]) s = take(city, s, id);
+    expect(s.step).toBe("signal");
+  });
+  it("follow each other to the end of the story", () => {
+    expect(all.map((m) => m.next)).toEqual(["vijaya-1", "vijaya-2", "vijaya-3", "vijaya-4", "vijaya-5", null]);
+    expect(last.done.last).toBeTruthy();
+  });
+});
+
 describe("story scenes", () => {
   const scenes = all.flatMap((m) => m.scenes);
   it("have the length that was asked for", () => {
@@ -75,6 +112,7 @@ describe("story scenes", () => {
     expect(seconds.exile).toBeLessThanOrEqual(40);
     expect(seconds.dog).toBeGreaterThanOrEqual(15);
     expect(seconds.dog).toBeLessThanOrEqual(30);
+    for (const m of [forest, city, villages, last]) for (const s of m.scenes) { expect(lengthOf(s), s.id).toBeGreaterThanOrEqual(15); expect(lengthOf(s), s.id).toBeLessThanOrEqual(40); }
   });
   it("show every line long enough to read", () => {
     for (const s of scenes) for (const [i, l] of s.lines.entries()) {
@@ -92,7 +130,7 @@ describe("story scenes", () => {
 });
 
 describe("history", () => {
-  const lines = (m: MissionFile): Line[] => [...m.scenes.flatMap((s) => s.lines), ...m.steps.flatMap((s) => [...(s.say ?? []), ...(s.after ?? [])]), ...m.things.flatMap((t) => t.card?.after ?? [])];
+  const lines = (m: MissionFile): Line[] => [...m.scenes.flatMap((s) => s.lines), ...m.steps.flatMap((s) => [...(s.say ?? []), ...(s.after ?? []), ...("says" in s ? Object.values(s.says).flat() : []), ...("wrong" in s ? s.wrong : []), ...("caught" in s && s.caught ? [s.caught] : [])]), ...m.things.flatMap((t) => t.card?.after ?? [])];
   it("marks every line, and names a source for everything that is not invented", () => {
     for (const m of all) for (const l of lines(m)) {
       expect(["source", "simplified", "invented"]).toContain(l.mark);
@@ -102,7 +140,21 @@ describe("history", () => {
       expect(l.audio, "no recording is approved yet").toBeUndefined();
     }
   });
-  it("never cites the Sihalavatthu for Vijaya", () => { expect(JSON.stringify(landing)).not.toMatch(/s[iī]ha[lḷ]avatthu/i); });
+  it("never cites the Sihalavatthu for Vijaya", () => { expect(JSON.stringify(all.slice(1))).not.toMatch(/s[iī]ha[lḷ]avatthu/i); });
+  it("keeps the owner's lines word for word", () => {
+    const said = all.flatMap(lines).map((l) => `${l.si} | ${l.en}`);
+    for (const l of [
+      "අඩි පාරවල් වතුර ළඟට යනවා. ඒත් ආපහු ආපු එකක්වත් නෑ. | The footprints go to the water. But none come back.",
+      "කුමාරයාණෙනි! අපි මෙතන! පොළොව යට! | My prince! We are here! Under the ground!",
+      "මගේ පිරිස මට ආපහු දෙන්න. | Give me back my people.",
+      "මම පොරොන්දු වෙනවා. ඔබේ පිරිස නිදහස් කරන්නම්. | I give you my word. I will free your people.",
+      "මගේ හඬ අහගෙන එන්න. පරිස්සමෙන්. | Follow my voice. Carefully.",
+      "විජයට බලය ලැබුණා. ඒත් එදා රෑ බොහෝ අයට ජීවිත අහිමි වුණා. | Vijaya gained power. But many people lost their lives that night.",
+      "විජයට උදව් කරපු කුවේණියට යන්න සිද්ධ වුණා. මේක කතාවේ දුක්බරම කොටසක්. | Kuveni, who had helped Vijaya, had to leave. This is one of the saddest parts of the story.",
+      "මට දැන් වයසයි. මේ රට බලාගන්න කෙනෙක් ඕනේ. මගේ සහෝදරයාට පණිවිඩයක් යවන්න. | I am old now. Someone must care for this land. Send a message to my brother.",
+      "වැරදි කරපු කුමාරයෙක්, සාමයෙන් රට පාලනය කරපු රජෙක් වුණා කියලා මහාවංශය කියනවා. | The Mahavamsa says that a prince who did wrong became a king who ruled in peace.",
+    ]) expect(said).toContain(l);
+  });
   it("leaves the cave out of the game", () => { expect(JSON.stringify([listed, all])).not.toMatch(/fa-?hien/i); });
 });
 
@@ -220,5 +272,12 @@ describe("shipped files", () => {
       for (const k of ["source", "author", "rights"]) expect(a[k], `${name} ${k}`).toBeTruthy();
     }
   });
-  it("keep Mission 1 under 15 MB", () => { expect(readdirSync(dir).reduce((a, n) => a + statSync(new URL(n, dir)).size, 0)).toBeLessThan(15e6); });
+  it("keep every part under 15 MB", () => {
+    const files = file("../src/files.ts").toString();
+    for (const [, region, list] of files.matchAll(/^  (\w+): \[(.*)\],$/gm)) {
+      const size = [...list.matchAll(/"([\w.]+\.glb)"/g)].reduce((a, [, n]) => a + statSync(new URL(n, dir)).size, 0);
+      expect(size, region).toBeGreaterThan(1e5);
+      expect(size, region).toBeLessThan(15e6);
+    }
+  });
 });

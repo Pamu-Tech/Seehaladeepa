@@ -5,7 +5,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "nod
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const web = "../../web/content/fixtures/";
 export const library = { claims: read(`${web}claims.json`), passages: read(`${web}passages.json`), sources: read(`${web}sources.json`), campaign: read(`${web}campaign.json`) };
-const kinds = ["scene", "look", "move", "steer", "card", "open", "gather", "use", "help", "reach", "choose", "build"];
+const kinds = ["scene", "look", "move", "steer", "card", "open", "gather", "use", "help", "reach", "choose", "build", "find", "order", "pick", "turn", "meet", "trail", "post", "map"];
 const marks = ["source", "simplified", "invented"];
 
 /** Returns the finished mission, or throws a list of everything that is wrong with it. */
@@ -40,6 +40,7 @@ export function join(source, lib = library) {
     for (const x of s.shots) check(!x.on || x.on === "ship" || people.has(x.on), `${s.id}: camera on unknown ${x.on}`);
     let before = 0;
     for (const [i, l] of s.lines.entries()) { line(l, `${s.id} line ${i}`); check(l.at >= before && l.at < length, `${s.id} line ${i}: wrong time`); before = l.at; }
+    for (const a of s.acts) check(!a.title || a.title.length === 2, `${s.id}: a title needs English and Sinhala`);
     for (const a of s.acts) check((!a.who || people.has(a.who)) && a.at <= length, `${s.id}: act at ${a.at} does not fit`);
     check(m.steps.some((x) => x.scene === s.id), `scene ${s.id} is never shown`);
   }
@@ -47,10 +48,21 @@ export function join(source, lib = library) {
     check(kinds.includes(s.kind), `${s.id}: unknown kind ${s.kind}`);
     check(s.goal, `${s.id}: no goal`);
     [...(s.say ?? []), ...(s.after ?? []), ...(s.hint?.line ? [s.hint.line] : [])].forEach((l, i) => line(l, `${s.id} line ${i}`));
-    check(["scene", "card"].includes(s.kind) || s.hint?.line || s.hint?.text, `${s.id}: no hint`);
+    check(["scene", "card", "map"].includes(s.kind) || s.hint?.line || s.hint?.text, `${s.id}: no hint`);
     if (s.kind === "scene") check(m.scenes.some((x) => x.id === s.scene), `${s.id}: unknown scene ${s.scene}`);
     for (const t of [...(s.things ?? []), ...(s.thing ? [s.thing] : [])]) check(things.has(t), `${s.id}: unknown thing ${t}`);
+    for (const t of m.things) for (const k of ["from", "until"]) check(!t[k] || m.steps.some((x) => x.id === t[k]), `${t.id}: unknown step ${t[k]}`);
     for (const p of s.men ?? []) check(people.has(p), `${s.id}: unknown person ${p}`);
+    // Lines that belong to one thing or person of the step.
+    for (const [id, says] of Object.entries(s.says ?? {})) { check((s.things ?? s.men ?? []).includes(id), `${s.id}: says something about ${id}, which is not in it`); says.forEach((l, i) => line(l, `${s.id} ${id} line ${i}`)); }
+    if (["find", "meet"].includes(s.kind)) for (const id of s.things ?? s.men) check(s.says?.[id]?.length, `${s.id}: nothing is said about ${id}`);
+    if (s.kind === "pick") { check(s.things.includes(s.right), `${s.id}: the right one is missing`); for (const id of s.things) check(s.says?.[id]?.length, `${s.id}: nothing is said about ${id}`); }
+    if (s.kind === "order") { check(s.wrong?.length, `${s.id}: nothing is said about a mistake`); (s.wrong ?? []).forEach((l, i) => line(l, `${s.id} mistake ${i}`)); }
+    if (s.kind === "turn") for (const id of s.things) check([1, 2, 3].includes(s.turns?.[id]), `${s.id}: ${id} needs 1 to 3 turns`);
+    if (s.kind === "trail") { check(people.has(s.guide) && s.points.length > 1, `${s.id}: needs a guide and points`); for (const w of s.watchers ?? []) check(people.has(w.who), `${s.id}: unknown watcher ${w.who}`); check(!s.watchers || s.caught, `${s.id}: nothing is said when the player is seen`); if (s.caught) line(s.caught, `${s.id} caught`); }
+    if (s.kind === "post") check(s.things.length > s.men.length, `${s.id}: needs more places than people`);
+    if (s.kind === "build") check(s.verbs?.length === s.stages.length, `${s.id}: needs a verb for each stage`);
+    if (s.kind === "map") check(s.path.length > 1 && s.marks.length && s.claimIds.length, `${s.id}: the map needs a path, marks and a claim`);
     if (s.view) check(s.view.seconds > 0 && s.view.from && s.view.look, `${s.id}: the view needs seconds, from and look`);
     if (s.kind === "open") for (const t of s.things) check(m.things.find((x) => x.id === t)?.card, `${s.id}: ${t} has no card`);
     check(!s.gives || items.has(s.gives), `${s.id}: unknown item ${s.gives}`);
@@ -105,6 +117,7 @@ if (process.argv[1]?.endsWith("build-content.mjs")) {
   const listed = missions.map(({ id, king, part, title, synopsis, goals, minutes, region, next, items, scenes, steps, things }) => ({ id, king, part, title, synopsis, goals, minutes, region, next, items, scenes: scenes.map(({ id, title }) => ({ id, title })), steps: steps.map((s) => s.id), books: things.filter((t) => t.card).map((t) => ({ id: t.id, title: t.card.title })) }));
   writeFileSync(new URL("missions.json", out), JSON.stringify({ missions: listed, kings }));
   const { land, island } = read(`${web}map.json`);
+  // The front page and the 3D code both draw maps, so they share this small file.
   writeFileSync(new URL("map.json", out), JSON.stringify({ land, island }));
   console.log(`${missions.length} missions checked`);
 }

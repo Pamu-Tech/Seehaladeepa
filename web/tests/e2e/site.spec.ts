@@ -10,7 +10,8 @@ test("a new player starts with Vijaya, and the cave is not in the journey", asyn
   await expect(page.locator('[data-state="locked"]')).toHaveCount(0);
   await expect(page.locator("#first-kings").getByRole("link", { name: /^Open the mission\s*: Vijaya$/ })).toBeVisible();
   await expect(page.locator("main")).not.toContainText("Fa-Hien");
-  await expect(page.locator("#anuradhapura [data-state=soon]")).toHaveCount(9);
+  await expect(page.locator("#anuradhapura [data-state=soon]")).toHaveCount(8);
+  await expect(page.locator("main")).not.toContainText("Elara");
   await expect(page.locator("#later-kingdoms")).toContainText("side by side");
 });
 
@@ -65,6 +66,8 @@ test("later scenes and the open drawer have no accessibility violations", async 
     await check(id);
   }
   await page.getByText("Check the evidence").first().click();
+  // Colours are only right once the drawer has faded in.
+  await page.locator(".drawer[open]").evaluate((d) => Promise.all(d.getAnimations({ subtree: true }).map((x) => x.finished)));
   await check("drawer");
 });
 

@@ -109,6 +109,13 @@ export abstract class Outdoors extends Region {
     const g = 68 / (this.preset.shadow || 1024) * 8;
     this.sun.target.position.set(Math.round(focus.x / g) * g, 0, Math.round(focus.z / g) * g);
     this.sun.position.copy(this.sun.target.position).addScaledVector(this.towards, 95);
+    // Rooms under the ground lie far to the east, and nothing grows there.
+    if (eye.x > 500) {
+      if (this.lastSort.x < 1e8) for (const k of this.kinds) for (const l of k.levels) for (const m of l.meshes) m.visible = false;
+      this.lastSort.set(1e9, 0, 0);
+      this.waiting = [];
+      return;
+    }
     const moved = this.lastSort.distanceToSquared(eye);
     if (moved > 9) {
       this.lastSort.copy(eye);

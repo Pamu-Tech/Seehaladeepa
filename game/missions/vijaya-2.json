@@ -1,0 +1,2245 @@
+{
+ "schemaVersion": 3,
+ "id": "vijaya-2",
+ "revision": 1,
+ "region": "forest",
+ "king": "vijaya",
+ "part": 2,
+ "title": "The Missing Friends",
+ "synopsis": "Your friends vanish one by one. Follow their tracks to a quiet pond, and find the hidden room under the ground.",
+ "goals": [
+  "Follow the tracks through the forest",
+  "Meet Kuveni by the pond",
+  "Open the hidden door and free your friends"
+ ],
+ "minutes": [
+  7,
+  10
+ ],
+ "player": "vijaya",
+ "spawn": {
+  "x": -28.2,
+  "z": 12.2,
+  "heading": 115
+ },
+ "people": [
+  {
+   "id": "vijaya",
+   "model": "vijaya",
+   "moves": "m",
+   "name": "Vijaya",
+   "figure": true
+  },
+  {
+   "id": "kuveni",
+   "model": "kuveni",
+   "moves": "f",
+   "name": "Kuveni",
+   "figure": true
+  },
+  {
+   "id": "follower1",
+   "model": "follower1",
+   "moves": "m",
+   "name": "Sailor",
+   "figure": false
+  },
+  {
+   "id": "follower2",
+   "model": "follower2",
+   "moves": "m",
+   "name": "Cheerful man",
+   "figure": false
+  },
+  {
+   "id": "follower3",
+   "model": "follower3",
+   "moves": "m",
+   "name": "Curious man",
+   "figure": false
+  },
+  {
+   "id": "follower4",
+   "model": "follower4",
+   "moves": "m",
+   "name": "Young man",
+   "figure": false
+  },
+  {
+   "id": "follower5",
+   "model": "follower5",
+   "moves": "m",
+   "name": "Quiet man",
+   "figure": false
+  }
+ ],
+ "things": [
+  {
+   "id": "rope",
+   "label": "the rope",
+   "verb": "take",
+   "x": -33.2,
+   "z": 8.6,
+   "model": "rope"
+  },
+  {
+   "id": "lamp",
+   "label": "the lamp",
+   "verb": "take",
+   "x": -27.6,
+   "z": 6.2,
+   "model": "lamp"
+  },
+  {
+   "id": "prints-1",
+   "label": "the footprints",
+   "verb": "look at",
+   "x": -17.4,
+   "z": 4.4,
+   "model": "footprints",
+   "heading": 115,
+   "reach": 2.2
+  },
+  {
+   "id": "sash",
+   "label": "the cloth",
+   "verb": "pick up",
+   "x": -7.6,
+   "z": -1.6,
+   "model": "sash",
+   "heading": 20,
+   "until": "pond"
+  },
+  {
+   "id": "gourd",
+   "label": "the gourd",
+   "verb": "look at",
+   "x": 4,
+   "z": -3.9,
+   "model": "gourd",
+   "until": "pond"
+  },
+  {
+   "id": "paws",
+   "label": "the small tracks",
+   "verb": "look at",
+   "x": 13.4,
+   "z": 1.8,
+   "model": "pawprints",
+   "heading": 80,
+   "reach": 2.2
+  },
+  {
+   "id": "flute",
+   "label": "the flute",
+   "verb": "pick up",
+   "x": 22.2,
+   "z": 0.2,
+   "model": "flute",
+   "heading": 30,
+   "until": "pond"
+  },
+  {
+   "id": "prints-2",
+   "label": "the footprints",
+   "verb": "look at",
+   "x": 29.2,
+   "z": -3.4,
+   "model": "footprints",
+   "heading": 95,
+   "reach": 2.4
+  },
+  {
+   "id": "weaving",
+   "label": "her weaving",
+   "verb": "look at",
+   "x": 41.4,
+   "z": -27.4,
+   "model": "weaving",
+   "heading": 35
+  },
+  {
+   "id": "cotton",
+   "label": "the basket",
+   "verb": "look at",
+   "x": 46.6,
+   "z": -20.4,
+   "model": "cotton"
+  },
+  {
+   "id": "door",
+   "label": "the stone",
+   "verb": "touch",
+   "x": 64.7,
+   "z": -20.3,
+   "y": 1.2,
+   "reach": 2.3
+  },
+  {
+   "id": "rail",
+   "label": "",
+   "verb": "",
+   "x": 65.5,
+   "z": -17.3,
+   "model": "rail",
+   "heading": -62
+  },
+  {
+   "id": "hank-white",
+   "label": "the white thread",
+   "verb": "pull",
+   "x": 65.21,
+   "z": -17.73,
+   "y": 1.66,
+   "model": "hank_white",
+   "heading": -62,
+   "reach": 1.7
+  },
+  {
+   "id": "hank-gold",
+   "label": "the gold thread",
+   "verb": "pull",
+   "x": 65.45,
+   "z": -17.27,
+   "y": 1.66,
+   "model": "hank_gold",
+   "heading": -62,
+   "reach": 1.7
+  },
+  {
+   "id": "hank-red",
+   "label": "the red thread",
+   "verb": "pull",
+   "x": 65.69,
+   "z": -16.81,
+   "y": 1.66,
+   "model": "hank_red",
+   "heading": -62,
+   "reach": 1.7
+  },
+  {
+   "id": "tunnel-left",
+   "label": "at the left tunnel",
+   "verb": "listen",
+   "x": 1003.9,
+   "z": 4.7,
+   "y": 1.2,
+   "reach": 2.1
+  },
+  {
+   "id": "tunnel-middle",
+   "label": "at the middle tunnel",
+   "verb": "listen",
+   "x": 1000.6,
+   "z": 5.4,
+   "y": 1.2,
+   "reach": 1.8
+  },
+  {
+   "id": "tunnel-right",
+   "label": "at the right tunnel",
+   "verb": "listen",
+   "x": 996.2,
+   "z": 4.9,
+   "y": 1.2,
+   "reach": 2.1
+  },
+  {
+   "id": "stand-fish",
+   "label": "",
+   "verb": "",
+   "x": 994.0,
+   "z": 22.4,
+   "model": "stand",
+   "heading": -118
+  },
+  {
+   "id": "disc-fish",
+   "label": "the fish stone",
+   "verb": "turn",
+   "x": 994.0,
+   "z": 22.4,
+   "y": 1.15,
+   "model": "disc_fish",
+   "heading": -118,
+   "reach": 2.3
+  },
+  {
+   "id": "stand-lotus",
+   "label": "",
+   "verb": "",
+   "x": 986.0,
+   "z": 22.4,
+   "model": "stand",
+   "heading": 118
+  },
+  {
+   "id": "disc-lotus",
+   "label": "the lotus stone",
+   "verb": "turn",
+   "x": 986.0,
+   "z": 22.4,
+   "y": 1.15,
+   "model": "disc_lotus",
+   "heading": 118,
+   "reach": 2.3
+  },
+  {
+   "id": "stand-bird",
+   "label": "",
+   "verb": "",
+   "x": 985.6,
+   "z": 18.4,
+   "model": "stand",
+   "heading": 68
+  },
+  {
+   "id": "disc-bird",
+   "label": "the bird stone",
+   "verb": "turn",
+   "x": 985.6,
+   "z": 18.4,
+   "y": 1.15,
+   "model": "disc_bird",
+   "heading": 68,
+   "reach": 2.3
+  },
+  {
+   "id": "rice",
+   "label": "the rice",
+   "verb": "take",
+   "x": 50.6,
+   "z": -19.6,
+   "model": "rice",
+   "from": "food"
+  },
+  {
+   "id": "fruit",
+   "label": "the fruit",
+   "verb": "take",
+   "x": 38.2,
+   "z": -25.4,
+   "model": "bananas",
+   "from": "food"
+  },
+  {
+   "id": "pot",
+   "label": "the pot",
+   "verb": "take",
+   "x": 50.4,
+   "z": -28.4,
+   "model": "pot",
+   "from": "food"
+  },
+  {
+   "id": "hearth",
+   "label": "the fire",
+   "verb": "light",
+   "x": 41.6,
+   "z": -18.4,
+   "y": 0.3,
+   "reach": 2.6
+  }
+ ],
+ "items": [
+  {
+   "id": "flute",
+   "name": "A friend's flute",
+   "text": "Your cheerful friend dropped it on the way. We made up this flute for the game.",
+   "mark": "invented",
+   "claimIds": [],
+   "icon": "flag"
+  },
+  {
+   "id": "spun-thread",
+   "name": "Kuveni's thread",
+   "text": "The Mahavamsa says Kuveni sat spinning under a tree. The three colours that open a door are our own idea.",
+   "mark": "simplified",
+   "claimIds": [
+    "kuvanna-meeting"
+   ],
+   "icon": "thread"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "count",
+   "title": "Where are my friends?",
+   "about": "The men go to look for their friend, one by one. Nobody comes back.",
+   "mark": "simplified",
+   "claimIds": [
+    "mahavamsa-footsteps"
+   ],
+   "shots": [
+    {
+     "seconds": 6.4,
+     "from": [
+      -24.4,
+      1.8,
+      15.6
+     ],
+     "look": [
+      -29.5,
+      1.0,
+      10
+     ],
+     "to": [
+      -25.2,
+      1.7,
+      15
+     ]
+    },
+    {
+     "seconds": 6.4,
+     "from": [
+      -29.6,
+      1.9,
+      14.6
+     ],
+     "look": [
+      -16,
+      1.2,
+      4.6
+     ],
+     "to": [
+      -28.9,
+      1.8,
+      14.0
+     ],
+     "lens": 46
+    },
+    {
+     "seconds": 6,
+     "from": [
+      -22.6,
+      1.5,
+      8.2
+     ],
+     "look": [
+      -27,
+      1.1,
+      11
+     ],
+     "to": [
+      -23,
+      1.5,
+      8.6
+     ],
+     "lens": 44
+    },
+    {
+     "seconds": 6,
+     "from": [
+      -25.5,
+      1.7,
+      10.4
+     ],
+     "look": [
+      -28.2,
+      1.5,
+      12.2
+     ],
+     "to": [
+      -25.8,
+      1.65,
+      10.6
+     ],
+     "lens": 40
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "narrator",
+     "si": "පහුවදා උදේ. බල්ලා පස්සේ ගිය කෙනා ආපහු ආවේ නෑ.",
+     "en": "The next morning. The man who followed the dog had not come back.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-footsteps"
+     ]
+    },
+    {
+     "at": 6.6,
+     "who": "follower1",
+     "si": "කුමාරයාණෙනි, අපි ගිහින් හොයාගෙන එන්නම්.",
+     "en": "My prince, we will go and find him.",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "raise"
+    },
+    {
+     "at": 10.6,
+     "who": "narrator",
+     "si": "එක්කෙනා පස්සේ එක්කෙනා ගියා. කවුරුත් ආපහු ආවේ නෑ.",
+     "en": "They went one after another. No one came back.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-footsteps"
+     ]
+    },
+    {
+     "at": 15.3,
+     "who": "vijaya",
+     "si": "මගේ යාළුවෝ කෝ? මම ගිහින් බලන්න ඕනේ.",
+     "en": "Where are my friends? I must go and look.",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "worry"
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "who": "follower1",
+     "play": "idle"
+    },
+    {
+     "at": 6.6,
+     "who": "follower1",
+     "play": "talk"
+    },
+    {
+     "at": 9.2,
+     "who": "follower1",
+     "to": [
+      -14,
+      3
+     ],
+     "seconds": 9
+    },
+    {
+     "at": 10.2,
+     "who": "follower4",
+     "to": [
+      -15.6,
+      4.4
+     ],
+     "seconds": 9
+    },
+    {
+     "at": 14,
+     "who": "follower2",
+     "to": [
+      -9,
+      -0.6
+     ],
+     "seconds": 9.5
+    },
+    {
+     "at": 15.4,
+     "who": "follower5",
+     "to": [
+      -12,
+      1.2
+     ],
+     "seconds": 9
+    },
+    {
+     "at": 15.3,
+     "who": "vijaya",
+     "play": "talk",
+     "feel": "worry"
+    }
+   ]
+  },
+  {
+   "id": "pond",
+   "title": "The pond",
+   "about": "The footprints go into the water, and none come out.",
+   "mark": "source",
+   "claimIds": [
+    "mahavamsa-footsteps"
+   ],
+   "shots": [
+    {
+     "seconds": 5.2,
+     "from": [
+      26.4,
+      2.5,
+      -0.6
+     ],
+     "look": [
+      33,
+      0.4,
+      -4.6
+     ],
+     "to": [
+      27,
+      2.2,
+      -1.2
+     ]
+    },
+    {
+     "seconds": 6.4,
+     "from": [
+      32.2,
+      1.3,
+      -7.0
+     ],
+     "look": [
+      29.4,
+      1.45,
+      -3.7
+     ],
+     "to": [
+      31.9,
+      1.3,
+      -6.6
+     ],
+     "lens": 40
+    },
+    {
+     "seconds": 7,
+     "from": [
+      27.4,
+      2.4,
+      -1.5
+     ],
+     "look": [
+      44,
+      0.6,
+      -12
+     ],
+     "to": [
+      28.6,
+      2.2,
+      -3.0
+     ],
+     "lookTo": [
+      44.5,
+      1,
+      -19
+     ]
+    },
+    {
+     "seconds": 6,
+     "from": [
+      40.6,
+      1.5,
+      -17.6
+     ],
+     "look": [
+      44.5,
+      0.85,
+      -21.4
+     ],
+     "to": [
+      41.2,
+      1.4,
+      -18.2
+     ],
+     "lens": 42
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "vijaya",
+     "si": "අඩි පාරවල් වතුර ළඟට යනවා. ඒත් ආපහු ආපු එකක්වත් නෑ.",
+     "en": "The footprints go to the water. But none come back.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-footsteps"
+     ],
+     "feel": "worry"
+    },
+    {
+     "at": 5.8,
+     "who": "narrator",
+     "si": "මහාවංශයෙත් මේක කියනවා. පොකුණෙන් එළියට ආපු අඩි පාරක් තිබුණේ නෑ.",
+     "en": "The Mahavamsa tells this too. No footprint came out of the pond.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-footsteps"
+     ]
+    },
+    {
+     "at": 11.5,
+     "who": "vijaya",
+     "si": "අර ගහ යට ඉන්නේ කවුද?",
+     "en": "Who is that, under the tree?",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "raise"
+    },
+    {
+     "at": 15.1,
+     "who": "narrator",
+     "si": "ඒ කුවේණි. එයා නූල් කටිනවා.",
+     "en": "That is Kuveni. She is spinning thread.",
+     "mark": "source",
+     "claimIds": [
+      "kuvanna-meeting"
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "who": "vijaya",
+     "play": "idle"
+    },
+    {
+     "at": 11.5,
+     "who": "vijaya",
+     "play": "point"
+    }
+   ]
+  },
+  {
+   "id": "down",
+   "title": "Under the ground",
+   "about": "A stone door opens, and stairs lead down into the dark.",
+   "mark": "invented",
+   "claimIds": [],
+   "shots": [
+    {
+     "seconds": 5.6,
+     "from": [
+      60.6,
+      1.9,
+      -16.0
+     ],
+     "look": [
+      65.4,
+      1.3,
+      -20.6
+     ],
+     "to": [
+      61.4,
+      1.7,
+      -16.8
+     ]
+    },
+    {
+     "seconds": 6.6,
+     "from": [
+      1001.6,
+      2.2,
+      1.6
+     ],
+     "look": [
+      999.8,
+      1.1,
+      -5.5
+     ],
+     "to": [
+      1001.3,
+      2.0,
+      0.8
+     ],
+     "lens": 52
+    },
+    {
+     "seconds": 8,
+     "from": [
+      998.4,
+      1.8,
+      -6.2
+     ],
+     "look": [
+      1000.4,
+      1.4,
+      3
+     ],
+     "to": [
+      999.0,
+      1.8,
+      -4.8
+     ],
+     "lens": 56
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "vijaya",
+     "si": "දොර ඇරුණා! යටට පඩි තියෙනවා.",
+     "en": "The door is open! There are steps going down.",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "raise"
+    },
+    {
+     "at": 5.4,
+     "who": "narrator",
+     "si": "මහාවංශය ගැන පරණ විස්තරයක් කියනවා, මේක පොළොව යට කාමරයක් කියලා.",
+     "en": "An old explanation of the Mahavamsa says that this was a room under the ground.",
+     "mark": "source",
+     "claimIds": [
+      "commentary-chamber"
+     ]
+    },
+    {
+     "at": 12.1,
+     "who": "vijaya",
+     "si": "කාටහරි ඇහෙනවද?",
+     "en": "Can anybody hear me?",
+     "mark": "invented",
+     "claimIds": []
+    },
+    {
+     "at": 15.2,
+     "who": "follower1",
+     "si": "කුමාරයාණෙනි! අපි මෙතන! පොළොව යට!",
+     "en": "My prince! We are here! Under the ground!",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "who": "vijaya",
+     "play": "idle"
+    },
+    {
+     "at": 5.6,
+     "who": "vijaya",
+     "to": [
+      1000,
+      -5.6
+     ],
+     "seconds": 0,
+     "mood": "cave",
+     "holds": "lamp"
+    },
+    {
+     "at": 5.7,
+     "who": "vijaya",
+     "heading": 0,
+     "play": "lamp"
+    },
+    {
+     "at": 6.2,
+     "who": "vijaya",
+     "to": [
+      1000,
+      -1.5
+     ],
+     "seconds": 5
+    },
+    {
+     "at": 11.3,
+     "who": "vijaya",
+     "play": "lamp"
+    }
+   ]
+  },
+  {
+   "id": "found",
+   "title": "Behind the threads",
+   "about": "The men are safe, but shining threads close the way.",
+   "mark": "invented",
+   "claimIds": [],
+   "shots": [
+    {
+     "seconds": 5.4,
+     "from": [
+      991.4,
+      1.7,
+      27.0
+     ],
+     "look": [
+      989.8,
+      1.2,
+      33
+     ],
+     "to": [
+      991.1,
+      1.7,
+      27.8
+     ],
+     "lens": 52
+    },
+    {
+     "seconds": 5.6,
+     "from": [
+      991.0,
+      1.4,
+      33.2
+     ],
+     "look": [
+      990.6,
+      1.15,
+      36.2
+     ],
+     "to": [
+      990.7,
+      1.4,
+      33.5
+     ],
+     "lens": 46
+    },
+    {
+     "seconds": 5.6,
+     "from": [
+      988.6,
+      1.45,
+      33.6
+     ],
+     "look": [
+      988.8,
+      1.3,
+      36
+     ],
+     "to": [
+      988.8,
+      1.45,
+      33.9
+     ],
+     "lens": 42
+    },
+    {
+     "seconds": 6,
+     "from": [
+      989.3,
+      1.6,
+      33.0
+     ],
+     "look": [
+      990,
+      1.5,
+      29.4
+     ],
+     "to": [
+      989.5,
+      1.6,
+      32.7
+     ],
+     "lens": 40
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "follower2",
+     "si": "කුමාරයාණෙනි! ඔයා ආවා!",
+     "en": "My prince! You came!",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "smile"
+    },
+    {
+     "at": 3.9,
+     "who": "vijaya",
+     "si": "කාටවත් තුවාල නැද්ද?",
+     "en": "Is anyone hurt?",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "worry"
+    },
+    {
+     "at": 7.0,
+     "who": "follower3",
+     "si": "නෑ. ඒත් මේ නූල් කපන්න කාටවත් බෑ.",
+     "en": "No. But nobody can cut these threads.",
+     "mark": "invented",
+     "claimIds": []
+    },
+    {
+     "at": 11.1,
+     "who": "follower5",
+     "si": "මේවා ලිහන්න පුළුවන් නූල් කටින කෙනාට විතරයි.",
+     "en": "Only the one who spins them can open them.",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "who": "follower2",
+     "play": "talk"
+    },
+    {
+     "at": 3.4,
+     "who": "follower2",
+     "play": "sit"
+    }
+   ]
+  },
+  {
+   "id": "oath",
+   "title": "A promise",
+   "about": "Vijaya asks for his friends, and Kuveni gives her word.",
+   "mark": "simplified",
+   "claimIds": [
+    "mahavamsa-oath"
+   ],
+   "shots": [
+    {
+     "seconds": 5,
+     "from": [
+      993.4,
+      1.75,
+      24.2
+     ],
+     "look": [
+      989.6,
+      1.3,
+      23.4
+     ],
+     "to": [
+      992.8,
+      1.7,
+      24.0
+     ],
+     "lens": 50
+    },
+    {
+     "seconds": 4.6,
+     "from": [
+      989.1,
+      1.6,
+      23.9
+     ],
+     "look": [
+      990,
+      1.52,
+      26.1
+     ],
+     "to": [
+      989.2,
+      1.6,
+      24.1
+     ],
+     "lens": 36
+    },
+    {
+     "seconds": 7,
+     "from": [
+      986.4,
+      1.7,
+      24.0
+     ],
+     "look": [
+      990,
+      1.25,
+      24.4
+     ],
+     "to": [
+      987.0,
+      1.6,
+      24.0
+     ],
+     "lens": 46
+    },
+    {
+     "seconds": 5.4,
+     "from": [
+      990.9,
+      1.55,
+      25.0
+     ],
+     "look": [
+      990,
+      1.48,
+      22.8
+     ],
+     "to": [
+      990.8,
+      1.55,
+      24.8
+     ],
+     "lens": 36
+    },
+    {
+     "seconds": 4,
+     "from": [
+      991.0,
+      1.8,
+      27.0
+     ],
+     "look": [
+      989.8,
+      1.3,
+      33
+     ],
+     "to": [
+      990.8,
+      1.7,
+      27.8
+     ],
+     "lens": 52
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "kuveni",
+     "si": "ඔබ මගේ දොර ඇරගත්තා.",
+     "en": "You have opened my door.",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "raise"
+    },
+    {
+     "at": 4.1,
+     "who": "vijaya",
+     "si": "මගේ පිරිස මට ආපහු දෙන්න.",
+     "en": "Give me back my people.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-oath"
+     ],
+     "feel": "worry"
+    },
+    {
+     "at": 7.3,
+     "who": "narrator",
+     "si": "මහාවංශය මෙතන තොණ්ඩුවක් ගැනයි කඩුවක් ගැනයි කියනවා. අපි පෙන්නන්නේ කතාව විතරයි.",
+     "en": "The Mahavamsa speaks of a noose and a sword here. We show only the talk.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-oath"
+     ]
+    },
+    {
+     "at": 13.6,
+     "who": "kuveni",
+     "si": "මම පොරොන්දු වෙනවා. ඔබේ පිරිස නිදහස් කරන්නම්.",
+     "en": "I give you my word. I will free your people.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-oath"
+     ]
+    },
+    {
+     "at": 18.1,
+     "who": "narrator",
+     "si": "කුවේණි පොරොන්දුව රැක්කා.",
+     "en": "Kuveni kept her promise.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-oath"
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "at": 0.8,
+     "who": "kuveni",
+     "play": "talk"
+    },
+    {
+     "at": 3.6,
+     "who": "kuveni",
+     "play": "idle"
+    },
+    {
+     "at": 13.6,
+     "who": "kuveni",
+     "play": "bow"
+    },
+    {
+     "at": 18.1,
+     "event": "threads-go"
+    },
+    {
+     "at": 18.3,
+     "who": "kuveni",
+     "play": "reach"
+    }
+   ]
+  },
+  {
+   "id": "light",
+   "title": "Into the light",
+   "about": "All the friends come up into the sunlight.",
+   "mark": "simplified",
+   "claimIds": [
+    "mahavamsa-oath"
+   ],
+   "shots": [
+    {
+     "seconds": 5.6,
+     "from": [
+      59.4,
+      2.4,
+      -14.8
+     ],
+     "look": [
+      64,
+      1.3,
+      -19.6
+     ],
+     "to": [
+      58.8,
+      2.3,
+      -14.4
+     ],
+     "lens": 50
+    },
+    {
+     "seconds": 6.4,
+     "from": [
+      58.2,
+      1.6,
+      -15.6
+     ],
+     "look": [
+      61,
+      1.3,
+      -18.4
+     ],
+     "to": [
+      58.6,
+      1.6,
+      -15.9
+     ],
+     "lens": 44
+    },
+    {
+     "seconds": 5,
+     "from": [
+      57.6,
+      1.6,
+      -19.4
+     ],
+     "look": [
+      59.8,
+      1.45,
+      -17.4
+     ],
+     "to": [
+      57.8,
+      1.6,
+      -19.2
+     ],
+     "lens": 40
+    },
+    {
+     "seconds": 5.6,
+     "from": [
+      54.6,
+      1.55,
+      -15.4
+     ],
+     "look": [
+      53.2,
+      1.4,
+      -18.6
+     ],
+     "to": [
+      54.4,
+      1.55,
+      -15.8
+     ],
+     "lens": 42
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "follower2",
+     "si": "ඉර එළිය! ආයෙත් දකින්න ලැබෙයි කියලා හිතුවේ නෑ!",
+     "en": "Sunlight! I thought I would never see it again!",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "smile"
+    },
+    {
+     "at": 5.5,
+     "who": "follower3",
+     "si": "සමාවෙන්න කුමාරයාණෙනි. මම බල්ලා පස්සේ ගියා.",
+     "en": "I am sorry, my prince. I followed the dog.",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "worry"
+    },
+    {
+     "at": 9.9,
+     "who": "vijaya",
+     "si": "ඔයාලා ඔක්කොම ආවනේ. ඒක ඇති මට.",
+     "en": "You all came back. That is enough for me.",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "smile"
+    },
+    {
+     "at": 14.3,
+     "who": "kuveni",
+     "si": "බඩගිනිද? මගේ ළඟ හාල් තියෙනවා.",
+     "en": "Are you hungry? I have rice.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-food"
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "who": "follower2",
+     "to": [
+      61.4,
+      -17.8
+     ],
+     "seconds": 3.4
+    },
+    {
+     "at": 0.2,
+     "who": "follower3",
+     "to": [
+      60.6,
+      -19.0
+     ],
+     "seconds": 4
+    },
+    {
+     "at": 0.6,
+     "who": "follower1",
+     "to": [
+      62.4,
+      -16.6
+     ],
+     "seconds": 4
+    },
+    {
+     "at": 1.2,
+     "who": "follower4",
+     "to": [
+      63,
+      -18.6
+     ],
+     "seconds": 3
+    },
+    {
+     "at": 1.6,
+     "who": "follower5",
+     "to": [
+      62.6,
+      -19.8
+     ],
+     "seconds": 3
+    },
+    {
+     "at": 4,
+     "who": "follower2",
+     "play": "cheer"
+    },
+    {
+     "at": 5.5,
+     "who": "follower3",
+     "play": "sad"
+    },
+    {
+     "at": 9.9,
+     "who": "vijaya",
+     "play": "talk"
+    },
+    {
+     "at": 14.3,
+     "who": "kuveni",
+     "play": "talk"
+    }
+   ]
+  },
+  {
+   "id": "meal",
+   "title": "A meal together",
+   "about": "Everybody eats together, and Kuveni speaks of drums in the night.",
+   "mark": "simplified",
+   "claimIds": [
+    "mahavamsa-food",
+    "mahavamsa-partner"
+   ],
+   "shots": [
+    {
+     "seconds": 5.6,
+     "from": [
+      36.4,
+      2.2,
+      -13.8
+     ],
+     "look": [
+      41.6,
+      0.6,
+      -18.6
+     ],
+     "to": [
+      37,
+      2.0,
+      -14.2
+     ],
+     "lens": 48
+    },
+    {
+     "seconds": 5.6,
+     "from": [
+      40.6,
+      1.3,
+      -15.4
+     ],
+     "look": [
+      43.4,
+      0.8,
+      -19.2
+     ],
+     "to": [
+      40.8,
+      1.25,
+      -15.8
+     ],
+     "lens": 42
+    },
+    {
+     "seconds": 7.4,
+     "from": [
+      45.8,
+      1.6,
+      -15.8
+     ],
+     "look": [
+      41.4,
+      0.7,
+      -18.8
+     ],
+     "to": [
+      45.2,
+      1.5,
+      -15.2
+     ],
+     "lens": 46
+    },
+    {
+     "seconds": 6.4,
+     "from": [
+      41.5,
+      1.25,
+      -17.1
+     ],
+     "look": [
+      43.6,
+      0.95,
+      -19.7
+     ],
+     "to": [
+      41.7,
+      1.25,
+      -17.4
+     ],
+     "lens": 36
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "follower2",
+     "si": "මම කවදාවත් මෙච්චර රස බතක් කාලා නෑ!",
+     "en": "I have never eaten such good rice!",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "smile"
+    },
+    {
+     "at": 4.7,
+     "who": "vijaya",
+     "si": "පළමු කොටස කුවේණිට.",
+     "en": "The first portion is for Kuveni.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-food"
+     ],
+     "feel": "smile"
+    },
+    {
+     "at": 8.5,
+     "who": "narrator",
+     "si": "මහාවංශය කියනවා, එදා ඉඳන් කුවේණියි විජයයි එකට හිටියා කියලා.",
+     "en": "The Mahavamsa says that Kuveni and Vijaya stayed together from that day.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-partner"
+     ]
+    },
+    {
+     "at": 14.8,
+     "who": "kuveni",
+     "si": "අද රෑ ඔබට බෙර සද්දයක් ඇහෙයි. එතකොට මම ඒ ගැන කියන්නම්.",
+     "en": "Tonight you will hear drums. Then I will tell you about them.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-city"
+     ]
+    }
+   ],
+   "acts": []
+  }
+ ],
+ "steps": [
+  {
+   "id": "count",
+   "kind": "scene",
+   "goal": "Where are my friends?",
+   "scene": "count",
+   "mood": "morning",
+   "people": {
+    "vijaya": {
+     "x": -28.2,
+     "z": 12.2,
+     "heading": 115
+    },
+    "follower1": {
+     "x": -28.4,
+     "z": 8.9,
+     "heading": 40
+    },
+    "follower2": {
+     "x": -31.6,
+     "z": 8.4,
+     "heading": 60,
+     "play": "sit"
+    },
+    "follower4": {
+     "x": -26.9,
+     "z": 8.2,
+     "heading": -20
+    },
+    "follower5": {
+     "x": -32.4,
+     "z": 11.4,
+     "heading": 100,
+     "play": "sit"
+    },
+    "follower3": null,
+    "kuveni": null
+   }
+  },
+  {
+   "id": "ready",
+   "kind": "gather",
+   "goal": "Take a rope and a lamp",
+   "things": [
+    "rope",
+    "lamp"
+   ],
+   "say": [
+    {
+     "who": "vijaya",
+     "si": "ලණුවකුයි පහනකුයි ගමු. කැලේ ඇතුළ අඳුරුයි.",
+     "en": "Let me take a rope and a lamp. The forest is dark inside.",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ],
+   "hint": {
+    "seconds": 25,
+    "text": "The rope and the lamp are beside the shelter"
+   },
+   "people": {
+    "follower1": null,
+    "follower2": null,
+    "follower4": null,
+    "follower5": null
+   }
+  },
+  {
+   "id": "tracks",
+   "kind": "find",
+   "goal": "Follow the tracks into the forest",
+   "things": [
+    "prints-1",
+    "sash",
+    "gourd",
+    "paws",
+    "flute",
+    "prints-2"
+   ],
+   "ordered": true,
+   "hint": {
+    "seconds": 35,
+    "text": "Walk along the path to the golden light, and look at the ground"
+   },
+   "gives": "flute",
+   "says": {
+    "prints-1": [
+     {
+      "who": "vijaya",
+      "si": "අඩි පාරවල්! එයාලා මේ පැත්තට ගිහින්.",
+      "en": "Footprints! They went this way.",
+      "mark": "invented",
+      "claimIds": []
+     }
+    ],
+    "sash": [
+     {
+      "who": "vijaya",
+      "si": "මේ රෙදි පටිය නාවිකයාගේ.",
+      "en": "This sash belongs to the sailor.",
+      "mark": "invented",
+      "claimIds": []
+     }
+    ],
+    "gourd": [
+     {
+      "who": "vijaya",
+      "si": "වතුර ලබ්බක්. කවුරුහරි දාලා ගිහින්.",
+      "en": "A water gourd. Somebody left it behind.",
+      "mark": "invented",
+      "claimIds": []
+     }
+    ],
+    "paws": [
+     {
+      "who": "vijaya",
+      "si": "බල්ලාගේ අඩි පාරවල්! ඒකත් මේ පාරේම ගිහින්.",
+      "en": "The tracks of the dog! It took the same path.",
+      "mark": "simplified",
+      "claimIds": [
+       "mahavamsa-dog"
+      ]
+     }
+    ],
+    "flute": [
+     {
+      "who": "vijaya",
+      "si": "අපේ විහිළුකාරයාගේ බටනලාව! එයා මේක දාලා යන්නේ නෑ.",
+      "en": "The flute of our cheerful friend! He would never leave it.",
+      "mark": "invented",
+      "claimIds": [],
+      "feel": "worry"
+     }
+    ],
+    "prints-2": [
+     {
+      "who": "vijaya",
+      "si": "ඉස්සරහා වතුර තියෙනවා.",
+      "en": "There is water ahead.",
+      "mark": "invented",
+      "claimIds": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "pond",
+   "kind": "scene",
+   "goal": "The pond",
+   "scene": "pond",
+   "mood": "clear",
+   "people": {
+    "vijaya": {
+     "x": 29.4,
+     "z": -3.7,
+     "heading": 100
+    },
+    "kuveni": {
+     "x": 44.5,
+     "z": -21.4,
+     "heading": -28,
+     "play": "spin",
+     "holds": "spindle"
+    }
+   }
+  },
+  {
+   "id": "kuveni",
+   "kind": "meet",
+   "goal": "Talk to the woman under the tree",
+   "men": [
+    "kuveni"
+   ],
+   "hint": {
+    "seconds": 30,
+    "text": "Walk round the pond on the left side. She sits under the big tree"
+   },
+   "says": {
+    "kuveni": [
+     {
+      "who": "vijaya",
+      "si": "මගේ මිනිස්සු දැක්කද?",
+      "en": "Have you seen my men?",
+      "mark": "simplified",
+      "claimIds": [
+       "mahavamsa-footsteps"
+      ]
+     },
+     {
+      "who": "kuveni",
+      "si": "ඒ අයගෙන් ඔබට මොකටද? වතුර බීලා නාගන්න.",
+      "en": "What do you want with them? Drink, and bathe.",
+      "mark": "simplified",
+      "claimIds": [
+       "mahavamsa-footsteps"
+      ]
+     },
+     {
+      "who": "vijaya",
+      "si": "එයා මොනවා හරි හංගනවා. වටේ බලන්න ඕනේ.",
+      "en": "She is hiding something. I must look around.",
+      "mark": "invented",
+      "claimIds": [],
+      "feel": "raise"
+     }
+    ]
+   }
+  },
+  {
+   "id": "clues",
+   "kind": "find",
+   "goal": "Look around for clues",
+   "things": [
+    "weaving",
+    "cotton",
+    "door"
+   ],
+   "hint": {
+    "seconds": 40,
+    "text": "Look at her weaving, her basket, and the big rock behind the tree"
+   },
+   "says": {
+    "weaving": [
+     {
+      "who": "vijaya",
+      "si": "රතු, සුදු, රන්වන්. උඩ ඉඳන් පහළට.",
+      "en": "Red, white, gold. From top to bottom.",
+      "mark": "invented",
+      "claimIds": []
+     }
+    ],
+    "cotton": [
+     {
+      "who": "vijaya",
+      "si": "මෙතන නූල් ගොඩක් තියෙනවා. එකක් අර ගල පැත්තට යනවා.",
+      "en": "So much thread. One line of it goes to the big rock.",
+      "mark": "invented",
+      "claimIds": []
+     }
+    ],
+    "door": [
+     {
+      "who": "vijaya",
+      "si": "සීතල හුළඟක් එනවා. මේ ගල පිටිපස්සේ කාමරයක් තියෙනවා!",
+      "en": "Cold air! There is a room behind this stone!",
+      "mark": "invented",
+      "claimIds": [],
+      "feel": "raise"
+     }
+    ]
+   }
+  },
+  {
+   "id": "threads",
+   "kind": "order",
+   "goal": "Pull the three threads in the right order",
+   "things": [
+    "hank-red",
+    "hank-white",
+    "hank-gold"
+   ],
+   "gives": "spun-thread",
+   "hint": {
+    "seconds": 30,
+    "text": "Think of her weaving, from top to bottom"
+   },
+   "wrong": [
+    {
+     "who": "vijaya",
+     "si": "මුකුත් වුණේ නෑ. එයාගේ රෙද්දේ පාට පිළිවෙළ මොකක්ද?",
+     "en": "Nothing moved. What was the order of colours in her cloth?",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ]
+  },
+  {
+   "id": "down",
+   "kind": "scene",
+   "goal": "Under the ground",
+   "scene": "down",
+   "mood": "clear",
+   "holds": "lamp",
+   "people": {
+    "vijaya": {
+     "x": 63.4,
+     "z": -19.6,
+     "heading": 118
+    },
+    "kuveni": null
+   }
+  },
+  {
+   "id": "listen",
+   "kind": "pick",
+   "goal": "Listen at the three tunnels",
+   "mood": "cave",
+   "things": [
+    "tunnel-left",
+    "tunnel-middle",
+    "tunnel-right"
+   ],
+   "right": "tunnel-right",
+   "hint": {
+    "seconds": 30,
+    "text": "Go to each tunnel and press E. Where do you hear voices?"
+   },
+   "people": {
+    "vijaya": {
+     "x": 1000,
+     "z": -1.5,
+     "heading": 0
+    }
+   },
+   "says": {
+    "tunnel-left": [
+     {
+      "who": "vijaya",
+      "si": "වතුර බින්දු වැටෙන සද්දේ විතරයි.",
+      "en": "Only the sound of water drops.",
+      "mark": "invented",
+      "claimIds": []
+     }
+    ],
+    "tunnel-middle": [
+     {
+      "who": "vijaya",
+      "si": "හුළඟ විතරයි.",
+      "en": "Only the wind.",
+      "mark": "invented",
+      "claimIds": []
+     }
+    ],
+    "tunnel-right": [
+     {
+      "who": "follower2",
+      "si": "මෙහෙ! මෙහෙ! අපිට බඩගිනියි!",
+      "en": "Here! Here! We are hungry!",
+      "mark": "invented",
+      "claimIds": []
+     },
+     {
+      "who": "vijaya",
+      "si": "ඒ එයාලා තමයි! ගල පාත් වෙනවා.",
+      "en": "That is them! And the stone is sinking.",
+      "mark": "invented",
+      "claimIds": [],
+      "feel": "smile"
+     }
+    ]
+   }
+  },
+  {
+   "id": "stones",
+   "kind": "turn",
+   "goal": "Turn the stones until every picture stands upright",
+   "things": [
+    "disc-fish",
+    "disc-lotus",
+    "disc-bird"
+   ],
+   "turns": {
+    "disc-fish": 1,
+    "disc-lotus": 2,
+    "disc-bird": 3
+   },
+   "hint": {
+    "seconds": 45,
+    "text": "Each round stone has a gold mark. Turn it until the mark points up"
+   },
+   "say": [
+    {
+     "who": "vijaya",
+     "si": "මේ රූප ඇද වෙලා. හරියට හැරෙව්වොත් දොර ඇරෙයිද?",
+     "en": "These pictures are crooked. Will the door open if I turn them?",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ],
+   "after": [
+    {
+     "who": "vijaya",
+     "si": "දොර ඇරුණා!",
+     "en": "The door is open!",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "smile"
+    }
+   ]
+  },
+  {
+   "id": "found",
+   "kind": "scene",
+   "goal": "Behind the threads",
+   "scene": "found",
+   "people": {
+    "vijaya": {
+     "x": 990,
+     "z": 29.4,
+     "heading": 0,
+     "play": "lamp",
+     "holds": "lamp"
+    },
+    "follower1": {
+     "x": 990,
+     "z": 36.6,
+     "heading": 180,
+     "play": "sit"
+    },
+    "follower2": {
+     "x": 991.3,
+     "z": 35.4,
+     "heading": 180,
+     "play": "sit"
+    },
+    "follower3": {
+     "x": 988.6,
+     "z": 35.3,
+     "heading": 180,
+     "play": "idle"
+    },
+    "follower4": {
+     "x": 987.4,
+     "z": 37.6,
+     "heading": 160,
+     "play": "sit"
+    },
+    "follower5": {
+     "x": 992.6,
+     "z": 37.6,
+     "heading": 200,
+     "play": "idle"
+    }
+   }
+  },
+  {
+   "id": "oath",
+   "kind": "scene",
+   "goal": "A promise",
+   "scene": "oath",
+   "people": {
+    "vijaya": {
+     "x": 990,
+     "z": 26.1,
+     "heading": 180,
+     "play": "lamp",
+     "holds": "lamp"
+    },
+    "kuveni": {
+     "x": 990,
+     "z": 22.8,
+     "heading": 0
+    }
+   }
+  },
+  {
+   "id": "free",
+   "kind": "help",
+   "goal": "Help your friends, and lead them to the way out",
+   "men": [
+    "follower1",
+    "follower2",
+    "follower3",
+    "follower4",
+    "follower5"
+   ],
+   "x": 1000,
+   "z": -4.6,
+   "radius": 3.4,
+   "holds": "lamp",
+   "people": {
+    "vijaya": {
+     "x": 990,
+     "z": 30,
+     "heading": 0
+    },
+    "kuveni": {
+     "x": 987.4,
+     "z": 20.4,
+     "heading": 60
+    },
+    "follower1": {
+     "x": 990,
+     "z": 36.6,
+     "heading": 180,
+     "play": "sit"
+    },
+    "follower2": {
+     "x": 991.3,
+     "z": 35.4,
+     "heading": 180,
+     "play": "sit"
+    },
+    "follower3": {
+     "x": 988.6,
+     "z": 35.3,
+     "heading": 180,
+     "play": "idle"
+    },
+    "follower4": {
+     "x": 987.4,
+     "z": 37.6,
+     "heading": 160,
+     "play": "sit"
+    },
+    "follower5": {
+     "x": 992.6,
+     "z": 37.6,
+     "heading": 200,
+     "play": "idle"
+    }
+   },
+   "hint": {
+    "seconds": 45,
+    "text": "Wake each friend with E. Then go back through the tunnel to the daylight"
+   },
+   "after": [
+    {
+     "who": "vijaya",
+     "si": "එක, දෙක, තුන, හතර, පහ. ඔක්කොම ඉන්නවා!",
+     "en": "One, two, three, four, five. Everyone is here!",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "smile"
+    }
+   ]
+  },
+  {
+   "id": "light",
+   "kind": "scene",
+   "goal": "Into the light",
+   "scene": "light",
+   "mood": "clear",
+   "holds": null,
+   "people": {
+    "vijaya": {
+     "x": 59.8,
+     "z": -17.4,
+     "heading": -110
+    },
+    "kuveni": {
+     "x": 53.2,
+     "z": -18.8,
+     "heading": 40
+    },
+    "follower1": {
+     "x": 64.4,
+     "z": -19.0,
+     "heading": -62
+    },
+    "follower2": {
+     "x": 63.4,
+     "z": -19.2,
+     "heading": -62
+    },
+    "follower3": {
+     "x": 63.0,
+     "z": -20.6,
+     "heading": -62
+    },
+    "follower4": {
+     "x": 65,
+     "z": -20,
+     "heading": -62
+    },
+    "follower5": {
+     "x": 64.4,
+     "z": -20.8,
+     "heading": -62
+    }
+   }
+  },
+  {
+   "id": "food",
+   "kind": "gather",
+   "goal": "Bring rice, fruit and a pot",
+   "things": [
+    "rice",
+    "fruit",
+    "pot"
+   ],
+   "hint": {
+    "seconds": 35,
+    "text": "Kuveni keeps her food around the big tree"
+   },
+   "people": {
+    "vijaya": {
+     "x": 54,
+     "z": -17.4,
+     "heading": -80
+    },
+    "kuveni": {
+     "x": 44.5,
+     "z": -21.4,
+     "heading": -28
+    },
+    "follower1": {
+     "x": 39.0,
+     "z": -19.8,
+     "heading": 60,
+     "play": "sit"
+    },
+    "follower2": {
+     "x": 39.6,
+     "z": -17,
+     "heading": 110,
+     "play": "sit"
+    },
+    "follower3": {
+     "x": 41.4,
+     "z": -15.9,
+     "heading": 180,
+     "play": "sit"
+    },
+    "follower4": {
+     "x": 43.4,
+     "z": -16.2,
+     "heading": -130,
+     "play": "sit"
+    },
+    "follower5": {
+     "x": 40.2,
+     "z": -21.2,
+     "heading": 35,
+     "play": "sit"
+    }
+   },
+   "say": [
+    {
+     "who": "kuveni",
+     "si": "හාල්, පලතුරු, මුට්ටියක්. ඔක්කොම මේ ගහ වටේ තියෙනවා.",
+     "en": "Rice, fruit, a pot. It is all around this tree.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-food"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fire",
+   "kind": "use",
+   "goal": "Light the fire",
+   "thing": "hearth",
+   "hint": {
+    "seconds": 25,
+    "text": "The firewood lies where your friends sit"
+   }
+  },
+  {
+   "id": "meal",
+   "kind": "scene",
+   "goal": "A meal together",
+   "scene": "meal",
+   "mood": "evening",
+   "people": {
+    "vijaya": {
+     "x": 43.6,
+     "z": -18.0,
+     "heading": -80,
+     "play": "eat"
+    },
+    "kuveni": {
+     "x": 43.4,
+     "z": -19.9,
+     "heading": -50,
+     "play": "eat"
+    },
+    "follower1": {
+     "x": 39.0,
+     "z": -19.8,
+     "heading": 60,
+     "play": "eat"
+    },
+    "follower2": {
+     "x": 39.6,
+     "z": -17,
+     "heading": 110,
+     "play": "eat"
+    },
+    "follower3": {
+     "x": 41.4,
+     "z": -15.9,
+     "heading": 180,
+     "play": "eat"
+    },
+    "follower4": {
+     "x": 43.4,
+     "z": -16.2,
+     "heading": -150,
+     "play": "eat"
+    },
+    "follower5": {
+     "x": 40.4,
+     "z": -21.0,
+     "heading": 25,
+     "play": "eat"
+    }
+   }
+  },
+  {
+   "id": "books",
+   "kind": "card",
+   "goal": "What the books say"
+  }
+ ],
+ "books": [
+  {
+   "title": "The Mahavamsa says",
+   "lines": [
+    {
+     "text": "The men vanished one by one. Footprints went to the pond, and none came out.",
+     "claimIds": [
+      "mahavamsa-footsteps"
+     ]
+    },
+    {
+     "text": "Kuveni sat spinning under a tree. Vijaya asked for his men, and she told him to drink and bathe.",
+     "claimIds": [
+      "mahavamsa-footsteps",
+      "kuvanna-meeting"
+     ]
+    },
+    {
+     "text": "Vijaya threatened her with a noose and a sword. She asked for her life, swore an oath and freed the men. We show it more gently.",
+     "claimIds": [
+      "mahavamsa-oath"
+     ]
+    },
+    {
+     "text": "The book tells a darker story about the rice: it came from the ships of traders whom she had eaten. This is how the book wanted people to see the Yakkhas. We do not show it as true.",
+     "claimIds": [
+      "mahavamsa-food"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "An old explanation says",
+   "lines": [
+    {
+     "text": "The hidden place was a home, or a room in the ground.",
+     "claimIds": [
+      "commentary-chamber"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Dipavamsa says nothing about Kuveni",
+   "lines": [
+    {
+     "text": "Its chapter on Vijaya never mentions her.",
+     "claimIds": [
+      "dipavamsa-silence"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "We made up",
+   "lines": [
+    {
+     "text": "The things on the path, the threads that open the door, the turning stones, the tunnels, and most of what people say.",
+     "claimIds": []
+    }
+   ]
+  }
+ ],
+ "done": {
+  "title": "Your friends are free",
+  "text": "You followed the tracks, found the hidden room, and brought everyone back into the light."
+ },
+ "next": "vijaya-3"
+}

@@ -9,6 +9,8 @@ type Member = {
   goal: { x: number; z: number; heading: number; play: string } | null;
   /** Moved by a scene, in a given time. */
   led: { from: [number, number]; to: [number, number]; at: number; seconds: number } | null;
+  /** Walks to and fro. */
+  pace?: { walk: [[number, number], [number, number]]; seconds: number; t: number } | null;
   feel: Feel | null; walking: boolean;
 };
 const rad = THREE.MathUtils.degToRad;
@@ -22,7 +24,7 @@ export class Crowd {
 
   constructor(m: MissionFile, a: Assets, private readonly region: Region, player: Person) {
     for (const p of m.people) {
-      const person = p.id === m.player ? player : new Person(a.models[p.model], a.models[`moves_${p.moves}`]);
+      const person = p.id === m.player ? player : new Person(a.models[p.model], a.models[`moves_${p.moves}`], "idle", p.grey);
       person.body.visible = false;
       region.scene.add(person.body);
       this.all.set(p.id, { id: p.id, person, here: false, rest: "idle", follow: -1, goal: null, led: null, feel: null, walking: false });
@@ -36,7 +38,9 @@ export class Crowd {
     const { body } = p.person;
     p.led = null;
     p.goal = null;
+    p.pace = null;
     p.feel = null;
+    this.hold(id, place?.holds ?? null);
     if (!place) { p.here = body.visible = false; p.follow = -1; return; }
     const follow = place.play === "follow";
     if (follow) { if (p.follow < 0) p.follow = [...this.all.values()].filter((x) => x.follow >= 0).length; } else p.follow = -1;
@@ -51,6 +55,13 @@ export class Crowd {
     body.position.set(x, place.on === "ship" ? this.region.deck(z) : this.region.height(x, z), z);
     body.rotation.set(0, rad(place.heading), 0);
     p.person.play(p.rest);
+  }
+  /** Gives somebody a lamp, a torch or a letter. */
+  hold(id: string, name: string | null) {
+    const { person } = this.get(id);
+    if (person.holding === name) return;
+    const before = person.hold(name, name ? this.region.carry(name) : null);
+    if (before) this.region.flames?.drop(before.getObjectByName("flame") ?? before);
   }
   /** Joins the player, as the last of the line. */
   join(id: string) {
@@ -67,6 +78,8 @@ export class Crowd {
     p.here = p.person.body.visible = true;
     at.set(to[0], this.region.height(...to), to[1]);
   }
+  /** Walks to and fro between two places, with a short stop at each end. */
+  pace(id: string, walk: [[number, number], [number, number]], seconds: number) { this.get(id).pace = { walk, seconds, t: Math.random() * seconds }; }
   /** Where somebody stands in the world, and which way they face. Works on the rolling ship too. */
   frame(id: string, out: THREE.Vector3) {
     const { body } = this.get(id).person;
@@ -105,6 +118,18 @@ export class Crowd {
       p.person.turn(Math.atan2(dx, dz), dt * 6);
       p.person.play(speed > 3.2 ? "run" : "walk", speed > 3.2 ? speed / 4.6 : speed / 1.7);
       if (k >= 1) { p.led = null; p.person.play((p.rest = "idle")); }
+      return;
+    }
+    if (p.pace) {
+      const { walk: [a, b], seconds } = p.pace;
+      p.pace.t += dt;
+      const turn = Math.floor(p.pace.t / seconds) % 2;
+      const [from, to] = turn ? [b, a] : [a, b];
+      const k = THREE.MathUtils.clamp(((p.pace.t % seconds) / seconds) * 1.25, 0, 1);
+      const x = from[0] + (to[0] - from[0]) * k, z = from[1] + (to[1] - from[1]) * k;
+      body.position.set(x, this.region.height(x, z), z);
+      p.person.turn(Math.atan2(to[0] - from[0], to[1] - from[1]), dt * 4);
+      p.person.play(k < 1 ? (p.person.holding ? "lampwalk" : "walk") : p.person.holding ? "lamp" : "idle", k < 1 ? 0.8 : 1);
       return;
     }
     let to: { x: number; z: number } | null = p.goal;

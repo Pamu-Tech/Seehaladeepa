@@ -577,13 +577,13 @@
       "files": [
         {
           "path": "game/public/assets/moves_m.glb",
-          "bytes": 857064,
-          "sha256": "8fd11503ff8642f4cb51f601334fa7cff3e2e36bf25f4c39614a1e609055cc61"
+          "bytes": 1189080,
+          "sha256": "414b1e759cb3da4f8105817063f011c9ea4eae4ee8f1ee2dcd577ca875a5e6df"
         },
         {
           "path": "game/public/assets/moves_f.glb",
-          "bytes": 857028,
-          "sha256": "1b526ce225f8edc9e7d243b3e8728c8984a02d6fda845f061ddc97f6e9dca49b"
+          "bytes": 1190292,
+          "sha256": "1142c77cb65db6254c154a8a061a5d28c7534d828040bc1119c83b106306e7e1"
         }
       ],
       "source": "tools/blender/build_people.py",
@@ -693,6 +693,298 @@
       "rights": "Made for this project. No outside material.",
       "claimIds": [],
       "reconstruction": "The dog is told of in Mahavamsa VII. Its look, the birds and the butterflies are invented.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "waiting for the owner"
+    },
+    {
+      "id": "kuveni-2",
+      "version": 1,
+      "type": "character",
+      "region": "forest, city, kingdom",
+      "files": [
+        {
+          "path": "game/public/assets/kuveni.glb",
+          "bytes": 292220,
+          "sha256": "0b8cf7b3a8142ae808b0b4fabfabcf49c908cf8bd4889395fef15a77b2cfc202"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "Body by Quaternius, CC0 1.0. Face shape, hair, clothes and jewellery made for this project.",
+      "claimIds": [],
+      "reconstruction": "Invented. The Mahavamsa does not describe their everyday look. Not matched with any modern community.",
+      "author": "Quaternius (body), this project (everything else)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-base-characters"
+      ]
+    },
+    {
+      "id": "yakkha-man",
+      "version": 1,
+      "type": "character",
+      "region": "city",
+      "files": [
+        {
+          "path": "game/public/assets/yakkha1.glb",
+          "bytes": 293068,
+          "sha256": "e95e3e6dc564d690933a545e904756c47af46323176a5d28d45b838672092811"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "Body by Quaternius, CC0 1.0. Face shape, hair, clothes and jewellery made for this project.",
+      "claimIds": [],
+      "reconstruction": "Invented. The Mahavamsa does not describe their everyday look. Not matched with any modern community.",
+      "author": "Quaternius (body), this project (everything else)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-base-characters"
+      ]
+    },
+    {
+      "id": "yakkha-woman",
+      "version": 1,
+      "type": "character",
+      "region": "city",
+      "files": [
+        {
+          "path": "game/public/assets/yakkha2.glb",
+          "bytes": 267924,
+          "sha256": "37158550fdadddddd998645905abc4c75df4564aa822bc404d661ab7d42ddbab"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "Body by Quaternius, CC0 1.0. Face shape, hair, clothes and jewellery made for this project.",
+      "claimIds": [],
+      "reconstruction": "Invented. The Mahavamsa does not describe their everyday look. Not matched with any modern community.",
+      "author": "Quaternius (body), this project (everything else)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-base-characters"
+      ]
+    },
+    {
+      "id": "yakkha-young-man",
+      "version": 1,
+      "type": "character",
+      "region": "city",
+      "files": [
+        {
+          "path": "game/public/assets/yakkha3.glb",
+          "bytes": 282220,
+          "sha256": "5577f108ac6fdbe1f53ce1265a11b206e3952f60b71a491ed0964e211a3cb6b0"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "Body by Quaternius, CC0 1.0. Face shape, hair, clothes and jewellery made for this project.",
+      "claimIds": [],
+      "reconstruction": "Invented. The Mahavamsa does not describe their everyday look. Not matched with any modern community.",
+      "author": "Quaternius (body), this project (everything else)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-base-characters"
+      ]
+    },
+    {
+      "id": "old-vijaya",
+      "version": 1,
+      "type": "character",
+      "region": "kingdom",
+      "files": [
+        {
+          "path": "game/public/assets/vijaya_old.glb",
+          "bytes": 304600,
+          "sha256": "8a33e0e80401e7d61b02904fdf7c0b639dd3c2c7175d3f20a9b036c0e5d6c2ee"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "Body by Quaternius, CC0 1.0. Face shape, hair, clothes and jewellery made for this project.",
+      "claimIds": [],
+      "reconstruction": "Invented. We know no picture of these people from their own time.",
+      "author": "Quaternius (body), this project (everything else)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-base-characters"
+      ]
+    },
+    {
+      "id": "upatissa",
+      "version": 1,
+      "type": "character",
+      "region": "kingdom",
+      "files": [
+        {
+          "path": "game/public/assets/upatissa.glb",
+          "bytes": 275008,
+          "sha256": "01efd88e6908791c0f4d51f4a8606d44db114d07a1b0016614c12b4a9be38be1"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "Body by Quaternius, CC0 1.0. Face shape, hair, clothes and jewellery made for this project.",
+      "claimIds": [],
+      "reconstruction": "Invented. We know no picture of these people from their own time.",
+      "author": "Quaternius (body), this project (everything else)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-base-characters"
+      ]
+    },
+    {
+      "id": "queen",
+      "version": 1,
+      "type": "character",
+      "region": "kingdom",
+      "files": [
+        {
+          "path": "game/public/assets/queen.glb",
+          "bytes": 279808,
+          "sha256": "807b1fbc81a98cf6fd55217106312595f997fc0ae7686fe52d6e02a200f96932"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "Body by Quaternius, CC0 1.0. Face shape, hair, clothes and jewellery made for this project.",
+      "claimIds": [],
+      "reconstruction": "Invented. We know no picture of these people from their own time.",
+      "author": "Quaternius (body), this project (everything else)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-base-characters"
+      ]
+    },
+    {
+      "id": "messenger",
+      "version": 1,
+      "type": "character",
+      "region": "kingdom",
+      "files": [
+        {
+          "path": "game/public/assets/messenger.glb",
+          "bytes": 258740,
+          "sha256": "ef311c500814b291f5a0a6a56533a60c0663e4e723fcc847f283af15b403383a"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "Body by Quaternius, CC0 1.0. Face shape, hair, clothes and jewellery made for this project.",
+      "claimIds": [],
+      "reconstruction": "Invented. We know no picture of these people from their own time.",
+      "author": "Quaternius (body), this project (everything else)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-base-characters"
+      ]
+    },
+    {
+      "id": "kuveni-son",
+      "version": 1,
+      "type": "character",
+      "region": "kingdom",
+      "files": [
+        {
+          "path": "game/public/assets/son.glb",
+          "bytes": 279228,
+          "sha256": "312a45e56aaaa4794f10650a29263c5abc24535e7dfb1698e03562b4ce10097e"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "Body by Quaternius, CC0 1.0. Face shape, hair, clothes and jewellery made for this project.",
+      "claimIds": [],
+      "reconstruction": "Invented. We know no picture of these people from their own time.",
+      "author": "Quaternius (body), this project (everything else)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-base-characters"
+      ]
+    },
+    {
+      "id": "kuveni-daughter",
+      "version": 1,
+      "type": "character",
+      "region": "kingdom",
+      "files": [
+        {
+          "path": "game/public/assets/daughter.glb",
+          "bytes": 266900,
+          "sha256": "ec8771cea8396ebe3c8929b8acc8830b1462ea61e2465e246d7267649b0257aa"
+        }
+      ],
+      "source": "tools/blender/build_people.py",
+      "rights": "Body by Quaternius, CC0 1.0. Face shape, hair, clothes and jewellery made for this project.",
+      "claimIds": [],
+      "reconstruction": "Invented. We know no picture of these people from their own time.",
+      "author": "Quaternius (body), this project (everything else)",
+      "reviewer": null,
+      "approval": "waiting for the owner",
+      "packs": [
+        "universal-base-characters"
+      ]
+    },
+    {
+      "id": "props",
+      "version": 1,
+      "type": "prop",
+      "region": "forest, city, kingdom",
+      "files": [
+        {
+          "path": "game/public/assets/props.glb",
+          "bytes": 209944,
+          "sha256": "3c26c47405bd9dede1dd4388a9acc5b4cae29386d9a1d175f7ac6d01f23e0133"
+        }
+      ],
+      "source": "tools/blender/build_story.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [],
+      "reconstruction": "Invented objects. No writing on the letter can be read, and nothing copies a real find.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "waiting for the owner"
+    },
+    {
+      "id": "chamber",
+      "version": 1,
+      "type": "environment",
+      "region": "forest",
+      "files": [
+        {
+          "path": "game/public/assets/cave.glb",
+          "bytes": 207152,
+          "sha256": "4d6fc8699ec8f07d2472978ae14b55e42e4d1e927f9377ff92842aab9432c32d"
+        }
+      ],
+      "source": "tools/blender/build_story.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [
+        "commentary-chamber"
+      ],
+      "reconstruction": "Invented. The commentary explains the hidden place as a dwelling or a chamber in the ground, and says no more about its look.",
+      "author": "Made by script for this project",
+      "reviewer": null,
+      "approval": "waiting for the owner"
+    },
+    {
+      "id": "towns",
+      "version": 1,
+      "type": "environment",
+      "region": "city, kingdom",
+      "files": [
+        {
+          "path": "game/public/assets/town.glb",
+          "bytes": 418364,
+          "sha256": "0746b6c3dafcec4bca71718eba89ca3d6e72a8e0fa8e6bc51f04964416b0817b"
+        }
+      ],
+      "source": "tools/blender/build_story.py",
+      "rights": "Made for this project. No outside material.",
+      "claimIds": [],
+      "reconstruction": "Invented. No building of this age is known, so the houses, the hall and the layout are guesses in wood, earth and thatch.",
       "author": "Made by script for this project",
       "reviewer": null,
       "approval": "waiting for the owner"

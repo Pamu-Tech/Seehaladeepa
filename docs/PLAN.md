@@ -37,15 +37,20 @@ Draft order from the owner. Check it against the sources before building each mi
 Set aside, because they are not about one king: Sinhabahu, early settlements, early inscriptions, society and trade, the Chola period, colonial times and modern Sri Lanka. Dambadeniya, Yapahuwa, Kurunegala and Gampola were in the old list too. The owner has not said whether to keep them.
 
 ## Vijaya in five parts
-The ideas for the parts and for later kings are in `VIJAYA_MISSION_PROMPT.md`. One part is built at a time and shown to the owner before the next begins.
+The ideas for the parts and for later kings are in `VIJAYA_MISSION_PROMPT.md`. The owner asked for Parts 2 to 5 together on 31 December 2026.
 
 | Part | State |
 |---|---|
-| History room and time travel | Built. Waits for approval of look and controls |
-| 1. The Landing | Built. Waits for approval of look and controls |
-| 2 to 5 | Not started. Mahavamsa VIII and the sources for these parts still have to be read |
+| History room and time travel | Built |
+| 1. The Landing | Built |
+| 2. The Missing Friends | Built |
+| 3. Kuveni's Alliance | Built |
+| 4. Building a Kingdom | Built |
+| 5. The King's Last Message | Built |
 
-**Needed from the owner before Part 2:** a yes to the look, the voices and the controls, and corrections of the Sinhala.
+"Built" means that it can be played from start to end and passed the tests in `PROGRESS.md`. Nothing is recorded, and no part is approved yet.
+
+**Needed from the owner before the next king:** a yes to the look, the voices and the controls, and corrections of the Sinhala.
 
 ## Reference game: Sons of Wellassa
 Only its web pages were read, as copies saved on 26 and 27 December 2026. It was **not played**, so nothing here is about how it feels or runs. It is a free third-person, open-world browser game set in Uva-Wellassa in 1817, with Sinhala speech, English subtitles, riding, climbing, stealth and fighting. Its page says the voices are AI text to speech and that AI tools helped with code and dialogue. The engine is not named. Sources: [game](https://sow.olee.games/), [itch.io page](https://oleeai.itch.io/sow).

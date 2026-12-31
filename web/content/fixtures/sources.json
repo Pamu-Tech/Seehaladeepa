@@ -1,12 +1,12 @@
 [
   {
     "id": "mahavamsa-geiger", "registerId": "H1", "type": "chronicle",
-    "title": "Mahāvaṃsa, chapters VI and VII", "author": "Attributed to the monk Mahānāma", "language": "Pāli",
+    "title": "Mahāvaṃsa, chapters VI to VIII", "author": "Attributed to the monk Mahānāma", "language": "Pāli",
     "workDate": { "kind": "calendar", "earliest": 401, "latest": 600, "precision": "century", "approximate": true },
     "edition": "English translation by Wilhelm Geiger, 1912, as transcribed online",
     "url": "https://vipassana.org/resources/mahavamsa/mhv06.html", "accessDate": "2026-12-28",
     "verification": "read-online",
-    "verificationNote": "Both chapters were read in an online transcription that has scanning errors and no verse numbers. The printed 1912 edition still has to be checked.",
+    "verificationNote": "Chapters VI and VII were read in an online transcription that has scanning errors and no verse numbers. Chapters VI to VIII were also read in the recognised text of a scan of the 1912 edition, which has verse numbers. The page images still have to be checked.",
     "canShow": "What the authors of this chronicle recorded about Vijaya, and that the story was being told by the time they wrote.",
     "cannotShow": "That the events happened, or on what date. It was written about a thousand years after the arrival it describes.",
     "rights": { "status": "link-only", "note": "Paraphrased here in our own words. The rights in this translation and transcription have not been cleared." }

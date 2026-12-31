@@ -28,6 +28,10 @@ export class Person {
   private readonly fingers: { bone: THREE.Object3D; open: THREE.Quaternion }[] = [];
   private readonly arms: { bone: THREE.Object3D; side: number }[] = [];
   private readonly red = { value: 0 };
+  private hand: THREE.Object3D | null = null;
+  /** What is in the right hand, by name. */
+  holding: string | null = null;
+  private held: THREE.Object3D | null = null;
   private now = "";
   private clock = Math.random() * 5;
   private blinkAt = 1 + Math.random() * 3;
@@ -35,15 +39,22 @@ export class Person {
   talking = false;
   feel: Feel | null = null;
 
-  constructor(gltf: GLTF, moves: GLTF, rest = "idle") {
+  constructor(gltf: GLTF, moves: GLTF, rest = "idle", grey = false) {
     // Several people can share one file, so each gets its own copy of the skeleton.
     this.body = new THREE.Group();
     this.body.add(clone(gltf.scene));
     this.body.traverse((o) => {
       if (/^(index|middle|ring|pinky|thumb)_/.test(o.name)) this.fingers.push({ bone: o, open: o.quaternion.clone() });
+      if (o.name === "hand_r") this.hand = o;
       if (/^lowerarm_/.test(o.name)) this.arms.push({ bone: o, side: o.name.endsWith("_l") ? 1 : -1 });
       const m = o as THREE.Mesh;
       if (!m.isMesh) return;
+      if (grey && /hair|Eyebrows/.test((m.material as THREE.Material).name)) {
+        const own = (m.material as THREE.MeshStandardMaterial).clone();
+        own.color.setRGB(0.42, 0.40, 0.38);
+        own.vertexColors = false;
+        m.material = own;
+      }
       if ((m.material as THREE.Material).name === "skin") {
         markHands(m as THREE.SkinnedMesh);
         const own = (m.material as THREE.Material).clone();
@@ -76,6 +87,15 @@ export class Person {
     this.now = name;
   }
   get playing() { return this.now; }
+  /** Puts something into the right hand, or takes it away. It stays upright whatever the arm does. Returns what was there. */
+  hold(name: string | null, what: THREE.Object3D | null) {
+    const before = this.held;
+    before?.removeFromParent();
+    this.holding = name;
+    this.held = what;
+    if (what) this.body.add(what);
+    return before;
+  }
   /** People out of sight cost nothing. */
   show(on: boolean) { for (const m of this.meshes) m.visible = on; }
   update(dt: number) {
@@ -85,6 +105,11 @@ export class Person {
     if (this.red.value > 0.01) {
       for (const f of this.fingers) f.bone.quaternion.slerp(f.open, this.red.value * 0.85);
       for (const a of this.arms) a.bone.rotateY(a.side * PALM_UP * this.red.value);
+    }
+    if (this.held && this.hand) {
+      this.hand.updateWorldMatrix(true, false);
+      this.held.position.set(0.02, -0.05, 0.06).applyMatrix4(this.hand.matrixWorld);
+      this.body.worldToLocal(this.held.position);
     }
     this.clock += dt;
     // Blinks take a fifth of a second. The mouth follows no recording yet, only the length of the line.
@@ -127,6 +152,14 @@ export class Player extends Person {
   turned = 0;
   /** Holding wood, leaves or rope. */
   carrying = false;
+  /** Walking bent and quietly. */
+  sneaking = false;
+  private get stance(): { rest: string; walk: string; speed: number } {
+    if (this.carrying) return { rest: "carry", walk: "carrywalk", speed: 3 };
+    if (this.sneaking) return { rest: "idle", walk: "sneak", speed: 2.6 };
+    if (this.holding === "lamp" || this.holding === "torch") return { rest: "lamp", walk: "lampwalk", speed: 2.7 };
+    return { rest: "idle", walk: "walk", speed: 2.5 };
+  }
 
   constructor(gltf: GLTF, moves: GLTF, private readonly world: Region, spawn: { x: number; z: number; heading: number }) {
     super(gltf, moves);
@@ -156,7 +189,7 @@ export class Player extends Person {
     const ahead = k("KeyW", "ArrowUp") - k("KeyS", "ArrowDown");
     const moving = right !== 0 || ahead !== 0;
     if (frozen || !moving) {
-      this.play(this.carrying ? "carry" : "idle");
+      this.play(this.stance.rest);
       return;
     }
     const run = !this.carrying && ahead > 0 && k("ShiftLeft", "ShiftRight") > 0;
@@ -164,14 +197,14 @@ export class Player extends Person {
     const dir = new THREE.Vector3(Math.sin(heading), 0, Math.cos(heading));
     // Models face +z in the engine, and yaw 0 looks along +z.
     const before = this.walked;
-    let left = (run ? 5 : this.carrying ? 3 : 2.5) * dt;
+    let left = (run ? 5 : this.stance.speed) * dt;
     while (left > 0) {
       const d = Math.min(left, 0.15);
       left -= d;
       this.stepOnce(dir, d);
     }
     if (run) this.ran += Math.max(0, this.walked - before);
-    this.play(this.carrying ? "carrywalk" : run ? "run" : "walk", ahead < 0 ? -1 : this.carrying ? 1.3 : 1);
+    this.play(run ? "run" : this.stance.walk, ahead < 0 ? -1 : this.carrying ? 1.3 : 1);
   }
 
   private stepOnce(dir: THREE.Vector3, d: number) {
@@ -204,7 +237,7 @@ export class Player extends Person {
     const w = this.world;
     if (w.deep(x, z) && !w.deep(p.x, p.z)) { if (!w.deep(x, p.z)) z = p.z; else if (!w.deep(p.x, z)) x = p.x; else return; }
     // Too steep to climb, or the edge of the area.
-    if (this.world.height(x, z) - p.y > Math.hypot(x - p.x, z - p.z) * 1.1 + 0.02 || Math.hypot(x, z) > this.world.edge) return;
+    if (this.world.height(x, z) - p.y > Math.hypot(x - p.x, z - p.z) * 1.1 + 0.02 || this.world.outside(x, z)) return;
     this.walked += Math.hypot(x - p.x, z - p.z);
     this.place(x, z);
   }

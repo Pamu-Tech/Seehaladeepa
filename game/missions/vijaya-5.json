@@ -1,0 +1,1018 @@
+{
+ "schemaVersion": 3,
+ "id": "vijaya-5",
+ "revision": 1,
+ "region": "kingdom",
+ "king": "vijaya",
+ "part": 5,
+ "title": "The King's Last Message",
+ "synopsis": "An old king walks through his land one more time, and sends a letter to his brother.",
+ "goals": [
+  "Meet your old friends again",
+  "Write a letter on a palm leaf",
+  "Say goodbye to the king"
+ ],
+ "minutes": [
+  5,
+  8
+ ],
+ "player": "vijaya",
+ "spawn": {
+  "x": -18,
+  "z": 22,
+  "heading": 190
+ },
+ "people": [
+  {
+   "id": "vijaya",
+   "model": "vijaya_old",
+   "moves": "m",
+   "name": "Vijaya",
+   "figure": true
+  },
+  {
+   "id": "queen",
+   "model": "queen",
+   "moves": "f",
+   "name": "The queen",
+   "figure": false
+  },
+  {
+   "id": "upatissa",
+   "model": "upatissa",
+   "moves": "m",
+   "name": "Upatissa",
+   "figure": false,
+   "grey": 0.7
+  },
+  {
+   "id": "messenger",
+   "model": "messenger",
+   "moves": "m",
+   "name": "Messenger",
+   "figure": false
+  },
+  {
+   "id": "follower1",
+   "model": "follower1",
+   "moves": "m",
+   "name": "Sailor",
+   "figure": false,
+   "grey": 0.8
+  },
+  {
+   "id": "follower2",
+   "model": "follower2",
+   "moves": "m",
+   "name": "Cheerful man",
+   "figure": false,
+   "grey": 0.9
+  },
+  {
+   "id": "follower3",
+   "model": "follower3",
+   "moves": "m",
+   "name": "Curious man",
+   "figure": false,
+   "grey": 0.75
+  },
+  {
+   "id": "follower4",
+   "model": "follower4",
+   "moves": "m",
+   "name": "Young man",
+   "figure": false,
+   "grey": 0.6
+  },
+  {
+   "id": "follower5",
+   "model": "follower5",
+   "moves": "m",
+   "name": "Quiet man",
+   "figure": false,
+   "grey": 0.9
+  }
+ ],
+ "things": [
+  {
+   "id": "red-earth",
+   "label": "the pot of red earth",
+   "verb": "look at",
+   "x": -24.2,
+   "z": 20.6,
+   "model": "water_pot"
+  },
+  {
+   "id": "keepsake",
+   "label": "the spindle",
+   "verb": "look at",
+   "x": -21.6,
+   "z": 31.4,
+   "y": 0.05,
+   "model": "spindle"
+  },
+  {
+   "id": "garland",
+   "label": "the garland",
+   "verb": "look at",
+   "x": -14.6,
+   "z": 31.0,
+   "y": 0.02,
+   "model": "garland"
+  },
+  {
+   "id": "mat-1",
+   "label": "",
+   "verb": "",
+   "x": -18.2,
+   "z": 27.3,
+   "model": "mat",
+   "heading": 0
+  },
+  {
+   "id": "leaf",
+   "label": "the palm leaf",
+   "verb": "take",
+   "x": -16.2,
+   "z": 28.0,
+   "y": 0.03,
+   "model": "palm_leaf",
+   "reach": 1.6,
+   "from": "letter"
+  },
+  {
+   "id": "stylus",
+   "label": "the stylus",
+   "verb": "take",
+   "x": -18.2,
+   "z": 27.3,
+   "y": 0.04,
+   "model": "stylus",
+   "reach": 1.3,
+   "from": "letter"
+  },
+  {
+   "id": "cord",
+   "label": "the cord",
+   "verb": "take",
+   "x": -15.0,
+   "z": 29.4,
+   "y": 0.03,
+   "model": "cord",
+   "reach": 1.5,
+   "from": "letter"
+  }
+ ],
+ "items": [
+  {
+   "id": "letter",
+   "name": "The king's letter",
+   "text": "The Mahavamsa says Vijaya sent a letter to his brother Sumitta. The words on our letter are made up.",
+   "mark": "simplified",
+   "claimIds": [
+    "mahavamsa-letter"
+   ],
+   "icon": "scroll"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "years",
+   "title": "Thirty-eight years",
+   "about": "The kingdom has grown, and the king has grown old.",
+   "mark": "source",
+   "claimIds": [
+    "mahavamsa-peace"
+   ],
+   "shots": [
+    {
+     "seconds": 7,
+     "from": [
+      -50,
+      14,
+      -8
+     ],
+     "look": [
+      -10,
+      2,
+      14
+     ],
+     "to": [
+      -36,
+      10,
+      -4
+     ],
+     "lens": 54
+    },
+    {
+     "seconds": 6.4,
+     "from": [
+      2,
+      11,
+      4
+     ],
+     "look": [
+      30,
+      1,
+      0
+     ],
+     "to": [
+      7,
+      12,
+      6
+     ],
+     "lens": 52
+    },
+    {
+     "seconds": 7,
+     "from": [
+      -20.8,
+      1.8,
+      19.0
+     ],
+     "look": [
+      -17.8,
+      1.45,
+      21.8
+     ],
+     "to": [
+      -20.4,
+      1.75,
+      19.4
+     ],
+     "lens": 42
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "narrator",
+     "si": "අවුරුදු ගොඩක් ගියා. විජය තමන්ගේ පරණ නරක ගති අතහැරියා කියලා මහාවංශය කියනවා.",
+     "en": "Many years passed. The Mahavamsa says that Vijaya gave up his old, bad ways.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-peace"
+     ]
+    },
+    {
+     "at": 7.3,
+     "who": "narrator",
+     "si": "අවුරුදු තිස් අටක් එයා සාමයෙන් රට පාලනය කළා.",
+     "en": "For thirty-eight years he ruled the land in peace.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-peace"
+     ]
+    },
+    {
+     "at": 12.2,
+     "who": "vijaya",
+     "si": "හවසට ඇවිදින්න යමු. මගේ පරණ යාළුවෝ බලන්න ඕනේ.",
+     "en": "Let me take an evening walk. I want to see my old friends.",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "smile"
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "title": [
+      "38 years",
+      "අවුරුදු 38"
+     ]
+    },
+    {
+     "at": 7.3,
+     "event": "untitle"
+    }
+   ]
+  },
+  {
+   "id": "noheir",
+   "title": "Who will care for the land?",
+   "about": "The king has no son to follow him, and thinks of his brother.",
+   "mark": "simplified",
+   "claimIds": [
+    "mahavamsa-letter"
+   ],
+   "shots": [
+    {
+     "seconds": 5.6,
+     "from": [
+      -18,
+      2.4,
+      22.6
+     ],
+     "look": [
+      -18,
+      1.2,
+      30.6
+     ],
+     "to": [
+      -18,
+      2.3,
+      23.8
+     ],
+     "lens": 46
+    },
+    {
+     "seconds": 9,
+     "from": [
+      -16.4,
+      1.4,
+      28.6
+     ],
+     "look": [
+      -18.1,
+      1.35,
+      31.0
+     ],
+     "to": [
+      -16.7,
+      1.4,
+      28.9
+     ],
+     "lens": 38
+    },
+    {
+     "seconds": 6,
+     "from": [
+      -19.8,
+      1.6,
+      30.4
+     ],
+     "look": [
+      -16.8,
+      1.35,
+      28.6
+     ],
+     "to": [
+      -19.6,
+      1.6,
+      30.2
+     ],
+     "lens": 46
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "upatissa",
+     "si": "රජතුමනි, ඔබට පස්සේ රට බලාගන්නේ කවුද?",
+     "en": "My king, who will care for the land after you?",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-letter"
+     ],
+     "feel": "worry"
+    },
+    {
+     "at": 5.5,
+     "who": "vijaya",
+     "si": "මට දැන් වයසයි. මේ රට බලාගන්න කෙනෙක් ඕනේ. මගේ සහෝදරයාට පණිවිඩයක් යවන්න.",
+     "en": "I am old now. Someone must care for this land. Send a message to my brother.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-letter",
+      "dipavamsa-letter"
+     ]
+    },
+    {
+     "at": 12.0,
+     "who": "upatissa",
+     "si": "සිංහපුරේ සුමිත්ත රජතුමාට. මම තල්පතක් ලෑස්ති කරන්නම්.",
+     "en": "To King Sumitta in Sihapura. I will prepare a palm leaf.",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-letter"
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "at": 0.4,
+     "who": "upatissa",
+     "play": "bow"
+    },
+    {
+     "at": 2.6,
+     "who": "upatissa",
+     "play": "talk"
+    }
+   ]
+  },
+  {
+   "id": "farewell",
+   "title": "Sunset",
+   "about": "The ship sails, and the king watches the sun go down over his island.",
+   "mark": "simplified",
+   "claimIds": [
+    "mahavamsa-letter",
+    "mahavamsa-peace"
+   ],
+   "shots": [
+    {
+     "seconds": 6.8,
+     "from": [
+      -49.4,
+      1.9,
+      17.8
+     ],
+     "look": [
+      -54.6,
+      1.3,
+      14.2
+     ],
+     "to": [
+      -50.0,
+      1.85,
+      17.2
+     ],
+     "lens": 46
+    },
+    {
+     "seconds": 6.4,
+     "from": [
+      -56.4,
+      1.7,
+      11.6
+     ],
+     "look": [
+      -54.2,
+      1.45,
+      14.0
+     ],
+     "to": [
+      -56.1,
+      1.7,
+      11.9
+     ],
+     "lens": 40
+    },
+    {
+     "seconds": 7.4,
+     "from": [
+      -46.6,
+      2.4,
+      14.4
+     ],
+     "look": [
+      -70,
+      2.2,
+      13.4
+     ],
+     "to": [
+      -45,
+      3.0,
+      14.6
+     ],
+     "lens": 44
+    },
+    {
+     "seconds": 12,
+     "from": [
+      -40,
+      8,
+      16
+     ],
+     "look": [
+      -60,
+      3,
+      8
+     ],
+     "to": [
+      -6,
+      62,
+      40
+     ],
+     "lookTo": [
+      -22,
+      0,
+      -8
+     ],
+     "lens": 54
+    }
+   ],
+   "lines": [
+    {
+     "at": 0.8,
+     "who": "vijaya",
+     "si": "මම මෙහෙට ආවේ පිටුවහල් කරපු කෙනෙක් විදියට. මේ රට මට ගෙදරක් වුණා.",
+     "en": "I came here as an exile. This land became my home.",
+     "mark": "invented",
+     "claimIds": []
+    },
+    {
+     "at": 5.7,
+     "who": "follower1",
+     "si": "අපි හැමෝටම, රජතුමනි.",
+     "en": "A home for all of us, my king.",
+     "mark": "invented",
+     "claimIds": [],
+     "feel": "smile"
+    },
+    {
+     "at": 9.4,
+     "who": "narrator",
+     "si": "ඊට ටික කාලෙකට පස්සේ විජය රජතුමා මිය ගියා.",
+     "en": "Not long after that, King Vijaya died.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-letter"
+     ]
+    },
+    {
+     "at": 13.5,
+     "who": "narrator",
+     "si": "වැරදි කරපු කුමාරයෙක්, සාමයෙන් රට පාලනය කරපු රජෙක් වුණා කියලා මහාවංශය කියනවා.",
+     "en": "The Mahavamsa says that a prince who did wrong became a king who ruled in peace.",
+     "mark": "source",
+     "claimIds": [
+      "mahavamsa-peace"
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "at": 0,
+     "who": "vijaya",
+     "play": "talk"
+    },
+    {
+     "at": 3.4,
+     "who": "vijaya",
+     "play": "idle"
+    },
+    {
+     "at": 5.7,
+     "who": "follower1",
+     "play": "talk"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "id": "years",
+   "kind": "scene",
+   "goal": "Thirty-eight years",
+   "scene": "years",
+   "mood": "golden",
+   "people": {
+    "vijaya": {
+     "x": -18,
+     "z": 22,
+     "heading": 190
+    },
+    "queen": {
+     "x": -19.4,
+     "z": 26.8,
+     "heading": 180
+    },
+    "upatissa": {
+     "x": -15.6,
+     "z": 24.0,
+     "heading": 200
+    },
+    "follower2": {
+     "x": -6.4,
+     "z": 15.4,
+     "heading": -80
+    },
+    "follower3": {
+     "x": -31.6,
+     "z": 7.6,
+     "heading": 60
+    },
+    "follower1": {
+     "x": -50.6,
+     "z": 16.2,
+     "heading": 120
+    },
+    "messenger": null,
+    "follower4": {
+     "x": 29.4,
+     "z": 2.8,
+     "heading": 180,
+     "play": "work"
+    },
+    "follower5": {
+     "x": 16,
+     "z": 8,
+     "heading": 150,
+     "play": "work"
+    }
+   }
+  },
+  {
+   "id": "friends",
+   "kind": "meet",
+   "goal": "Talk to your old friends",
+   "men": [
+    "follower2",
+    "follower3",
+    "follower1"
+   ],
+   "hint": {
+    "seconds": 45,
+    "text": "One is by the houses in the east, one by the hut in the west, one by the sea"
+   },
+   "says": {
+    "follower2": [
+     {
+      "who": "follower2",
+      "si": "රජතුමනි! මම තාමත් බටනලාව වාදනය කරනවා. හැබැයි දත් නෑ!",
+      "en": "My king! I still play the flute. But I have no teeth!",
+      "mark": "invented",
+      "claimIds": [],
+      "feel": "smile"
+     },
+     {
+      "who": "vijaya",
+      "si": "ඔයාගේ බටනලාව නිසා තමයි එදා මට පාර හොයාගන්න පුළුවන් වුණේ.",
+      "en": "It was your flute that showed me the way that day.",
+      "mark": "invented",
+      "claimIds": [],
+      "feel": "smile"
+     }
+    ],
+    "follower3": [
+     {
+      "who": "follower3",
+      "si": "මම දැන් බල්ලෝ පස්සේ යන්නේ නෑ, රජතුමනි.",
+      "en": "I do not follow dogs any more, my king.",
+      "mark": "invented",
+      "claimIds": [],
+      "feel": "smile"
+     },
+     {
+      "who": "vijaya",
+      "si": "ඒත් ඔයා ගියපු නිසා තමයි කතාව පටන් ගත්තේ.",
+      "en": "But our story began because you did.",
+      "mark": "invented",
+      "claimIds": [],
+      "feel": "smile"
+     }
+    ],
+    "follower1": [
+     {
+      "who": "follower1",
+      "si": "මුහුද දිහා බලද්දී මට ඒ කුණාටුව මතක් වෙනවා.",
+      "en": "When I look at the sea, I remember the storm.",
+      "mark": "invented",
+      "claimIds": []
+     },
+     {
+      "who": "vijaya",
+      "si": "අපි ඒ රළ හරහා එකට ආවා.",
+      "en": "We came through those waves together.",
+      "mark": "invented",
+      "claimIds": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "memories",
+   "kind": "find",
+   "goal": "Look at three things you have kept",
+   "things": [
+    "red-earth",
+    "keepsake",
+    "garland"
+   ],
+   "hint": {
+    "seconds": 40,
+    "text": "They are kept in and around the hall"
+   },
+   "people": {
+    "upatissa": {
+     "x": -15.6,
+     "z": 24.0,
+     "heading": 200
+    }
+   },
+   "says": {
+    "red-earth": [
+     {
+      "who": "vijaya",
+      "si": "තම්බපණ්ණියේ රතු පස. අපේ අත් රතු වුණ දවස මට මතකයි.",
+      "en": "The red earth of Tambapanni. I remember the day our hands turned red.",
+      "mark": "simplified",
+      "claimIds": [
+       "mahavamsa-red-hands"
+      ]
+     }
+    ],
+    "keepsake": [
+     {
+      "who": "vijaya",
+      "si": "කුවේණිගේ නූල් ඉද්ද. මම එයාට කළේ වැරැද්දක්.",
+      "en": "Kuveni's spindle. I did her wrong.",
+      "mark": "invented",
+      "claimIds": [],
+      "feel": "worry"
+     },
+     {
+      "who": "narrator",
+      "si": "විජයට දුක හිතුණාද කියලා පොත්වල නෑ. මේක අපි හිතපු දෙයක්.",
+      "en": "The books do not say if Vijaya was sorry. We imagined this.",
+      "mark": "invented",
+      "claimIds": []
+     }
+    ],
+    "garland": [
+     {
+      "who": "vijaya",
+      "si": "සිරිසවත්ථුවේ ඒ රෑ මට අමතක වෙන්නේ නෑ.",
+      "en": "I have never forgotten that night in Sirisavatthu.",
+      "mark": "invented",
+      "claimIds": [],
+      "feel": "worry"
+     }
+    ]
+   }
+  },
+  {
+   "id": "noheir",
+   "kind": "scene",
+   "goal": "Who will care for the land?",
+   "scene": "noheir",
+   "people": {
+    "vijaya": {
+     "x": -18.2,
+     "z": 30.8,
+     "heading": 180
+    },
+    "upatissa": {
+     "x": -17.0,
+     "z": 28.4,
+     "heading": -25
+    },
+    "queen": {
+     "x": -20.4,
+     "z": 30.2,
+     "heading": 150
+    },
+    "follower1": null,
+    "follower2": null,
+    "follower3": null,
+    "follower4": null,
+    "follower5": null
+   }
+  },
+  {
+   "id": "letter",
+   "kind": "order",
+   "goal": "Write the letter: the leaf, then the stylus, then the cord",
+   "things": [
+    "leaf",
+    "stylus",
+    "cord"
+   ],
+   "gives": "letter",
+   "hint": {
+    "seconds": 25,
+    "text": "First take the leaf. Then write. The cord closes the letter"
+   },
+   "people": {
+    "vijaya": {
+     "x": -18.2,
+     "z": 28.6,
+     "heading": 180
+    },
+    "upatissa": {
+     "x": -20.6,
+     "z": 28.0,
+     "heading": 60
+    },
+    "queen": null,
+    "messenger": {
+     "x": -54.6,
+     "z": 14,
+     "heading": 90
+    },
+    "follower1": {
+     "x": -52.6,
+     "z": 16.6,
+     "heading": 150
+    }
+   },
+   "wrong": [
+    {
+     "who": "upatissa",
+     "si": "මුලින් තල්පත. ඊට පස්සේ ලියමු. අන්තිමට ලණුව.",
+     "en": "First the leaf. Then we write. Last comes the cord.",
+     "mark": "invented",
+     "claimIds": []
+    }
+   ],
+   "after": [
+    {
+     "who": "vijaya",
+     "si": "\"මගේ සහෝදරයාට. කෙනෙක් ඉක්මනට එවන්න. මේ රට ඔබට භාර දෙනවා.\"",
+     "en": "\"To my brother. Send someone soon. I give this land into your care.\"",
+     "mark": "simplified",
+     "claimIds": [
+      "mahavamsa-letter",
+      "dipavamsa-letter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "messenger",
+   "kind": "meet",
+   "goal": "Give the letter to the messenger by the sea",
+   "men": [
+    "messenger"
+   ],
+   "holds": "letter",
+   "hint": {
+    "seconds": 35,
+    "text": "Walk west along the path, to the landing stage"
+   },
+   "says": {
+    "messenger": [
+     {
+      "who": "vijaya",
+      "si": "මේක සිංහපුරේ මගේ සහෝදරයාට දෙන්න.",
+      "en": "Give this to my brother in Sihapura.",
+      "mark": "simplified",
+      "claimIds": [
+       "mahavamsa-letter"
+      ]
+     },
+     {
+      "who": "messenger",
+      "si": "මුහුද කොච්චර රළු වුණත් මම ගෙනියන්නම්, රජතුමනි.",
+      "en": "However rough the sea is, I will bring it to him, my king.",
+      "mark": "invented",
+      "claimIds": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "map",
+   "kind": "map",
+   "goal": "Send the letter across the sea",
+   "title": "The letter to Sihapura",
+   "holds": null,
+   "text": "The letter travels from Tambapanni to Sihapura, the city where Vijaya was born. Nobody knows for sure where Sihapura was.",
+   "button": "Send the letter",
+   "path": [
+    [
+     316.2,
+     517.7
+    ],
+    [
+     262,
+     500
+    ],
+    [
+     200,
+     400
+    ],
+    [
+     148,
+     280
+    ],
+    [
+     128,
+     200
+    ],
+    [
+     105,
+     139.3
+    ]
+   ],
+   "marks": [
+    {
+     "at": [
+      316.2,
+      517.7
+     ],
+     "name": "Tambapanni",
+     "unsure": true
+    },
+    {
+     "at": [
+      105,
+      139.3
+     ],
+     "name": "Sihapura",
+     "unsure": true
+    }
+   ],
+   "claimIds": [
+    "mahavamsa-letter",
+    "dipavamsa-letter"
+   ]
+  },
+  {
+   "id": "farewell",
+   "kind": "scene",
+   "goal": "Sunset",
+   "scene": "farewell",
+   "mood": "golden",
+   "holds": null,
+   "people": {
+    "vijaya": {
+     "x": -54.4,
+     "z": 14.0,
+     "heading": -90
+    },
+    "follower1": {
+     "x": -53.2,
+     "z": 15.6,
+     "heading": -110
+    },
+    "follower2": {
+     "x": -50.6,
+     "z": 12.2,
+     "heading": -80
+    },
+    "follower3": {
+     "x": -51.0,
+     "z": 16.6,
+     "heading": -90
+    },
+    "upatissa": {
+     "x": -52.0,
+     "z": 13.0,
+     "heading": -80
+    },
+    "messenger": null
+   }
+  },
+  {
+   "id": "books",
+   "kind": "card",
+   "goal": "What the books say"
+  }
+ ],
+ "books": [
+  {
+   "title": "The Mahavamsa says",
+   "lines": [
+    {
+     "text": "Vijaya gave up his old, bad ways and ruled in peace for thirty-eight years.",
+     "claimIds": [
+      "mahavamsa-peace"
+     ]
+    },
+    {
+     "text": "He had no son to follow him. He wrote to his brother Sumitta in Sihapura, and died soon after.",
+     "claimIds": [
+      "mahavamsa-letter"
+     ]
+    },
+    {
+     "text": "For one year the ministers ruled. Then Panduvasudeva, the youngest son of Sumitta, came to the island.",
+     "claimIds": [
+      "mahavamsa-successor"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Dipavamsa says",
+   "lines": [
+    {
+     "text": "Vijaya sent a messenger to Sumitta: one of you must come quickly, for I hand this island over to you.",
+     "claimIds": [
+      "dipavamsa-letter"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "We do not know",
+   "lines": [
+    {
+     "text": "If Vijaya really lived, or when. Both books were written many hundreds of years later.",
+     "claimIds": [
+      "traditional-date"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "We made up",
+   "lines": [
+    {
+     "text": "The evening walk, the talks with old friends, the things he kept, the words of the letter, and how the kingdom looks.",
+     "claimIds": []
+    }
+   ]
+  }
+ ],
+ "done": {
+  "title": "The story of King Vijaya is complete",
+  "text": "You walked with him from the ship to the sunset.",
+  "last": "On the kings' road, the page of Panduvasudeva has begun to glow. His story is not built yet."
+ },
+ "next": null
+}
