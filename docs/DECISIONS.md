@@ -83,7 +83,7 @@ Accepted with G12. Each scene and each spoken line is marked `source`, `simplifi
 Accepted with G12. The bodies and most movements are from Quaternius (CC0 1.0). Faces, hair, clothes, places, ship and objects are made by our own Blender scripts. The packs are not kept in the repository. Their addresses and hashes are in `assets-source/manifest.json`, and a test compares every shipped file with that list.
 
 ## G15. No voice until the owner approves one
-Accepted with G12. The old drafts are not used. Every line shows a caption and "Voice not recorded yet". Without a recording the mouth moves for as long as the caption stays. Recordings will be made ahead of time, never during play.
+Replaced by G21 on 31 December 2026. Accepted with G12. The old drafts are not used. Every line shows a caption and "Voice not recorded yet". Without a recording the mouth moves for as long as the caption stays. Recordings will be made ahead of time, never during play.
 
 ## G16. One save for the whole journey
 The save was asked for in G12: one versioned save on the device, with finished parts, checkpoints, books, items, seen scenes and settings. Decided while building, for the owner to confirm: it changes no website progress, because one part is not the whole Vijaya chapter of the website. **This ends the shared progress of G8.** Settings of the earlier game are taken over. Its mission progress is not.
@@ -103,3 +103,10 @@ Decided while building, for the owner to confirm. The outcome of every scene is 
 
 ## G20. New kinds of steps
 Technical choice. Missions stay data: `find`, `order`, `pick`, `turn`, `meet`, `trail`, `post` and `map` were added to the step kinds, and `scripts/build-content.mjs` checks each of them. The chamber under the ground lies far to the east in the forest's own world, so that a scene can cut to it without a second download. Only the nearest three flames are real lights.
+
+## G21. Sinhala voices are made on our own computer
+Decided by the owner, 31 December 2026, who will send corrections later. Every line is spoken by the open SinhalaVITS voices M1, M2 and F2 of Dialog and the University of Moratuwa. They run on the owner's computer, cost nothing, and nothing is sent to a service. Azure is not available to the owner, and Amazon Polly has no Sinhala.
+- **Three voices for twelve speakers.** Pitch and speed make the difference. The narrator is M1, Vijaya M2, lower and slower in Part 5, and Kuveni F2. The guide is F2 too, a little higher.
+- **A recording belongs to exact words.** It is named after the speaker and the Sinhala line. If the line is corrected, the game shows "Voice not recorded yet" and a unit test fails until `tools/audio/say_lines.py` has run again. It only makes what is missing.
+- **Checked by a machine, not by a person.** A speech recogniser writes down each take, and the take nearest to the text is kept. This finds lost or wrong sounds. It says nothing about feeling or natural speech.
+- **Not cleared for release.** The model cards say MPL-2.0, and the maker's news page says "non-commercial initiative". Dialog must be asked before the game is published.

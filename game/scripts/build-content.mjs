@@ -1,10 +1,14 @@
 // Joins each mission with the website's claims and sources, and checks it. Nothing historical is typed twice.
 // Writes public/data/. Runs before every build, test and dev start.
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const web = "../../web/content/fixtures/";
 export const library = { claims: read(`${web}claims.json`), passages: read(`${web}passages.json`), sources: read(`${web}sources.json`), campaign: read(`${web}campaign.json`) };
+/** The recordings made by tools/audio/say_lines.py, named after the speaker's model and the exact Sinhala words. A changed line has no recording until it is made again. */
+const voices = existsSync(new URL("../voices.json", import.meta.url)) ? read("../voices.json") : {};
+export const voiceOf = (model, si) => createHash("sha1").update(`${model}|${si}`).digest("hex").slice(0, 12);
 const kinds = ["scene", "look", "move", "steer", "card", "open", "gather", "use", "help", "reach", "choose", "build", "find", "order", "pick", "turn", "meet", "trail", "post", "map"];
 const marks = ["source", "simplified", "invented"];
 
@@ -30,6 +34,8 @@ export function join(source, lib = library) {
     check(l.who === "narrator" || people.has(l.who), `${where}: unknown speaker ${l.who}`);
     check(l.en?.trim() && l.si?.trim(), `${where}: needs English and Sinhala`);
     check(/[\u0d80-\u0dff]/.test(l.si ?? ""), `${where}: the Sinhala is not Sinhala`);
+    const key = voiceOf(m.people.find((p) => p.id === l.who)?.model ?? l.who, l.si);
+    if (voices[key]) { l.audio = `${key}.m4a`; l.seconds = voices[key].seconds; }
   };
   const place = (p, where) => check(p === null || [p.x, p.z, p.heading].every(Number.isFinite), `${where}: needs x, z and heading`);
 

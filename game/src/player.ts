@@ -112,7 +112,7 @@ export class Person {
       this.body.worldToLocal(this.held.position);
     }
     this.clock += dt;
-    // Blinks take a fifth of a second. The mouth follows no recording yet, only the length of the line.
+    // Blinks take a fifth of a second. The mouth moves while somebody speaks, but does not form the words.
     if (this.clock > this.blinkAt + 0.2) this.blinkAt = this.clock + 1.6 + Math.random() * 3.4;
     const blink = this.clock > this.blinkAt ? Math.sin(((this.clock - this.blinkAt) / 0.2) * Math.PI) : 0;
     const t = this.clock;

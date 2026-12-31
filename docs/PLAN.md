@@ -48,7 +48,7 @@ The ideas for the parts and for later kings are in `VIJAYA_MISSION_PROMPT.md`. T
 | 4. Building a Kingdom | Built |
 | 5. The King's Last Message | Built |
 
-"Built" means that it can be played from start to end and passed the tests in `PROGRESS.md`. Nothing is recorded, and no part is approved yet.
+"Built" means that it can be played from start to end and passed the tests in `PROGRESS.md`. The voices are computer-made drafts, and no part is approved yet.
 
 **Needed from the owner before the next king:** a yes to the look, the voices and the controls, and corrections of the Sinhala.
 

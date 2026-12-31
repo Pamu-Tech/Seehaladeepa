@@ -413,7 +413,7 @@
    ],
    "shots": [
     {
-     "seconds": 6.8,
+     "seconds": 8.4,
      "from": [
       -49.4,
       1.9,
@@ -470,7 +470,7 @@
      "lens": 44
     },
     {
-     "seconds": 12,
+     "seconds": 10.4,
      "from": [
       -40,
       8,
@@ -504,7 +504,7 @@
      "claimIds": []
     },
     {
-     "at": 5.7,
+     "at": 7.3,
      "who": "follower1",
      "si": "අපි හැමෝටම, රජතුමනි.",
      "en": "A home for all of us, my king.",
@@ -513,7 +513,7 @@
      "feel": "smile"
     },
     {
-     "at": 9.4,
+     "at": 11.0,
      "who": "narrator",
      "si": "ඊට ටික කාලෙකට පස්සේ විජය රජතුමා මිය ගියා.",
      "en": "Not long after that, King Vijaya died.",
@@ -523,7 +523,7 @@
      ]
     },
     {
-     "at": 13.5,
+     "at": 15.1,
      "who": "narrator",
      "si": "වැරදි කරපු කුමාරයෙක්, සාමයෙන් රට පාලනය කරපු රජෙක් වුණා කියලා මහාවංශය කියනවා.",
      "en": "The Mahavamsa says that a prince who did wrong became a king who ruled in peace.",
@@ -540,12 +540,12 @@
      "play": "talk"
     },
     {
-     "at": 3.4,
+     "at": 5.6,
      "who": "vijaya",
      "play": "idle"
     },
     {
-     "at": 5.7,
+     "at": 7.3,
      "who": "follower1",
      "play": "talk"
     }

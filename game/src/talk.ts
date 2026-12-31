@@ -23,7 +23,8 @@ export class Talk {
   update(dt: number, speaking = false) {
     if (!this.now) return;
     this.left -= dt * 1000;
-    if (this.left <= 0 && !speaking) this.next();
+    // A recording that never arrives must not stop the story.
+    if (this.left <= 0 && (!speaking || this.left < -10_000)) this.next();
   }
   clear() { this.queue = []; if (this.now) { this.now = null; this.begun(null); } }
 }

@@ -6,7 +6,7 @@ export type Mood = "room" | "voyage" | "storm" | "clear" | "evening" | "dusk" | 
 export type Feel = "smile" | "worry" | "raise";
 
 /** One spoken line. Without `audio` the captions run on the game's clock, and the player is told that the voice is missing. */
-export type Line = { who: string; si: string; en: string; mark: Mark; claimIds: string[]; audio?: string; feel?: Feel };
+export type Line = { who: string; si: string; en: string; mark: Mark; claimIds: string[]; audio?: string; /** How long the recording lasts. */ seconds?: number; feel?: Feel };
 /** One camera move. `on` measures from a person or from the ship (x to its left, z ahead), and not from the world's centre. */
 export type Shot = { seconds: number; from: V3; to?: V3; look: V3; lookTo?: V3; lens?: number; on?: string };
 /** Something that happens at a moment in a scene. A person walks to `to`, plays a movement or turns, or the place reacts to an `event`. `title` writes a name over the picture, in English and Sinhala. */

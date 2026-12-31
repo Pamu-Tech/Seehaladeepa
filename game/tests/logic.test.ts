@@ -16,6 +16,7 @@ const room: MissionFile = json("../public/data/library.json");
 const landing: MissionFile = json("../public/data/vijaya-1.json");
 const [forest, city, villages, last]: MissionFile[] = [2, 3, 4, 5].map((n) => json(`../public/data/vijaya-${n}.json`));
 const all = [room, landing, forest, city, villages, last];
+const lines = (m: MissionFile): Line[] => [...m.scenes.flatMap((s) => s.lines), ...m.steps.flatMap((s) => [...(s.say ?? []), ...(s.after ?? []), ...(s.hint?.line ? [s.hint.line] : []), ...("says" in s ? Object.values(s.says).flat() : []), ...("wrong" in s ? s.wrong : []), ...("caught" in s && s.caught ? [s.caught] : [])]), ...m.things.flatMap((t) => t.card?.after ?? [])];
 const listed: Listed[] = json("../public/data/missions.json").missions;
 
 /** Plays to a step the short way. */
@@ -121,6 +122,9 @@ describe("story scenes", () => {
       expect(lineAt(s, l.at + 0.1)).toBe(l);
     }
   });
+  it("leave every voice the time to finish", () => {
+    for (const s of scenes) for (const [i, l] of s.lines.entries()) expect(l.at + l.seconds!, `${s.id}: ${l.en}`).toBeLessThan((s.lines[i + 1]?.at ?? lengthOf(s)) - 0.15);
+  });
   it("move through every picture in turn", () => {
     for (const s of scenes) {
       expect(shotAt(s, 0)).toMatchObject({ index: 0, share: 0 });
@@ -130,14 +134,20 @@ describe("story scenes", () => {
 });
 
 describe("history", () => {
-  const lines = (m: MissionFile): Line[] => [...m.scenes.flatMap((s) => s.lines), ...m.steps.flatMap((s) => [...(s.say ?? []), ...(s.after ?? []), ...("says" in s ? Object.values(s.says).flat() : []), ...("wrong" in s ? s.wrong : []), ...("caught" in s && s.caught ? [s.caught] : [])]), ...m.things.flatMap((t) => t.card?.after ?? [])];
+  it("lets a line wait for its recording, but not for ever", () => {
+    const talk = new Talk();
+    talk.add([landing.scenes[0].lines[0]]);
+    talk.update(12, true); // The caption alone would be over by now
+    expect(talk.now).not.toBeNull();
+    talk.update(12, true);
+    expect(talk.now).toBeNull();
+  });
   it("marks every line, and names a source for everything that is not invented", () => {
     for (const m of all) for (const l of lines(m)) {
       expect(["source", "simplified", "invented"]).toContain(l.mark);
       if (l.mark !== "invented") expect(l.claimIds.length, l.en).toBeGreaterThan(0);
       for (const c of l.claimIds) expect(m.claims[c], c).toBeDefined();
       expect(l.si).toMatch(/[\u0D80-\u0DFF]/);
-      expect(l.audio, "no recording is approved yet").toBeUndefined();
     }
   });
   it("never cites the Sihalavatthu for Vijaya", () => { expect(JSON.stringify(all.slice(1))).not.toMatch(/s[iī]ha[lḷ]avatthu/i); });
@@ -229,7 +239,7 @@ describe("spoken lines", () => {
   it("wait for a recording that is still running", () => {
     const t = new Talk();
     t.add([line("a")]);
-    t.update(60, true);
+    t.update(10, true);
     expect(t.now?.en).toBe("a");
     t.update(0.1, false);
     expect(t.now).toBeNull();
@@ -271,6 +281,15 @@ describe("shipped files", () => {
       expect(f.sha256, name).toBe(createHash("sha256").update(readFileSync(new URL(name, dir))).digest("hex"));
       for (const k of ["source", "author", "rights"]) expect(a[k], `${name} ${k}`).toBeTruthy();
     }
+  });
+  it("give every line its recording, and nothing else", () => {
+    const voices = json("../voices.json") as Record<string, { bytes: number; sha256: string }>;
+    const folder = new URL("../public/voice/", import.meta.url);
+    const used = new Set(all.flatMap(lines).map((l) => { expect(l.audio, l.si).toBeDefined(); return l.audio!; }));
+    expect(readdirSync(folder).sort()).toEqual([...used].sort());
+    expect(Object.keys(voices).map((k) => `${k}.m4a`).sort()).toEqual([...used].sort());
+    for (const [k, v] of Object.entries(voices)) expect(createHash("sha256").update(readFileSync(new URL(`${k}.m4a`, folder))).digest("hex"), k).toBe(v.sha256);
+    expect(manifest.assets.find((a: { id: string }) => a.id === "sinhala-voice")).toMatchObject({ index: "game/voices.json" });
   });
   it("keep every part under 15 MB", () => {
     const files = file("../src/files.ts").toString();

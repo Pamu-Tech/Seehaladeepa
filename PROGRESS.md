@@ -1,5 +1,28 @@
 # Progress
 
+## 31 December 2026: Sinhala voices for the whole Vijaya chapter
+**Branch:** `feature/mission-vijaya`. Not pushed.
+
+**Works**
+- All 184 different lines of the history room and Parts 1 to 5 are spoken in Sinhala, by three open voices that run on the owner's computer (G21). Together they are 4.3 MB, and each step loads only its own lines.
+- Captions stay as long as the voice speaks. The sea, forest and music get softer. Pausing stops the voice, and it goes on from the same place. Mouths move only while somebody speaks.
+- A changed Sinhala line loses its old voice, and `tools/audio/say_lines.py` makes only the missing ones.
+- The sunset scene of Part 5 gives Vijaya's first line 1.6 seconds more, so that he need not hurry.
+
+**Checks**
+| Check | Result |
+|---|---|
+| A speech recogniser compared every recording with its text | On average 9% of the letters were heard differently. Some of this is the recogniser's own mistakes |
+| Loudness of all files | Between -24.6 and -19.5 LUFS, none clipped |
+| Game: unit tests, types, build | Passed, 38 tests |
+| Game: play tests in Chromium with the Intel chip | All 17 passed, run in groups |
+| Game: the whole chapter in one run, with voices | Passed in 5 and a half minutes, with skipped scenes. No errors |
+| Website: the browser tests that open the game | Passed, 12 tests. The other website tests were not run again |
+
+**Not good enough yet:** four lines were still heard with more than 20% wrong letters: "මේ පොළොවේ පස් රතුයි" (Part 1), "කඳවුරට ලී, කොළ, ලණු එකතු කරන්න" (Part 1), "මෙහෙ! මෙහෙ! අපිට බඩගිනියි!" (Part 2) and "ඒ බෙර සද්දේ එන්නේ කොහෙන්ද?" (Part 3).
+
+**Needs a person:** nobody has listened to the recordings. A Sinhala speaker must judge the pronunciation, the feeling, and whether the characters sound different enough. The voices read evenly and do not act. Dialog must say whether they may be used in a published game.
+
 ## 31 December 2026: Vijaya Parts 2 to 5
 **Branch:** `feature/mission-vijaya`. Not pushed. The whole Vijaya chapter can now be played from "New game" to the last page.
 
@@ -14,7 +37,7 @@
 - Fixed on the way: in the history room, the lines of all four books piled up, and a fast player had to wait for them at the time door.
 
 **Missing or still a placeholder**
-- **No recorded voices.** Every line shows "Voice not recorded yet". Amazon Polly has no Sinhala voice.
+- The voices are computer-made drafts, see the section above.
 - All people, clothes, houses and places are our own invention and have not been approved. Vijaya's clothes do not change when the narrator says that he put on the Yakkha king's clothes, or when he is crowned.
 - Fingers are closed in most movements, and feet slide in a sidestep.
 - The stairs of the hidden chamber are only spoken of. The scene cuts from the door to the room below.
@@ -29,8 +52,6 @@
 | Game: the whole chapter in one run | Passed in 5 and a half minutes, with skipped scenes. No errors |
 | Website: lint, types, build, unit tests | Passed, 60 tests |
 | Website: browser tests | 52 of 53 passed. **Failed: "the story stays smooth on a slow phone".** The slowest reaction took 136 to 520 ms and the limit is 200 ms. With the library files from before this work it took 280 to 424 ms, so these changes are not the cause. The computer was also running other programs. It has to be measured again on a quiet computer |
-
-**Voice samples:** the open voice SinhalaVITS M2 runs on this computer at no cost. Three samples were made for the owner to judge. None is in the game. Its licence note and the words "non-commercial initiative" on the maker's news page do not fit together, so the rights must be cleared first.
 
 **Speed in play** on the owner's computer, Intel UHD Graphics, Chromium, 1280 by 720, five places in Parts 2 to 5, 8 seconds each while turning around
 | Quality | Average fps | Slowest 5% over | Worst frame | Most triangles | Draw calls |

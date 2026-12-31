@@ -388,9 +388,13 @@ const parts = {
       await enter(p, "vijaya-1");
       await p.getByText("My prince, look! Land!").waitFor();
       await p.locator(":lang(si)").first().waitFor();
-      await p.getByText("Voice not recorded yet").waitFor();
+      const voice = () => p.evaluate(() => window.__game.voice());
+      await p.waitForFunction(() => window.__game.voice().time > 0.3); // The recording really plays
+      assert.equal(await p.getByText("Voice not recorded yet").count(), 0);
       await button(p, "Pause");
+      const { time } = await voice();
       await p.waitForTimeout(1500);
+      assert.deepEqual(await voice(), { time, on: false });
       await step(p, "land");
       await button(p, "Continue");
       await step(p, "help");

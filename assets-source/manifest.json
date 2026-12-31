@@ -988,6 +988,21 @@
       "author": "Made by script for this project",
       "reviewer": null,
       "approval": "waiting for the owner"
+    },
+    {
+      "id": "sinhala-voice",
+      "version": 1,
+      "type": "audio",
+      "region": "all",
+      "files": [],
+      "index": "game/voices.json",
+      "source": "tools/audio/say_lines.py, with the open models dialoglk/SinhalaVITS-TTS-M1, M2 and F2 from Hugging Face",
+      "rights": "The model cards say MPL-2.0. The maker's news page calls the project a non-commercial initiative. What this means for a public release is not cleared.",
+      "claimIds": [],
+      "reconstruction": "Computer-made modern Sinhala. It does not show how anyone spoke in the past.",
+      "author": "Made on the owner's computer with the voices of Dialog Axiata and the Dialog-UoM Research Lab",
+      "reviewer": null,
+      "approval": "draft, not for public release. A Sinhala speaker must review the words and the pronunciation."
     }
   ],
   "packs": [

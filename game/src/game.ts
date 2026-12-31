@@ -132,6 +132,7 @@ export class Game {
         helm: () => this.region.helm(),
         drawn: () => this.view.drawn,
         near: () => this.near,
+        voice: () => ({ time: this.sound.voiceTime, on: this.sound.speaking }),
         region: this.region,
         todo: () => this.targets().map((t) => ({ id: t.id, x: t.at.x, z: t.at.z, reach: t.reach })),
         /** Lets the story run on without waiting, in steps of a tenth of a second. */
@@ -193,6 +194,7 @@ export class Game {
 
     if (cut || this.m.region === "library") this.region.settle(s.id, this.past);
     this.region.passed(this.past);
+    this.sound.warm([...JSON.stringify([s, this.m.scenes.find((x) => s.kind === "scene" && x.id === s.scene)]).matchAll(/"audio":"([^"]+)"/g)].map((x) => x[1]));
     const mood = rules.moodAt(this.m, s.id);
     this.region.mood(mood, cut);
     this.sound.mood(mood);
@@ -389,7 +391,7 @@ export class Game {
     if (free) this.player.move(dt, !!this.busy || !!this.glance);
     if (this.busy && (this.busy.left -= dt) <= 0) { const { then } = this.busy; this.busy = null; then(); if (this.off.signal.aborted) return; }
     if (this.busy) this.player.play(this.busy.clip);
-    this.crowd.update(dt, free ? this.m.player : null, line?.who ?? null, line?.feel ?? null, c.position, this.forward);
+    this.crowd.update(dt, free ? this.m.player : null, line && (!line.audio || this.sound.speaking) ? line.who : null, line?.feel ?? null, c.position, this.forward);
 
     if (this.story) {
       const { story } = this;

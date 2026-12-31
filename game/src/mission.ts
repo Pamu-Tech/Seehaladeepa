@@ -99,10 +99,10 @@ export function shotAt(s: Scene, t: number): { shot: Shot; share: number; index:
   }
   throw new Error(`${s.id} has no shots`);
 }
-/** A line stays until the next one begins, or as long as it takes to read. */
+/** A line stays until the next one begins, or as long as it takes to read and to say. */
 export function lineAt(s: Scene, t: number): Line | null {
   const i = s.lines.findLastIndex((l) => t >= l.at);
   if (i < 0) return null;
-  const until = Math.min(s.lines[i + 1]?.at ?? lengthOf(s), s.lines[i].at + readingTime(s.lines[i]) / 1000 + 2.5);
+  const until = Math.min(s.lines[i + 1]?.at ?? lengthOf(s), s.lines[i].at + Math.max(readingTime(s.lines[i]) / 1000 + 2.5, (s.lines[i].seconds ?? 0) + 0.5));
   return t < until - 0.15 ? s.lines[i] : null;
 }

@@ -12,6 +12,7 @@ export class Sound {
   private readonly around = this.ctx.createGain();
   private readonly beds = new Map<string, Bed>();
   private readonly player = new Audio();
+  private readonly warmed = new Set<string>();
   private stopped = false;
   private volume = 0.8;
   private muted = false;
@@ -117,10 +118,13 @@ export class Sound {
     this.player.pause();
     this.player.removeAttribute("src");
     if (!file) return;
-    this.player.src = `${this.base}assets/${file}`;
+    this.player.src = `${this.base}voice/${file}`;
     this.player.play().catch((e) => console.warn("The voice did not play, so the captions run on their own", e));
   }
-  get speaking() { return !!this.player.src && !this.player.paused && !this.player.ended; }
+  get speaking() { return !!this.player.src && !this.player.paused && !this.player.ended && !this.player.error; }
+  get voiceTime() { return this.player.currentTime; }
+  /** Fetches the next recordings, so that a voice starts together with its caption. A failure only means a later start. */
+  warm(files: string[]) { for (const f of files) if (!this.warmed.has(f)) { this.warmed.add(f); void fetch(`${this.base}voice/${f}`).then((r) => r.arrayBuffer()).catch(() => this.warmed.delete(f)); } }
 
   effect(e: Effect) {
     if (this.muted || !this.volume || this.stopped) return;
