@@ -348,7 +348,7 @@
    ],
    "shots": [
     {
-     "seconds": 6.6,
+     "seconds": 7.8,
      "from": [
       6.6,
       6.4,
@@ -428,15 +428,15 @@
     {
      "at": 0.8,
      "who": "narrator",
-     "si": "මහාවංශය මේ අයට කියන්නේ යක්ඛ කියලා. අපි පෙන්නන්නේ ගෙවල් දොරවල් තියෙන මිනිස්සු විදියට.",
-     "en": "The Mahavamsa calls them Yakkhas. We show them as people with homes and families.",
+     "si": "මහාවංශයේ මේ අයව හඳුන්වන්නේ යක්ඛ කියලා. මෙතන අපිට පේන්නේ ගෙවල් දොරවල්, පවුල් තියෙන මිනිස්සු.",
+     "en": "The Mahavamsa calls them Yakkhas. Here we see people with homes and families.",
      "mark": "simplified",
      "claimIds": [
       "mahavamsa-city"
      ]
     },
     {
-     "at": 7.6,
+     "at": 8.8,
      "who": "kuveni",
      "si": "මම හැදුණෙත් මේ එළි මැද.",
      "en": "I grew up among these lights.",
@@ -445,7 +445,7 @@
      "feel": "worry"
     },
     {
-     "at": 11.2,
+     "at": 12.4,
      "who": "vijaya",
      "si": "වෙන විදියක් නැද්ද?",
      "en": "Is there no other way?",
@@ -454,7 +454,7 @@
      "feel": "worry"
     },
     {
-     "at": 14.4,
+     "at": 15.6,
      "who": "kuveni",
      "si": "අද රෑම වෙන්න ඕනේ. මගේ හඬ ඇහෙනකොට එන්න.",
      "en": "It must be tonight. When you hear my voice, come.",
@@ -470,7 +470,7 @@
      "mood": "feast"
     },
     {
-     "at": 7.6,
+     "at": 8.8,
      "who": "kuveni",
      "play": "point"
     }
@@ -611,7 +611,7 @@
     {
      "at": 9.3,
      "who": "narrator",
-     "si": "මහාවංශය කියනවා, විජය ඒ හඬ පස්සේ ගිහින් යක්ඛයන්ට පහර දුන්නා කියලා.",
+     "si": "විජය ඒ හඬ පස්සේ ගිහින් යක්ඛයන්ට පහර දුන්නා කියලා මහාවංශයේ සඳහන් වෙනවා.",
      "en": "The Mahavamsa says that Vijaya followed her voice and attacked the Yakkhas.",
      "mark": "source",
      "claimIds": [
@@ -879,7 +879,7 @@
     {
      "at": 0.8,
      "who": "narrator",
-     "si": "යක්ඛ රජුගේ ඇඳුම් විජය ඇඳගත්තා කියලා මහාවංශයේ තියෙනවා.",
+     "si": "යක්ඛ රජුගේ ඇඳුම් විජය ඇඳගත්තා කියලා මහාවංශයේ සඳහන් වෙනවා.",
      "en": "The Mahavamsa says that Vijaya put on the clothes of the Yakkha king.",
      "mark": "source",
      "claimIds": [

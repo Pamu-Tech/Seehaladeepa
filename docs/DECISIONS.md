@@ -104,9 +104,18 @@ Decided while building, for the owner to confirm. The outcome of every scene is 
 ## G20. New kinds of steps
 Technical choice. Missions stay data: `find`, `order`, `pick`, `turn`, `meet`, `trail`, `post` and `map` were added to the step kinds, and `scripts/build-content.mjs` checks each of them. The chamber under the ground lies far to the east in the forest's own world, so that a scene can cut to it without a second download. Only the nearest three flames are real lights.
 
-## G21. Sinhala voices are made on our own computer
+## G21. Sinhala voices are made on our own computer (replaced by G22)
 Decided by the owner, 31 December 2026, who will send corrections later. Every line is spoken by the open SinhalaVITS voices M1, M2 and F2 of Dialog and the University of Moratuwa. They run on the owner's computer, cost nothing, and nothing is sent to a service. Azure is not available to the owner, and Amazon Polly has no Sinhala.
 - **Three voices for twelve speakers.** Pitch and speed make the difference. The narrator is M1, Vijaya M2, lower and slower in Part 5, and Kuveni F2. The guide is F2 too, a little higher.
 - **A recording belongs to exact words.** It is named after the speaker and the Sinhala line. If the line is corrected, the game shows "Voice not recorded yet" and a unit test fails until `tools/audio/say_lines.py` has run again. It only makes what is missing.
 - **Checked by a machine, not by a person.** A speech recogniser writes down each take, and the take nearest to the text is kept. This finds lost or wrong sounds. It says nothing about feeling or natural speech.
 - **Not cleared for release.** The model cards say MPL-2.0, and the maker's news page says "non-commercial initiative". Dialog must be asked before the game is published.
+
+## G22. ElevenLabs voices, and a script that does not compare books
+Decided by the owner, 31 December 2026, after listening to the voices of G21, which mispronounced many words. The owner heard samples and chose three voices, and agreed to use the credits of the ElevenLabs plan they already pay for.
+- **Chosen by the owner:** the narrator is Pavan M (deep), Vijaya is Viraj, Kuveni is Vennila.
+- **Chosen by us, not yet heard by the owner:** the guide is Ana, Upatissa is Niraj, the holy man is Sanjay, the messenger is Krishna, and the followers are Kavish, Bunty, Raju, Manav and Amit Gupta. In Part 5 Vijaya is still Viraj, asked to speak slowly and with an older voice.
+- **None of them is a Sinhala voice.** ElevenLabs lists them as voices for Hindi, Tamil or Indian English. The model reads Sinhala with them.
+- **How it is made:** each speaker's lines are read in long recordings, two takes each. `tools/audio/cut_lines.py` cuts them, compares every line with its text and keeps the better take. The game still plays finished files only and calls no service.
+- **The script:** a line names the one book it comes from ("...කියලා මහාවංශයේ සඳහන් වෙනවා"). It does not say that something is in both books or compare them. In the history room each book gets a short introduction only, without what it tells about Vijaya or Kuveni. The sources stay on the evidence cards and in the library.
+- **Before a release:** read the ElevenLabs terms for publishing, and let a Sinhala speaker listen to every line.

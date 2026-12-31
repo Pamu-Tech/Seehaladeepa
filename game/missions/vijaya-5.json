@@ -186,7 +186,7 @@
    ],
    "shots": [
     {
-     "seconds": 7,
+     "seconds": 8,
      "from": [
       -50,
       14,
@@ -247,7 +247,7 @@
     {
      "at": 0.8,
      "who": "narrator",
-     "si": "අවුරුදු ගොඩක් ගියා. විජය තමන්ගේ පරණ නරක ගති අතහැරියා කියලා මහාවංශය කියනවා.",
+     "si": "අවුරුදු ගොඩක් ගියා. විජය තමන්ගේ පරණ නරක ගති අතහැරියා කියලා මහාවංශයේ සඳහන් වෙනවා.",
      "en": "Many years passed. The Mahavamsa says that Vijaya gave up his old, bad ways.",
      "mark": "source",
      "claimIds": [
@@ -255,7 +255,7 @@
      ]
     },
     {
-     "at": 7.3,
+     "at": 8.3,
      "who": "narrator",
      "si": "අවුරුදු තිස් අටක් එයා සාමයෙන් රට පාලනය කළා.",
      "en": "For thirty-eight years he ruled the land in peace.",
@@ -265,7 +265,7 @@
      ]
     },
     {
-     "at": 12.2,
+     "at": 13.2,
      "who": "vijaya",
      "si": "හවසට ඇවිදින්න යමු. මගේ පරණ යාළුවෝ බලන්න ඕනේ.",
      "en": "Let me take an evening walk. I want to see my old friends.",
@@ -283,7 +283,7 @@
      ]
     },
     {
-     "at": 7.3,
+     "at": 8.3,
      "event": "untitle"
     }
    ]
@@ -525,7 +525,7 @@
     {
      "at": 15.1,
      "who": "narrator",
-     "si": "වැරදි කරපු කුමාරයෙක්, සාමයෙන් රට පාලනය කරපු රජෙක් වුණා කියලා මහාවංශය කියනවා.",
+     "si": "වැරදි කරපු කුමාරයෙක්, සාමයෙන් රට පාලනය කරපු රජෙක් වුණා කියලා මහාවංශයේ සඳහන් වෙනවා.",
      "en": "The Mahavamsa says that a prince who did wrong became a king who ruled in peace.",
      "mark": "source",
      "claimIds": [
@@ -713,13 +713,6 @@
       "mark": "invented",
       "claimIds": [],
       "feel": "worry"
-     },
-     {
-      "who": "narrator",
-      "si": "විජයට දුක හිතුණාද කියලා පොත්වල නෑ. මේක අපි හිතපු දෙයක්.",
-      "en": "The books do not say if Vijaya was sorry. We imagined this.",
-      "mark": "invented",
-      "claimIds": []
      }
     ],
     "garland": [
@@ -992,7 +985,7 @@
    "title": "We do not know",
    "lines": [
     {
-     "text": "If Vijaya really lived, or when. Both books were written many hundreds of years later.",
+     "text": "If Vijaya really lived, or when. The books we have were written many hundreds of years later.",
      "claimIds": [
       "traditional-date"
      ]

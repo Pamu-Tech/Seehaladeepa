@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const web = "../../web/content/fixtures/";
 export const library = { claims: read(`${web}claims.json`), passages: read(`${web}passages.json`), sources: read(`${web}sources.json`), campaign: read(`${web}campaign.json`) };
-/** The recordings made by tools/audio/say_lines.py, named after the speaker's model and the exact Sinhala words. A changed line has no recording until it is made again. */
+/** The recordings made by tools/audio/cut_lines.py, named after the speaker's model and the exact Sinhala words. A changed line has no recording until it is recorded again. */
 const voices = existsSync(new URL("../voices.json", import.meta.url)) ? read("../voices.json") : {};
 export const voiceOf = (model, si) => createHash("sha1").update(`${model}|${si}`).digest("hex").slice(0, 12);
 const kinds = ["scene", "look", "move", "steer", "card", "open", "gather", "use", "help", "reach", "choose", "build", "find", "order", "pick", "turn", "meet", "trail", "post", "map"];

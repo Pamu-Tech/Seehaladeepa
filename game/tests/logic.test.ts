@@ -162,7 +162,7 @@ describe("history", () => {
       "විජයට බලය ලැබුණා. ඒත් එදා රෑ බොහෝ අයට ජීවිත අහිමි වුණා. | Vijaya gained power. But many people lost their lives that night.",
       "විජයට උදව් කරපු කුවේණියට යන්න සිද්ධ වුණා. මේක කතාවේ දුක්බරම කොටසක්. | Kuveni, who had helped Vijaya, had to leave. This is one of the saddest parts of the story.",
       "මට දැන් වයසයි. මේ රට බලාගන්න කෙනෙක් ඕනේ. මගේ සහෝදරයාට පණිවිඩයක් යවන්න. | I am old now. Someone must care for this land. Send a message to my brother.",
-      "වැරදි කරපු කුමාරයෙක්, සාමයෙන් රට පාලනය කරපු රජෙක් වුණා කියලා මහාවංශය කියනවා. | The Mahavamsa says that a prince who did wrong became a king who ruled in peace.",
+      "වැරදි කරපු කුමාරයෙක්, සාමයෙන් රට පාලනය කරපු රජෙක් වුණා කියලා මහාවංශයේ සඳහන් වෙනවා. | The Mahavamsa says that a prince who did wrong became a king who ruled in peace.",
     ]) expect(said).toContain(l);
   });
   it("leaves the cave out of the game", () => { expect(JSON.stringify([listed, all])).not.toMatch(/fa-?hien/i); });

@@ -52,20 +52,19 @@
    "card": {
     "title": "Dipavamsa",
     "kind": "A chronicle in Pali, from about the 4th to early 5th century CE",
-    "tells": "It tells of Vijaya's exile, his voyage, the landing, the first towns, his reign of 38 years, and his message to his brother Sumitta.",
-    "note": "It does not mention Kuveni.",
+    "tells": "An ancient chronicle about the early kings of Lanka.",
+    "note": "",
     "claimIds": [
-     "dipavamsa-date",
-     "dipavamsa-silence"
+     "dipavamsa-date"
     ],
     "after": [
      {
       "who": "guide",
-      "si": "මේ දීපවංශය. විජයගේ කතාව කියන පරණ පොතක්. හැබැයි මේකේ කුවේණි ගැන නෑ.",
-      "en": "This is the Dipavamsa, an old book that tells Vijaya's story. But it does not mention Kuveni.",
+      "si": "මේ දීපවංශය. ලංකාවේ පරණ රජවරු ගැන කියවෙන පැරණි වංශකතාවක්.",
+      "en": "This is the Dipavamsa, an ancient chronicle about the early kings of Lanka.",
       "mark": "source",
       "claimIds": [
-       "dipavamsa-silence"
+       "dipavamsa-date"
       ]
      }
     ]
@@ -83,20 +82,19 @@
    "card": {
     "title": "Mahavamsa",
     "kind": "A chronicle in Pali, from about the 5th to 6th century CE",
-    "tells": "Most of our story comes from it. This is also where we meet Kuveni.",
-    "note": "It does not prove that the events happened. It was written hundreds of years later.",
+    "tells": "A great chronicle that tells the story of the kings of Lanka.",
+    "note": "",
     "claimIds": [
-     "mahavamsa-date",
-     "kuvanna-meeting"
+     "mahavamsa-date"
     ],
     "after": [
      {
       "who": "guide",
-      "si": "මේ මහාවංශය. අපේ කතාවේ වැඩි කොටසක් එන්නේ මේකෙන්. කුවේණි අපිට හම්බවෙන්නෙත් මේකේ.",
-      "en": "This is the Mahavamsa. Most of our story comes from it. This is also where we meet Kuveni.",
+      "si": "මේ මහාවංශය. ලංකාවේ රජවරුන්ගේ කතාව කියන ලොකු වංශකතාවක්.",
+      "en": "This is the Mahavamsa, a great chronicle that tells the story of the kings of Lanka.",
       "mark": "source",
       "claimIds": [
-       "kuvanna-meeting"
+       "mahavamsa-date"
       ]
      }
     ]
@@ -114,31 +112,21 @@
    "card": {
     "title": "Vamsatthappakasini",
     "kind": "A later commentary in Pali. Its date still needs review",
-    "tells": "It explains difficult words in the Mahavamsa, and speaks of a place under the ground.",
-    "note": "It explains another book, so it is not a separate witness.",
+    "tells": "A book that explains the Mahavamsa.",
+    "note": "",
     "claimIds": [
      "commentary-chamber"
     ],
     "after": [
      {
       "who": "guide",
-      "si": "මේ වංසත්ථප්පකාසිනී. නම දිගයි නේද? මේකෙන් මහාවංශයේ අමාරු වචන තේරුම් කරලා දෙනවා.",
-      "en": "This is the Vamsatthappakasini. A long name, isn't it? It explains the difficult words in the Mahavamsa.",
+      "si": "මේ වංසත්ථප්පකාසිනී. නම දිගයි නේද? මේක මහාවංශය තේරුම් කරලා දෙන පොතක්.",
+      "en": "This is the Vamsatthappakasini. A long name, isn't it? It is a book that explains the Mahavamsa.",
       "mark": "source",
       "claimIds": [
        "commentary-chamber"
       ],
       "feel": "smile"
-     },
-     {
-      "who": "guide",
-      "si": "පොළොව යට තැනක් ගැනත් මේකේ කියනවා. ඒක මතක තියාගන්න!",
-      "en": "It also speaks of a place under the ground. Remember that!",
-      "mark": "source",
-      "claimIds": [
-       "commentary-chamber"
-      ],
-      "feel": "raise"
      }
     ]
    }
@@ -155,16 +143,16 @@
    "card": {
     "title": "Sihalavatthu",
     "kind": "A collection of old Buddhist stories. Its date still needs review",
-    "tells": "It keeps old stories. We will need it for later kings.",
-    "note": "We found no story about Vijaya in it, so we never use it for him.",
+    "tells": "A collection of old Buddhist stories.",
+    "note": "",
     "claimIds": [
      "sihalavatthu-no-vijaya"
     ],
     "after": [
      {
       "who": "guide",
-      "si": "මේ සීහළවත්ථු. පරණ කතා එකතුවක්. මේකේ විජයගේ කතාවක් අපිට හම්බවුණේ නෑ. මේක පස්සේ රජවරුන්ට ඕන වෙයි.",
-      "en": "This is the Sihalavatthu, a collection of old stories. We found no Vijaya story in it. We will need it for later kings.",
+      "si": "මේ සීහළවත්ථු. පරණ බෞද්ධ කතා එකතුවක්.",
+      "en": "This is the Sihalavatthu, a collection of old Buddhist stories.",
       "mark": "source",
       "claimIds": [
        "sihalavatthu-no-vijaya"
@@ -474,17 +462,6 @@
      "mark": "invented",
      "claimIds": [],
      "feel": "smile"
-    }
-   ],
-   "after": [
-    {
-     "who": "guide",
-     "si": "මේ පොත් ලියලා තියෙන්නේ විජය කුමාරයාගේ කාලෙට අවුරුදු සිය ගණනකට පස්සේ. ඒ නිසා අපි කතාව අහලා, පොත් සසඳලා බලමු.",
-     "en": "These books were written hundreds of years after Prince Vijaya's time. So let's hear the story and compare the books.",
-     "mark": "source",
-     "claimIds": [
-      "writing-gap"
-     ]
     }
    ],
    "hint": {

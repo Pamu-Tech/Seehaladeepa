@@ -68,7 +68,7 @@ function front() {
   if (matchMedia("(hover: none) and (pointer: coarse)").matches) el(s, "p", "The 3D game needs a keyboard. On a phone, choose a mission and read it instead.", "note");
   if (!store.working) el(s, "p", "This browser does not let the game save. You can play, but your place is lost when you close the page.", "note");
   if (store.damaged) { store.damaged = false; el(s, "p", "Your old save could not be read, so the journey starts again.", "note"); }
-  el(s, "p", "Work in progress. The people and places are drawn by us from old stories, the voices are computer-made drafts, and no historian or Sinhala speaker has reviewed the text.", "small");
+  el(s, "p", "Work in progress. The people and places are drawn by us from old stories, the voices are computer-made, and no historian or Sinhala speaker has reviewed the text.", "small");
 }
 
 function kingMap() {
@@ -261,7 +261,7 @@ async function read(m: Listed) {
     if (step.kind === "card") continue;
     el(s, "h2", step.goal);
     step.say?.forEach(say);
-    if (step.kind === "open") for (const id of step.things) { const c = f.things.find((t) => t.id === id)!.card!; el(s, "h3", c.title); for (const t of [c.kind, c.tells, c.note]) el(s, "p", t); sources(s, f.claims, c.claimIds); }
+    if (step.kind === "open") for (const id of step.things) { const c = f.things.find((t) => t.id === id)!.card!; el(s, "h3", c.title); for (const t of [c.kind, c.tells, c.note]) if (t) el(s, "p", t); sources(s, f.claims, c.claimIds); }
     if ("says" in step) for (const lines of Object.values(step.says)) lines.forEach(say);
     if ("wrong" in step) step.wrong.forEach(say);
     if ("caught" in step && step.caught) say(step.caught);

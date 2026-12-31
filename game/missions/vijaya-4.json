@@ -216,21 +216,11 @@
     "title": "The Mahavamsa",
     "kind": "Palm-leaf book, as we imagine it",
     "tells": "Anuradha, Upatissa and three other ministers founded the villages. It names Anuradhagama, Upatissagama, Ujjeni, Uruvela and Vijita.",
-    "note": "It tells us about two rivers, but nothing about the houses.",
+    "note": "It does not describe the houses.",
     "claimIds": [
      "mahavamsa-towns"
     ],
-    "after": [
-     {
-      "who": "vijaya",
-      "si": "ගම් පහ. ඇමතිවරු පස් දෙනෙක්.",
-      "en": "Five villages, and five ministers.",
-      "mark": "source",
-      "claimIds": [
-       "mahavamsa-towns"
-      ]
-     }
-    ]
+    "after": []
    }
   },
   {
@@ -247,22 +237,11 @@
     "title": "The Dipavamsa",
     "kind": "Palm-leaf book, as we imagine it",
     "tells": "Vijita founded two places, Vijita and Uruvela. Accutagami founded Ujjeni. The minister named after the stars Anuradha founded Anuradhapura.",
-    "note": "The older book agrees on many names, but not on who built what.",
+    "note": "These are the names as this book gives them.",
     "claimIds": [
      "dipavamsa-towns"
     ],
-    "after": [
-     {
-      "who": "vijaya",
-      "si": "නම් එකයි. ඒත් හදපු අය වෙනස්.",
-      "en": "The names are the same. But the builders are different.",
-      "mark": "source",
-      "claimIds": [
-       "mahavamsa-towns",
-       "dipavamsa-towns"
-      ]
-     }
-    ]
+    "after": []
    }
   },
   {
@@ -410,7 +389,7 @@
     {
      "at": 0.8,
      "who": "narrator",
-     "si": "දවස් කීපයකට පස්සේ විජය තම්බපණ්ණි නගරය හැදුවා කියලා මහාවංශය කියනවා.",
+     "si": "දවස් කීපයකට පස්සේ විජය තම්බපණ්ණි නගරය හැදුවා කියලා මහාවංශයේ සඳහන් වෙනවා.",
      "en": "A few days later, the Mahavamsa says, Vijaya founded the town of Tambapanni.",
      "mark": "source",
      "claimIds": [
@@ -584,8 +563,8 @@
     {
      "at": 6.7,
      "who": "narrator",
-     "si": "පොත් දෙකෙන්ම කියන්නේ මේවායේ නම්.",
-     "en": "The old books give us their names.",
+     "si": "මේ ගම්වල නම් මහාවංශයේ සඳහන් වෙනවා.",
+     "en": "The Mahavamsa gives the names of these villages.",
      "mark": "source",
      "claimIds": [
       "mahavamsa-towns",
@@ -595,8 +574,8 @@
     {
      "at": 10.6,
      "who": "narrator",
-     "si": "ගෙවල් පෙනුණු විදිය පොත්වල නෑ. මේ පෙන්නන්නේ අපි හිතලා හදපු දේවල්.",
-     "en": "The books do not say how the houses looked. What you see here is imagined.",
+     "si": "මේ ගෙවල් අපි හිතලා හදපු ඒවා.",
+     "en": "These houses are imagined.",
      "mark": "invented",
      "claimIds": []
     }
@@ -899,7 +878,7 @@
     {
      "at": 0.8,
      "who": "narrator",
-     "si": "පඬි රජුගේ දුව එනවා කියලා ආරංචි වුණාම, විජය කුවේණිට යන්න කිව්වා කියලා මහාවංශය කියනවා.",
+     "si": "පඬි රජුගේ දුව එනවා කියලා ආරංචි වුණාම, විජය කුවේණිට යන්න කිව්වා කියලා මහාවංශයේ සඳහන් වෙනවා.",
      "en": "When news came that the princess was on her way, the Mahavamsa says, Vijaya told Kuveni to go.",
      "mark": "source",
      "claimIds": [
@@ -1091,7 +1070,7 @@
     {
      "at": 0.8,
      "who": "narrator",
-     "si": "ලොකු උත්සවයක් කරලා ඇමතිවරු විජයව රජ කළා කියලා මහාවංශය කියනවා.",
+     "si": "ලොකු උත්සවයක් කරලා ඇමතිවරු විජයව රජ කළා කියලා මහාවංශයේ සඳහන් වෙනවා.",
      "en": "The Mahavamsa says that the ministers made Vijaya king with a great festival.",
      "mark": "source",
      "claimIds": [
@@ -1101,8 +1080,8 @@
     {
      "at": 7.4,
      "who": "narrator",
-     "si": "පඬි රජුගේ දුව බිසව වුණා. පොතේ ඇගේ නම නෑ.",
-     "en": "The daughter of the Pandu king became queen. The chapter does not give her name.",
+     "si": "පඬි රජුගේ දුව බිසව වුණා.",
+     "en": "The daughter of the Pandu king became queen.",
      "mark": "source",
      "claimIds": [
       "mahavamsa-consecration"
@@ -1708,7 +1687,7 @@
      },
      {
       "who": "narrator",
-      "si": "කුවේණි ආපහු ගියේ යක්ඛ නගරයට. එහේදී ඇයව මරා දැම්මා කියලා මහාවංශය කියනවා.",
+      "si": "කුවේණි ආපහු ගියේ යක්ඛ නගරයට. එහේදී ඇයව මරා දැම්මා කියලා මහාවංශයේ සඳහන් වෙනවා.",
       "en": "Kuveni went back to the Yakkha city. The Mahavamsa says that she was killed there.",
       "mark": "source",
       "claimIds": [

@@ -77,7 +77,7 @@
   {
    "id": "red-earth",
    "name": "Red earth",
-   "text": "Both books say that red earth coloured the men's hands, and gave Tambapanni its name.",
+   "text": "The Mahavamsa and the Dipavamsa say that red earth coloured the men's hands, and gave Tambapanni its name.",
    "mark": "source",
    "claimIds": [
     "mahavamsa-red-hands",
@@ -519,8 +519,8 @@
     {
      "at": 9,
      "who": "narrator",
-     "si": "ඒ රතු පස් නිසා, මේ තැනට තම්බපණ්ණි කියලා නම ලැබුණා. පොත් දෙකම ඒක කියනවා.",
-     "en": "Because of that red earth, this place was named Tambapanni. Both books say so.",
+     "si": "ඒ රතු පස් නිසා, මේ තැනට තම්බපණ්ණි කියලා නම ලැබුණා කියලා මහාවංශයේ සඳහන් වෙනවා.",
+     "en": "The Mahavamsa says that this place was named Tambapanni because of that red earth.",
      "mark": "source",
      "claimIds": [
       "mahavamsa-red-hands",
@@ -714,7 +714,7 @@
     {
      "at": 21.6,
      "who": "narrator",
-     "si": "මේ තාපසයා, ලංකාව රකින දෙවි කෙනෙක් කියලා මහාවංශය කියනවා.",
+     "si": "මේ තාපසයා, ලංකාව රකින දෙවි කෙනෙක් කියලා මහාවංශයේ සඳහන් වෙනවා.",
      "en": "The Mahavamsa says that this holy man was a god who guards Lanka.",
      "mark": "source",
      "claimIds": [
@@ -1059,7 +1059,7 @@
     },
     {
      "who": "narrator",
-     "si": "සැර හුළඟකට නැව පාර වැරදුණා කියලා දීපවංශය කියනවා.",
+     "si": "සැර හුළඟකට නැව පාර වැරදුණා කියලා දීපවංශයේ සඳහන් වෙනවා.",
      "en": "The Dipavamsa says that a strong wind blew the ship off its way.",
      "mark": "source",
      "claimIds": [
@@ -1554,7 +1554,7 @@
  ],
  "books": [
   {
-   "title": "Both books say",
+   "title": "The books say",
    "lines": [
     {
      "text": "Vijaya was sent away for bad conduct. The people had complained to the king.",

@@ -654,7 +654,7 @@ export class Game {
     this.panel.show(c.title, (d, close) => {
       el(d, "p", c.kind, "kind");
       el(d, "p", c.tells);
-      el(d, "p", c.note, "note");
+      if (c.note) el(d, "p", c.note, "note");
       sources(d, this.m.claims, c.claimIds);
       button(d, "Close the book", close, "main");
     }, () => {

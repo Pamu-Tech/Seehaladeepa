@@ -646,8 +646,8 @@
     {
      "at": 5.8,
      "who": "narrator",
-     "si": "මහාවංශයෙත් මේක කියනවා. පොකුණෙන් එළියට ආපු අඩි පාරක් තිබුණේ නෑ.",
-     "en": "The Mahavamsa tells this too. No footprint came out of the pond.",
+     "si": "පොකුණෙන් එළියට ආපු අඩි පාරක් තිබුණේ නෑ කියලා මහාවංශයේ සඳහන් වෙනවා.",
+     "en": "The Mahavamsa says that no footprint came out of the pond.",
      "mark": "source",
      "claimIds": [
       "mahavamsa-footsteps"
@@ -763,8 +763,8 @@
     {
      "at": 5.4,
      "who": "narrator",
-     "si": "මහාවංශය ගැන පරණ විස්තරයක් කියනවා, මේක පොළොව යට කාමරයක් කියලා.",
-     "en": "An old explanation of the Mahavamsa says that this was a room under the ground.",
+     "si": "මේක පොළොව යට කාමරයක් කියලා වංසත්ථප්පකාසිනියේ සඳහන් වෙනවා.",
+     "en": "The Vamsatthappakasini says that this was a room under the ground.",
      "mark": "source",
      "claimIds": [
       "commentary-chamber"
@@ -1088,8 +1088,8 @@
     {
      "at": 7.3,
      "who": "narrator",
-     "si": "මහාවංශය මෙතන තොණ්ඩුවක් ගැනයි කඩුවක් ගැනයි කියනවා. අපි පෙන්නන්නේ කතාව විතරයි.",
-     "en": "The Mahavamsa speaks of a noose and a sword here. We show only the talk.",
+     "si": "මෙතනදී තොණ්ඩුවක් ගැනයි කඩුවක් ගැනයි මහාවංශයේ සඳහන් වෙනවා.",
+     "en": "The Mahavamsa speaks of a noose and a sword here.",
      "mark": "source",
      "claimIds": [
       "mahavamsa-oath"
@@ -1447,7 +1447,7 @@
     {
      "at": 8.5,
      "who": "narrator",
-     "si": "මහාවංශය කියනවා, එදා ඉඳන් කුවේණියි විජයයි එකට හිටියා කියලා.",
+     "si": "එදා ඉඳන් කුවේණියි විජයයි එකට හිටියා කියලා මහාවංශයේ සඳහන් වෙනවා.",
      "en": "The Mahavamsa says that Kuveni and Vijaya stayed together from that day.",
      "mark": "source",
      "claimIds": [
