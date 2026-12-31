@@ -30,7 +30,7 @@ Draft order from the owner. Check it against the sources before building each mi
 | Group | Missions |
 |---|---|
 | The first kings | Vijaya (with Kuveni, five parts), Panduvasudeva |
-| Anuradhapura | Pandukabhaya, Mutasiva, Devanampiyatissa, Elara and Dutugemunu (with Kavantissa), Saddhatissa, Valagamba, Mahasena, Dhatusena and Kashyapa (Sigiriya) |
+| Anuradhapura | Pandukabhaya, Mutasiva, Devanampiyatissa, Dutugemunu (with Kavantissa), Saddhatissa, Valagamba, Mahasena, Dhatusena and Kashyapa (Sigiriya) |
 | Polonnaruwa | Vijayabahu I, Parakramabahu I, Nissanka Malla |
 | Later kingdoms, side by side | Jaffna, Kotte, Sitawaka, Kandy. The rulers are not chosen yet |
 

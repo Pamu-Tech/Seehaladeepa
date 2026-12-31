@@ -90,3 +90,6 @@ The save was asked for in G12: one versioned save on the device, with finished p
 
 ## G17. Plant positions are sent as pictures
 Technical choice, 31 December 2026, after measuring. On the owner's Intel chip every change to a list of plant positions stopped the picture for 0.1 to 0.4 seconds, each time the camera had moved 3 metres. Sending the same numbers as a small picture (a data texture) removed every stop. The code is `Copies` in `game/src/outdoors.ts`.
+
+## G18. Elara is not on the kings' road
+Asked for by the owner on 31 December 2026. **It replaces row 6 of the kings' table in `docs/VIJAYA_MISSION_PROMPT.md`.** The road is one shared list (`web/content/fixtures/campaign.json`), so Elara is gone from the game and from the website's journey. Dutugemunu now follows Devanampiyatissa. The owner's documents keep their wording.
