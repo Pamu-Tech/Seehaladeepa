@@ -122,7 +122,11 @@ if (process.argv[1]?.endsWith("build-content.mjs")) {
   for (const k of kings) if (!k.idea) throw new Error(`${k.id}: no idea in kings.json`);
   const listed = missions.map(({ id, king, part, title, synopsis, goals, minutes, region, next, items, scenes, steps, things }) => ({ id, king, part, title, synopsis, goals, minutes, region, next, items, scenes: scenes.map(({ id, title }) => ({ id, title })), steps: steps.map((s) => s.id), books: things.filter((t) => t.card).map((t) => ({ id: t.id, title: t.card.title })) }));
   writeFileSync(new URL("missions.json", out), JSON.stringify({ missions: listed, kings }));
-  const { land, island } = read(`${web}map.json`);
+  const { land, points } = read(`${web}map.json`);
+  // The island where it lies on this map: the smallest piece of land around the cave. (The website's own `island` is a larger picture for other uses.)
+  const size = (ring) => { const n = ring.match(/-?[\d.]+/g).map(Number), x = n.filter((_, i) => i % 2 === 0), y = n.filter((_, i) => i % 2); return { left: Math.min(...x), right: Math.max(...x), top: Math.min(...y), bottom: Math.max(...y) }; };
+  const [cx, cy] = points.cave;
+  const island = land.split(/(?=M)/).map((ring) => ({ ring, ...size(ring) })).filter((r) => r.left < cx && cx < r.right && r.top < cy && cy < r.bottom).sort((a, b) => a.right - a.left - (b.right - b.left))[0].ring;
   // The front page and the 3D code both draw maps, so they share this small file.
   writeFileSync(new URL("map.json", out), JSON.stringify({ land, island }));
   console.log(`${missions.length} missions checked`);

@@ -291,6 +291,11 @@ describe("shipped files", () => {
     for (const [k, v] of Object.entries(voices)) expect(createHash("sha256").update(readFileSync(new URL(`${k}.m4a`, folder))).digest("hex"), k).toBe(v.sha256);
     expect(manifest.assets.find((a: { id: string }) => a.id === "sinhala-voice")).toMatchObject({ index: "game/voices.json" });
   });
+  it("draw the island once, where it lies on the map", () => {
+    const { land, island } = json("../public/data/map.json");
+    expect(land.split(/(?=M)/)).toContain(island);
+  });
+
   it("keep every part under 15 MB", () => {
     const files = file("../src/files.ts").toString();
     for (const [, region, list] of files.matchAll(/^  (\w+): \[(.*)\],$/gm)) {

@@ -6,6 +6,7 @@
 **Works**
 - All 179 different Sinhala lines have a new ElevenLabs voice (G22). The owner chose the narrator, Vijaya and Kuveni from samples. We chose the other nine voices.
 - The script no longer compares books. A line names one book and says that the thing is mentioned there. In the history room each book gets a short introduction only.
+- The map in the history room showed Sri Lanka twice: a large picture of it lay in the sea west of India. Now only the island at its true place is there, and it lights up.
 - Two scenes are about a second longer, so that the narrator need not hurry: "The city below" in Part 3 and "Thirty-eight years" in Part 5.
 
 **Checks**
@@ -13,7 +14,7 @@
 |---|---|
 | A speech recogniser compared every recording with its text | 2.5% of the letters were heard differently, 9% with the old voices. The worst line has 17%. This does not prove that a person will find them right |
 | Loudness of all files | Between -22.7 and -19.0 LUFS |
-| Game: unit tests, types, build | Passed, 38 tests |
+| Game: unit tests, types, build | Passed, 39 tests |
 | Game: play tests in Chromium | All 17 passed, run in four groups |
 | Game: the whole chapter in one run | Passed in 5 and a half minutes, no errors |
 | Website: the browser tests that open the game | Passed, 46 tests, and 60 unit tests. The slow-phone speed test was not run again |
